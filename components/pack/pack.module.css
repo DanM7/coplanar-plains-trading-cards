@@ -1,0 +1,230 @@
+.packScene {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 2rem 1rem;
+  min-height: 60vh;
+}
+
+.foilPack {
+  width: 220px;
+  height: 320px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.foilPack:hover:not(.opened) {
+  transform: scale(1.03) rotate(-1deg);
+}
+
+.foilPack.opening {
+  animation: packShake 0.5s ease-in-out 3;
+}
+
+.foilPack.opened {
+  animation: packTear 0.8s forwards ease-out;
+  pointer-events: none;
+}
+
+@keyframes packShake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(2deg);
+  }
+}
+
+@keyframes packTear {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  60% {
+    opacity: 0.6;
+    transform: scale(1.05) rotate(5deg);
+    filter: brightness(1.4);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2) translateY(-40px);
+    filter: brightness(2);
+  }
+}
+
+.foilSurface {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: linear-gradient(
+    135deg,
+    #c0c0c0 0%,
+    #e8e8e8 15%,
+    #a8a8a8 30%,
+    #f0f0f0 45%,
+    #909090 60%,
+    #d8d8d8 75%,
+    #b0b0b0 100%
+  );
+  background-size: 200% 200%;
+  animation: foilShimmer 3s ease infinite;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  border: 2px solid #888;
+  overflow: hidden;
+}
+
+@keyframes foilShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.foilLabel {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Georgia", serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #1a1a2e;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.foilBurst {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 255, 255, 0.9) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.foilPack.opened .foilBurst {
+  animation: burstFlash 0.6s ease-out forwards;
+}
+
+@keyframes burstFlash {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.revealArea {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cardSlide {
+  animation: cardSlideIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  opacity: 0;
+  transform: translateY(40px) scale(0.9);
+}
+
+@keyframes cardSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.revealControls {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #c9a227;
+  color: #1a1a2e;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  background: #ddb52e;
+  transform: translateY(-1px);
+}
+
+.btnSecondary {
+  background: #4a5568;
+  color: #e2e8f0;
+}
+
+.btnSecondary:hover {
+  background: #5a6578;
+}
+
+.cardStrip {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 100%;
+  padding: 0.5rem;
+}
+
+.stripThumb {
+  width: 48px;
+  height: 67px;
+  border-radius: 4px;
+  background: #2d3748;
+  border: 2px solid #4a5568;
+  opacity: 0.4;
+  transition: opacity 0.2s, border-color 0.2s;
+}
+
+.stripThumb.revealed {
+  opacity: 1;
+  border-color: #c9a227;
+}
+
+.stripThumb.current {
+  box-shadow: 0 0 8px #c9a227;
+}
+
+.message {
+  color: #a0aec0;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+.error {
+  color: #fc8181;
+}

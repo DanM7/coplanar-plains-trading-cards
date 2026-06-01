@@ -1,0 +1,53 @@
+import type { Alignment, HomeRegion } from "./character";
+import type { GagStatDisplay } from "./character-gag-stats";
+
+export type { GagStatDisplay };
+
+export interface CardStats {
+  strength: number | null;
+  speed: number | null;
+  intelligence: number | null;
+  durability: number | null;
+  energy_projection: number | null;
+  skill: number | null;
+}
+
+export const EMPTY_CARD_STATS: CardStats = {
+  strength: null,
+  speed: null,
+  intelligence: null,
+  durability: null,
+  energy_projection: null,
+  skill: null,
+};
+
+export interface GeneratedCardFront {
+  portraitUrl: string;
+  name: string;
+  alignment: Alignment;
+  tier: number;
+  realm: HomeRegion;
+  frameId: string;
+  seriesId: string;
+}
+
+export interface GeneratedCardBack {
+  cardNumber: string;
+  description: string;
+  /** `#004 • Alignment: Good` */
+  idAlignmentLine: string;
+  /** `Home: Human Plane › …` from character descriptions */
+  homeLine: string;
+  tier: number;
+  stats: CardStats;
+  gagStat?: GagStatDisplay | null;
+  seriesTitle: string;
+  flavorText?: string;
+}
+
+export interface GeneratedCard {
+  characterId: string;
+  seriesId: string;
+  front: GeneratedCardFront;
+  back: GeneratedCardBack;
+}

@@ -1,0 +1,174 @@
+export type CardSide = "front" | "back";
+
+export interface SideDesign {
+  borderId: string;
+  backgroundId: string;
+  fontId: string;
+  layoutId: string;
+}
+
+export interface CardDesignConfig {
+  front: SideDesign;
+  back: SideDesign;
+  portraitFit: "cover" | "contain";
+  portraitScale: number;
+  /** Name banner position tweak (px). +X right, +Y up. */
+  nameOffsetX: number;
+  nameOffsetY: number;
+  /** Publisher logo size (% of CSS base width). */
+  logoScale: number;
+  /** Publisher logo position tweak (px). +X right, +Y up. */
+  logoOffsetX: number;
+  logoOffsetY: number;
+  /** Back OG art zoom (%). */
+  backOgScale: number;
+  /** Back metadata (#, alignment, home) font size (% of base 0.75rem). */
+  backMetaFontSize: number;
+  /** Back description font size (% of base 0.75rem). */
+  backDescriptionFontSize: number;
+  /** Back tier line + stat grid font size (% of base 0.75rem). */
+  backStatsFontSize: number;
+  /** Front border inset glow strength (%). */
+  frontBorderGlow: number;
+  /** Back border inset glow strength (%). */
+  backBorderGlow: number;
+  /** Back ghost (front art) max opacity (%). */
+  backGhostOpacity: number;
+  /** Ghost position: +X right (px). */
+  backGhostOffsetX: number;
+  /** Ghost position: +Y up (px). */
+  backGhostOffsetY: number;
+}
+
+export interface RawAssetEntry {
+  filename: string;
+  url: string;
+  sortKey: string;
+  displayName: string;
+}
+
+const DEFAULT_NAME_OFFSET_X = 6;
+const DEFAULT_NAME_OFFSET_Y = 6;
+const DEFAULT_LOGO_SCALE = 270;
+const DEFAULT_LOGO_OFFSET_X = 64;
+const DEFAULT_LOGO_OFFSET_Y = -24;
+const DEFAULT_BACK_OG_SCALE = 70;
+const DEFAULT_BACK_FONT_SIZE = 80;
+const DEFAULT_BACK_GHOST_OPACITY = 40;
+const DEFAULT_BACK_GHOST_OFFSET = 0;
+const DEFAULT_FRONT_BORDER_GLOW = 100;
+const DEFAULT_BACK_BORDER_GLOW = 45;
+
+function toOffset(value: unknown, fallback: number): number {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim() !== "") {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return fallback;
+}
+
+function toScale(value: unknown, fallback: number): number {
+  const n = toOffset(value, fallback);
+  return Math.min(500, Math.max(25, n));
+}
+
+function toBackTextFontSize(value: unknown, fallback: number): number {
+  const n = toOffset(value, fallback);
+  return Math.min(150, Math.max(50, n));
+}
+
+function toBorderGlow(value: unknown, fallback: number): number {
+  const n = toOffset(value, fallback);
+  return Math.min(200, Math.max(0, n));
+}
+
+function toGhostOpacity(value: unknown, fallback: number): number {
+  const n = toOffset(value, fallback);
+  return Math.min(100, Math.max(0, n));
+}
+
+/** Ensures saved/partial designs always have valid numeric fields. */
+export function normalizeCardDesign(
+  input: Partial<CardDesignConfig> & {
+    front?: Partial<SideDesign>;
+    back?: Partial<SideDesign>;
+  }
+): CardDesignConfig {
+  const d = input as CardDesignConfig & { backFontSize?: number };
+  const legacyFontSize =
+    typeof d.backFontSize === "number" && Number.isFinite(d.backFontSize)
+      ? d.backFontSize
+      : undefined;
+  return {
+    ...DEFAULT_CARD_DESIGN,
+    ...d,
+    front: { ...DEFAULT_CARD_DESIGN.front, ...d.front },
+    back: { ...DEFAULT_CARD_DESIGN.back, ...d.back },
+    portraitFit: d.portraitFit ?? DEFAULT_CARD_DESIGN.portraitFit,
+    portraitScale:
+      typeof d.portraitScale === "number" && Number.isFinite(d.portraitScale)
+        ? d.portraitScale
+        : DEFAULT_CARD_DESIGN.portraitScale,
+    nameOffsetX: toOffset(d.nameOffsetX, DEFAULT_NAME_OFFSET_X),
+    nameOffsetY: toOffset(d.nameOffsetY, DEFAULT_NAME_OFFSET_Y),
+    logoScale: toScale(d.logoScale, DEFAULT_LOGO_SCALE),
+    logoOffsetX: toOffset(d.logoOffsetX, DEFAULT_LOGO_OFFSET_X),
+    logoOffsetY: toOffset(d.logoOffsetY, DEFAULT_LOGO_OFFSET_Y),
+    backOgScale: toScale(d.backOgScale, DEFAULT_BACK_OG_SCALE),
+    backMetaFontSize: toBackTextFontSize(
+      d.backMetaFontSize ?? legacyFontSize,
+      DEFAULT_BACK_FONT_SIZE
+    ),
+    backDescriptionFontSize: toBackTextFontSize(
+      d.backDescriptionFontSize ?? legacyFontSize,
+      DEFAULT_BACK_FONT_SIZE
+    ),
+    backStatsFontSize: toBackTextFontSize(
+      d.backStatsFontSize ?? legacyFontSize,
+      DEFAULT_BACK_FONT_SIZE
+    ),
+    frontBorderGlow: toBorderGlow(
+      d.frontBorderGlow,
+      DEFAULT_FRONT_BORDER_GLOW
+    ),
+    backBorderGlow: toBorderGlow(d.backBorderGlow, DEFAULT_BACK_BORDER_GLOW),
+    backGhostOpacity: toGhostOpacity(
+      d.backGhostOpacity,
+      DEFAULT_BACK_GHOST_OPACITY
+    ),
+    backGhostOffsetX: toOffset(d.backGhostOffsetX, DEFAULT_BACK_GHOST_OFFSET),
+    backGhostOffsetY: toOffset(d.backGhostOffsetY, DEFAULT_BACK_GHOST_OFFSET),
+  };
+}
+
+export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
+  front: {
+    borderId: "classic-gold",
+    backgroundId: "midnight-gradient",
+    fontId: "serif-display",
+    layoutId: "front-minimal",
+  },
+  back: {
+    borderId: "classic-gold",
+    backgroundId: "slate-gradient",
+    fontId: "serif-display",
+    layoutId: "back-classic",
+  },
+  portraitFit: "cover",
+  portraitScale: 100,
+  nameOffsetX: DEFAULT_NAME_OFFSET_X,
+  nameOffsetY: DEFAULT_NAME_OFFSET_Y,
+  logoScale: DEFAULT_LOGO_SCALE,
+  logoOffsetX: DEFAULT_LOGO_OFFSET_X,
+  logoOffsetY: DEFAULT_LOGO_OFFSET_Y,
+  backOgScale: DEFAULT_BACK_OG_SCALE,
+  backMetaFontSize: DEFAULT_BACK_FONT_SIZE,
+  backDescriptionFontSize: DEFAULT_BACK_FONT_SIZE,
+  backStatsFontSize: DEFAULT_BACK_FONT_SIZE,
+  frontBorderGlow: DEFAULT_FRONT_BORDER_GLOW,
+  backBorderGlow: DEFAULT_BACK_BORDER_GLOW,
+  backGhostOpacity: DEFAULT_BACK_GHOST_OPACITY,
+  backGhostOffsetX: DEFAULT_BACK_GHOST_OFFSET,
+  backGhostOffsetY: DEFAULT_BACK_GHOST_OFFSET,
+};

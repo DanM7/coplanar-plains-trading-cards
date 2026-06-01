@@ -1,0 +1,56 @@
+{
+    "stats": [
+        {
+            "id": 1,
+            "name": "Zwingbat",
+            "tier": 2,
+            "stats": {
+                "strength": 2,
+                "speed": 3,
+                "intelligence": 2,
+                "durability": 2,
+                "energy_projection": 1,
+                "skill": 2
+            }
+        },
+        {
+            "id": 2,
+            "name": "Centim",
+            "tier": 1,
+            "stats": {
+                "strength": 0,
+                "speed": 1,
+                "intelligence": 2,
+                "durability": 1,
+                "energy_projection": 0,
+                "skill": 1
+            }
+        },
+        {
+            "id": 3,
+            "name": "Millim",
+            "tier": 1,
+            "stats": {
+                "strength": 0,
+                "speed": 1,
+                "intelligence": 1,
+                "durability": 2,
+                "energy_projection": 0,
+                "skill": 1
+            }
+        },
+        {
+            "id": 4,
+            "name": "Trash-Man",
+            "tier": 4,
+            "stats": {
+                "strength": 4,
+                "speed": 2,
+                "intelligence": 2,
+                "durability": 5,
+                "energy_projection": 3,
+                "skill": 3
+            }
+        }
+    ]
+}

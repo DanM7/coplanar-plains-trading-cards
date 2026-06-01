@@ -1,0 +1,45 @@
+.statBlockList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+}
+
+.statBlockRow {
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+  line-height: 1.2;
+}
+
+.statBlockLabel {
+  flex: 0 0 auto;
+  min-width: 5.35rem;
+  color: var(--stat-color, #a0aec0);
+  text-align: left;
+}
+
+.statBlocks {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  flex-wrap: nowrap;
+  margin-left: -2px;
+}
+
+.statBlock {
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid color-mix(in srgb, var(--stat-color, #cbd5e0) 55%, transparent);
+  box-sizing: border-box;
+}
+
+.statBlockFilled {
+  background: var(--stat-color, #e2e8f0);
+  border-color: var(--stat-color, #e2e8f0);
+}
+
+.statBlockEmpty {
+  background: transparent;
+}

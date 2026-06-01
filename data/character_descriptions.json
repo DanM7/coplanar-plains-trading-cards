@@ -1,0 +1,312 @@
+{
+  "descriptions": [
+    {
+      "id": 1,
+      "name": "Zwingbat",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Old Coplanar",
+      "description": "A venomous serpent feared throughout Old Coplanar, known for slithering through the quiet streets at night and unleashing sonic blasts that rattle windows across the plains."
+    },
+    {
+      "id": 2,
+      "name": "Centim",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Old Coplanar",
+      "description": "A tiny owl-like creature often spotted perched on fence posts around Old Coplanar, where locals consider it a gentle guardian of the plains."
+    },
+    {
+      "id": 3,
+      "name": "Millim",
+      "alignment": "Good",
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "description": "A lively spring-born critter from Gag Gulch, always bouncing between pranks and playful mischief in the cartoonish valley."
+    },
+    {
+      "id": 4,
+      "name": "Trash-Man",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A determined junk-built hero who patrols Realspace Row, cleaning up the streets and repurposing scrap into tools for justice."
+    },
+    {
+      "id": 5,
+      "name": "Ball Thing",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A mysterious floating sphere that drifts between the skyscrapers of Realspace Row, unsettling pedestrians with its unblinking eye and silent movements."
+    },
+    {
+      "id": 6,
+      "name": "Abstract",
+      "alignment": "Evil",
+      "home_plane": "3D",
+      "home_location": "Coplanar City",
+      "home_district": "Vector Heights",
+      "description": "A jagged, shifting figure born from the unstable geometry of Vector Heights, where angles warp and shapes refuse to stay still."
+    },
+    {
+      "id": 7,
+      "name": "Line-Man",
+      "alignment": "Good",
+      "home_plane": "3D",
+      "home_location": "Coplanar City",
+      "home_district": "Vector Heights",
+      "description": "A heroic construct of pure geometry who protects Vector Heights, reshaping his linear form into weapons when danger threatens the district."
+    },
+    {
+      "id": 8,
+      "name": "Wormy",
+      "alignment": "Good",
+      "home_plane": "Comic",
+      "home_location": "Coplanar City",
+      "home_district": "Panel Park",
+      "description": "A stout worm creature who wriggles through the cartoonish streets of Panel Park, defending its residents with slapstick ferocity and a whip-like tongue."
+    },
+    {
+      "id": 9,
+      "name": "Tar",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Old Coplanar",
+      "description": "A tar-born creature who emerged from an old industrial pit on the outskirts of Old Coplanar, now using its fluid form to protect the townsfolk."
+    },
+    {
+      "id": 10,
+      "name": "Molten Man",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Old Coplanar",
+      "description": "A towering lava-born menace who erupted from beneath Old Coplanar, scorching the plains and leaving molten footprints wherever he roams.",
+      "is_boss": true
+    },
+    {
+      "id": 11,
+      "name": "Bobo the Evil Gingerbread Man",
+      "alignment": "Evil",
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "description": "A deranged gingerbread outlaw from Gag Gulch, known for terrorizing the cartoonish valley with frosting-smeared pistols and crumb-filled chaos."
+    },
+    {
+      "id": 12,
+      "name": "Unknown",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Parallel Pines",
+      "home_district": "Pine Hollow",
+      "description": "A swirling mass of smoke and energy that drifts through Pine Hollow, warping the forest air and leaving hikers disoriented in its wake."
+    },
+    {
+      "id": 13,
+      "name": "Acid",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A muscular acid-wielding guardian who patrols Realspace Row, using his corrosive abilities to dissolve threats and heal allies caught in street-level conflicts."
+    },
+    {
+      "id": 14,
+      "name": "Sparky",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A volatile being of living electricity who shorts out power grids across Realspace Row, leaving the district flickering in his wake."
+    },
+    {
+      "id": 15,
+      "name": "Chain",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A sentient tangle of steel chains who defends Realspace Row’s alleys, reshaping his metal body to restrain criminals and shield civilians."
+    },
+    {
+      "id": 16,
+      "name": "Sand Monkey",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Parallel Pines",
+      "home_district": "Pine Hollow",
+      "description": "A mischievous creature formed from desert sand that somehow found its way to Pine Hollow, where it stirs up gritty trouble along the forest trails."
+    },
+    {
+      "id": 17,
+      "name": "Abdominal Snowman",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Parallel Pines",
+      "home_district": "Pine Hollow",
+      "description": "A hulking snow beast that stomps through Pine Hollow during cold snaps, shaking cabins with each thunderous step of its oversized belly."
+    },
+    {
+      "id": 18,
+      "name": "ASR",
+      "alignment": "Neutral",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A compact support robot deployed throughout Realspace Row, supplying ammunition and repairs to anyone caught in the district’s constant skirmishes."
+    },
+    {
+      "id": 19,
+      "name": "Bob",
+      "alignment": "Evil",
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "description": "A monstrous, chomping menace from Gag Gulch whose jagged grin and insatiable appetite make him one of the valley’s most feared cartoon predators.",
+      "is_boss": true
+    },
+    {
+      "id": 20,
+      "name": "Grafitti",
+      "alignment": "Neutral",
+      "home_plane": "Comic",
+      "home_location": "Coplanar City",
+      "home_district": "Panel Park",
+      "description": "A spray-can trickster who streaks through Panel Park, painting living graffiti that crawls across buildings and rewrites the district’s cartoonish skyline."
+    },
+    {
+      "id": 21,
+      "name": "Jake the Ripper",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "description": "A masked slasher who stalks the alleys of Realspace Row, striking with surgical precision and vanishing into the shadows before anyone can react."
+    },
+    {
+      "id": 22,
+      "name": "Air-blade",
+      "alignment": "Good",
+      "home_plane": "3D",
+      "home_location": "Coplanar City",
+      "home_district": "Vector Heights",
+      "description": "A sleek geometric warrior forged from aerodynamic shapes, gliding through Vector Heights to slice apart threats with razor-thin air currents."
+    },
+    {
+      "id": 23,
+      "name": "Rings",
+      "alignment": "Neutral",
+      "home_plane": "3D",
+      "home_location": "Parallel Pines",
+      "home_district": "Fractal Timberline",
+      "description": "A floating cluster of metallic rings that drift through the Fractal Timberline, resonating with harmonic tones that bend the forest’s geometry."
+    },
+    {
+      "id": 24,
+      "name": "AMPIX",
+      "alignment": "Neutral",
+      "home_plane": "3D",
+      "home_location": "Coplanar Plains",
+      "home_district": "Angle Ranch",
+      "description": "A crystalline construct from Angle Ranch whose shifting facets store ancient geometric data, making it a living archive of the plains’ 3D anomalies."
+    },
+    {
+      "id": 25,
+      "name": "Prehistoric Hand",
+      "alignment": "Evil",
+      "home_plane": "2D",
+      "home_location": "Parallel Pines",
+      "home_district": "Paperbark Woods",
+      "description": "A flat, ancient handprint creature that peels itself off cave walls in Paperbark Woods, grasping at anything that wanders too close."
+    },
+    {
+      "id": 26,
+      "name": "Shatered",
+      "alignment": "Evil",
+      "home_plane": "2D",
+      "home_location": "Coplanar City",
+      "home_district": "Flatiron Fold",
+      "description": "A fractured silhouette from Flatiron Fold whose body breaks into shards of living paper, each piece moving with its own malicious intent."
+    },
+    {
+      "id": 27,
+      "name": "Silhouette",
+      "alignment": "Evil",
+      "home_plane": "2D",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": "A shadowy figure that drifts across Sketchline Fields, flattening into the ground to ambush travelers with sudden, slicing strikes."
+    },
+    {
+      "id": 28,
+      "name": "Uniman",
+      "alignment": "Good",
+      "home_plane": "2D",
+      "home_location": "Coplanar City",
+      "home_district": "Flatiron Fold",
+      "description": "A heroic paper-thin figure from Flatiron Fold who folds and unfolds his body into shields, gliders, and tools to protect the city’s 2D residents."
+    },
+    {
+      "id": 29,
+      "name": "Cut and Paste Man",
+      "alignment": "Evil",
+      "home_plane": "2D",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": "A collage-built villain from Sketchline Fields who slices apart the environment and rearranges it into chaotic new forms."
+    },
+    {
+      "id": 30,
+      "name": "Paste Man",
+      "alignment": "Good",
+      "home_plane": "2D",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": "A sticky, cheerful defender of Sketchline Fields who patches up the dimensional tears left behind by Cut and Paste Man’s destructive antics."
+    },
+    {
+      "id": 31,
+      "name": "Scissor Kick",
+      "alignment": "Good",
+      "home_plane": "Comic",
+      "home_location": "Coplanar City",
+      "home_district": "Panel Park",
+      "description": "A hyperactive martial artist from Panel Park who leaps into action with exaggerated, cartoon-perfect scissor kicks that send villains spinning off-screen."
+    },
+    {
+      "id": 32,
+      "name": "Mr. Beep",
+      "alignment": "Neutral",
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "description": "A tiny, jittery robot from Gag Gulch who communicates only in comedic beeps and boops, often causing slapstick misunderstandings around the valley."
+    },
+    {
+      "id": 33,
+      "name": "Lamprey",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Parallel Pines",
+      "home_district": "Pine Hollow",
+      "description": "A predatory creature that lurks in the waterways of Pine Hollow, ambushing unsuspecting hikers with its circular rows of teeth."
+    },
+    {
+      "id": 34,
+      "name": "Jokes the Giant",
+      "alignment": "Good",
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "description": "A towering, goofy giant who roams Gag Gulch telling terrible jokes, his booming laughter echoing across the cartoonish valley."
+    }
+  ]
+}
