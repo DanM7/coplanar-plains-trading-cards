@@ -23,7 +23,7 @@ export function buildCharactersFromDescriptions(
   master: CharacterDescriptionsFile,
   statsById?: Map<string, CharacterStatRecord>
 ): Character[] {
-  return master.descriptions.map((record) =>
+  return (master.descriptions ?? []).map((record) =>
     normalizeCharacterRecord(record, statsById)
   );
 }

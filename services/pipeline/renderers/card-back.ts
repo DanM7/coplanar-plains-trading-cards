@@ -1,25 +1,27 @@
 import { characterToCardStats } from "@/lib/cards-loader";
+import { getDefaultCardPrintForCharacter } from "@/lib/card-editor-designs-loader";
 import { gagStatForCharacterId } from "@/lib/character-gag-stats-loader";
 import { formatCharacterBackHeaderLines } from "@/lib/format-character-home";
+import { formatCardSeriesFooter } from "@/lib/format-card-series-footer";
 import type { Character } from "@/types/character";
 import type { GeneratedCardBack } from "@/types/card";
+import type { CardPrintDefinition } from "@/types/card-editor-designs";
 import type { SeriesConfig } from "../types";
-
-const PLACEHOLDER_STATS: GeneratedCardBack["stats"] = {
-  strength: null,
-  speed: null,
-  intelligence: null,
-  durability: null,
-  energy_projection: null,
-  skill: null,
-};
 
 export function renderCardBack(
   character: Character,
-  series: SeriesConfig
+  series: SeriesConfig,
+  cardPrint?: CardPrintDefinition | null
 ): GeneratedCardBack {
   const flavorText = series.buildFlavorText?.(character);
   const stats = series.buildStats?.(character) ?? characterToCardStats(character);
+
+  const print =
+    cardPrint ?? getDefaultCardPrintForCharacter(character.id) ?? null;
+
+  const seriesFooterLine = print
+    ? formatCardSeriesFooter(print.id, print.rarity, series.title)
+    : formatCardSeriesFooter(character.id, "common", series.title);
 
   return {
     cardNumber: character.id,
@@ -34,6 +36,7 @@ export function renderCardBack(
     tier: character.tier,
     stats,
     gagStat: gagStatForCharacterId(character.id),
+    seriesFooterLine,
     seriesTitle: series.title,
     flavorText,
   };

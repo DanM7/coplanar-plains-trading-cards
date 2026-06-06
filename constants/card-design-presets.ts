@@ -39,6 +39,17 @@ export const BORDER_PRESETS: BorderPreset[] = [
     },
   },
   {
+    id: "rare-golden",
+    label: "Rare Golden",
+    cssVars: {
+      "--border-width": "7px",
+      "--border-color": "#ffd700",
+      "--border-radius": "10px",
+      "--border-glow": "rgba(255, 215, 0, 0.55)",
+      "--border-style": "double",
+    },
+  },
+  {
     id: "silver-90s",
     label: "90s Silver",
     cssVars: {

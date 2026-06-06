@@ -4,29 +4,36 @@
 
 import { useCallback, useEffect, useState } from "react";
 
-import { findRawBackFilenameForCharacter } from "@/lib/raw-asset-names";
+import {
+  cardPrintHasCustomFrontBorder,
+  resolveCardPrintBackFilename,
+  resolveCardPrintFrontFilename,
+} from "@/lib/card-print-assets";
 
 import {
-
   DEFAULT_CARD_DESIGN,
-
   normalizeCardDesign,
-
   type CardDesignConfig,
-
   type CardSide,
-
   type RawAssetEntry,
-
 } from "@/types/card-design";
 
 import { characterIdsMatch, normalizeCharacterId } from "@/lib/character-id";
 import { characterToCardStats } from "@/lib/cards-loader";
+import { SERIES_TITLES, DEFAULT_SERIES_ID } from "@/constants/series";
+import {
+  getCardPrintById,
+  storageKeyForCardPrint,
+} from "@/lib/card-editor-designs-loader";
+import {
+  formatCardPrintId,
+  formatCardSeriesFooter,
+} from "@/lib/format-card-series-footer";
 import {
   buildRepoExportPayload,
-  mergeCharacterDesign,
-  storageKeyForCharacter,
+  mergeCardPrintDesign,
 } from "@/lib/merge-character-design";
+import type { CardPrintDefinition } from "@/types/card-editor-designs";
 import type { CardStats } from "@/types/card";
 import type { Alignment, Character } from "@/types/character";
 import type { CharacterGagStatRecord } from "@/types/character-gag-stats";
@@ -41,6 +48,10 @@ const STORAGE_PREFIX = "coplanar-comics-card-design:";
 /** Default character when the editor opens */
 
 export const DEFAULT_EDITOR_CHARACTER_ID = "004";
+
+/** Default card print (Trash-Man common) when the editor opens */
+
+export const DEFAULT_EDITOR_CARD_PRINT_ID = "4";
 
 
 
@@ -64,6 +75,7 @@ export interface EditorMeta {
 
   flavorText: string;
   stats: CardStats;
+  seriesFooterLine: string;
 }
 
 
@@ -87,6 +99,7 @@ const DEFAULT_META: EditorMeta = {
   description: "Character description for card back preview.",
 
   flavorText: "",
+  seriesFooterLine: "",
   stats: {
     strength: null,
     speed: null,
@@ -111,7 +124,7 @@ function withFrontDefaults(design: CardDesignConfig): CardDesignConfig {
 
       layoutId: "front-minimal",
 
-      fontId: "serif-display",
+      fontId: "rounded-friendly",
 
     },
 
@@ -142,6 +155,7 @@ export function metaFromCharacter(character: Character): EditorMeta {
     description: character.description,
 
     flavorText: "",
+    seriesFooterLine: "",
     stats: characterToCardStats(character),
   };
 }
@@ -173,93 +187,93 @@ export function alignmentBorderPatch(
 
 
 function resolveBackFilename(
-
+  cardPrint: CardPrintDefinition,
   character: Character,
-
   backAssets: RawAssetEntry[]
-
 ): string | null {
-
-  return findRawBackFilenameForCharacter(
-
+  return resolveCardPrintBackFilename(
+    cardPrint,
     character,
-
     backAssets.map((a) => a.filename)
-
   );
-
 }
 
-
-
-function resolveCharacterSelection(
-
-  characterId: string,
-
+function resolveCardPrintSelection(
+  cardPrint: CardPrintDefinition,
   characters: Character[],
-
   frontAssets: RawAssetEntry[],
-
   backAssets: RawAssetEntry[],
-
-  repoDesigns?: Record<string, Partial<CardDesignConfig>>
-
+  seriesTitle: string
 ) {
-
-  const character = characters.find((c) => c.id === characterId);
+  const character = characters.find((c) =>
+    characterIdsMatch(c.id, cardPrint.character)
+  );
 
   if (!character) return null;
 
-
-
-  const asset = frontAssets.find((a) =>
-
-    characterIdsMatch(a.sortKey, character.id)
-
+  const frontFilename = resolveCardPrintFrontFilename(
+    cardPrint,
+    character.id,
+    frontAssets
   );
 
-  let design = mergeCharacterDesign(
-
+  let design = mergeCardPrintDesign(
+    cardPrint,
     character.id,
-
-    asset?.filename ?? null,
-
-    repoDesigns
-
+    frontFilename
   );
 
   const border = alignmentBorderPatch(character.alignment);
 
-  if (border) {
-
+  if (border && !cardPrintHasCustomFrontBorder(cardPrint)) {
     design = {
-
       ...design,
-
       front: { ...design.front, ...border },
-
       back: { ...design.back, ...border },
-
     };
-
   }
 
-
-
   return {
-
+    cardPrint,
     character,
-
-    frontFilename: asset?.filename ?? null,
-
-    backFilename: resolveBackFilename(character, backAssets),
-
-    meta: metaFromCharacter(character),
-
+    frontFilename,
+    backFilename: resolveBackFilename(cardPrint, character, backAssets),
+    meta: {
+      ...metaFromCharacter(character),
+      seriesFooterLine: formatCardSeriesFooter(
+        cardPrint.id,
+        cardPrint.rarity,
+        seriesTitle
+      ),
+    },
     design: withFrontDefaults(normalizeCardDesign(design)),
-
   };
+}
 
+function resolveCharacterSelection(
+  characterId: string,
+  characters: Character[],
+  frontAssets: RawAssetEntry[],
+  backAssets: RawAssetEntry[],
+  cardPrints: CardPrintDefinition[],
+  seriesTitle: string
+) {
+  const character = characters.find((c) => c.id === characterId);
+  if (!character) return null;
+
+  const cardPrint =
+    cardPrints.find((p) => characterIdsMatch(p.character, characterId)) ??
+    getCardPrintById(characterId);
+
+  if (!cardPrint) return null;
+
+  return resolveCardPrintSelection(
+    cardPrint,
+    characters,
+    frontAssets,
+    backAssets,
+    seriesTitle
+  );
 }
 
 
@@ -278,9 +292,11 @@ export function useCardDesignEditor() {
     []
   );
 
-  const [repoDesigns, setRepoDesigns] = useState<
-    Record<string, Partial<CardDesignConfig>>
-  >({});
+  const [cardPrints, setCardPrints] = useState<CardPrintDefinition[]>([]);
+
+  const [selectedCardPrintId, setSelectedCardPrintId] = useState<string | null>(
+    null
+  );
 
   const [selectedFrontFilename, setSelectedFrontFilename] = useState<
 
@@ -308,51 +324,92 @@ export function useCardDesignEditor() {
 
   const [loading, setLoading] = useState(true);
 
-
-
-  const selectCharacter = useCallback(
-
-    (characterId: string) => {
-
-      const resolved = resolveCharacterSelection(
-
-        characterId,
-
-        characters,
-
-        frontAssets,
-
-        backAssets,
-
-        repoDesigns
-
-      );
-
-      if (!resolved) return;
+  const [loadError, setLoadError] = useState<string | null>(null);
 
 
 
+  const seriesTitle = SERIES_TITLES[DEFAULT_SERIES_ID];
+
+  const applyResolved = useCallback(
+    (resolved: NonNullable<ReturnType<typeof resolveCardPrintSelection>>) => {
+      setSelectedCardPrintId(resolved.cardPrint.id);
       setSelectedCharacterId(resolved.character.id);
-
       setMeta(resolved.meta);
-
       setDesign(resolved.design);
-
       if (resolved.frontFilename) {
-
         setSelectedFrontFilename(resolved.frontFilename);
-
       }
-
       setSelectedBackFilename(resolved.backFilename);
-
     },
-
-    [characters, frontAssets, backAssets, repoDesigns]
-
+    []
   );
 
+  const selectCardPrint = useCallback(
+    (cardPrintId: string) => {
+      const cardPrint = getCardPrintById(cardPrintId) ??
+        cardPrints.find((p) => p.id === cardPrintId);
+      if (!cardPrint) return;
 
+      const resolved = resolveCardPrintSelection(
+        cardPrint,
+        characters,
+        frontAssets,
+        backAssets,
+        seriesTitle
+      );
+      if (!resolved) return;
+      applyResolved(resolved);
+    },
+    [cardPrints, characters, frontAssets, backAssets, seriesTitle, applyResolved]
+  );
+
+  const selectCharacter = useCallback(
+    (characterId: string) => {
+      const resolved = resolveCharacterSelection(
+        characterId,
+        characters,
+        frontAssets,
+        backAssets,
+        cardPrints,
+        seriesTitle
+      );
+      if (!resolved) return;
+      applyResolved(resolved);
+    },
+    [
+      characters,
+      frontAssets,
+      backAssets,
+      cardPrints,
+      seriesTitle,
+      applyResolved,
+    ]
+  );
+
+  const selectAdjacentCardPrint = useCallback(
+    (delta: -1 | 1) => {
+      if (cardPrints.length === 0) return;
+
+      const currentIndex = selectedCardPrintId
+        ? cardPrints.findIndex(
+            (p) =>
+              formatCardPrintId(p.id) === formatCardPrintId(selectedCardPrintId)
+          )
+        : -1;
+
+      const nextIndex =
+        currentIndex < 0
+          ? delta === 1
+            ? 0
+            : cardPrints.length - 1
+          : (currentIndex + delta + cardPrints.length) % cardPrints.length;
+
+      selectCardPrint(cardPrints[nextIndex].id);
+    },
+    [cardPrints, selectedCardPrintId, selectCardPrint]
+  );
+
+  const selectAdjacentCharacter = selectAdjacentCardPrint;
 
   const selectRawFrontAsset = useCallback(
 
@@ -373,56 +430,35 @@ export function useCardDesignEditor() {
       if (character) {
 
         const resolved = resolveCharacterSelection(
-
           character.id,
-
           characters,
-
           frontAssets,
-
           backAssets,
-
-          repoDesigns
-
+          cardPrints,
+          seriesTitle
         );
 
         if (resolved) {
-
-          setSelectedCharacterId(resolved.character.id);
-
-          setMeta(resolved.meta);
-
-          setDesign(resolved.design);
-
+          applyResolved(resolved);
           setSelectedFrontFilename(resolved.frontFilename ?? filename);
-
-          setSelectedBackFilename(resolved.backFilename);
-
           return;
-
         }
-
       }
 
-
-
       setSelectedFrontFilename(filename);
-
       setSelectedCharacterId(null);
-
+      setSelectedCardPrintId(null);
       setSelectedBackFilename(null);
-
-      setDesign(
-        withFrontDefaults(mergeCharacterDesign(null, filename, repoDesigns))
-      );
-
+      setDesign(withFrontDefaults(mergeCardPrintDesign(null, null, filename)));
       setMeta({
-
         ...DEFAULT_META,
-
         displayName: asset.displayName,
-
         cardId: asset.sortKey,
+        seriesFooterLine: formatCardSeriesFooter(
+          asset.sortKey,
+          "common",
+          seriesTitle
+        ),
         stats: {
           strength: null,
           speed: null,
@@ -432,11 +468,15 @@ export function useCardDesignEditor() {
           skill: null,
         },
       });
-
     },
-
-    [frontAssets, backAssets, characters, repoDesigns]
-
+    [
+      frontAssets,
+      backAssets,
+      characters,
+      cardPrints,
+      seriesTitle,
+      applyResolved,
+    ]
   );
 
 
@@ -452,153 +492,135 @@ export function useCardDesignEditor() {
 
 
   useEffect(() => {
+    async function devFetchJson<T>(url: string): Promise<T | null> {
+      try {
+        const response = await fetch(url, { cache: "no-store" });
+        if (!response.ok) return null;
+        return (await response.json()) as T;
+      } catch {
+        return null;
+      }
+    }
 
-    const devFetch = (url: string) =>
-      fetch(url, { cache: "no-store" });
-
-    void Promise.all([
-
-      devFetch("/api/dev/raw-front-assets").then(
-
-        (r) => r.json() as Promise<{ assets: RawAssetEntry[] }>
-
-      ),
-
-      devFetch("/api/dev/raw-back-assets").then(
-
-        (r) => r.json() as Promise<{ assets: RawAssetEntry[] }>
-
-      ),
-
-      devFetch("/api/dev/character-descriptions").then(
-
-        (r) => r.json() as Promise<{ descriptions: Character[] }>
-
-      ),
-
-      devFetch("/api/dev/character-stats").then(
-
-        (r) => r.json() as Promise<{ stats: CharacterStatRecord[] }>
-
-      ),
-
-      devFetch("/api/dev/character-gag-stats").then(
-
-        (r) => r.json() as Promise<{ gag_stats: CharacterGagStatRecord[] }>
-
-      ),
-
-      devFetch("/api/dev/card-editor-designs").then(
-
-        (r) =>
-          r.json() as Promise<{
-            designs: Record<string, Partial<CardDesignConfig>>;
-          }>
-
-      ),
-
-    ])
-
-      .then(
-        ([
+    void (async () => {
+      try {
+        const [
           frontData,
           backData,
           descriptionsData,
           statsFileData,
           gagData,
-          designsData,
-        ]) => {
-        const loadedRepoDesigns = designsData.designs ?? {};
-        setRepoDesigns(loadedRepoDesigns);
+          cardPrintsData,
+        ] = await Promise.all([
+          devFetchJson<{ assets: RawAssetEntry[] }>(
+            "/api/dev/raw-front-assets"
+          ),
+          devFetchJson<{ assets: RawAssetEntry[] }>("/api/dev/raw-back-assets"),
+          devFetchJson<{ descriptions: Character[] }>(
+            "/api/dev/character-descriptions"
+          ),
+          devFetchJson<{ stats: CharacterStatRecord[] }>(
+            "/api/dev/character-stats"
+          ),
+          devFetchJson<{ gag_stats: CharacterGagStatRecord[] }>(
+            "/api/dev/character-gag-stats"
+          ),
+          devFetchJson<{ cards: CardPrintDefinition[] }>(
+            "/api/dev/card-editor-designs"
+          ),
+        ]);
 
-        const loadedCharacters = descriptionsData.descriptions ?? [];
+        const loadedCharacters = descriptionsData?.descriptions ?? [];
+        const loadedCardPrints = cardPrintsData?.cards ?? [];
+        const loadedFrontAssets = frontData?.assets ?? [];
+        const loadedBackAssets = backData?.assets ?? [];
 
-        setStatRecords(statsFileData.stats ?? []);
-        setGagStatRecords(gagData.gag_stats ?? []);
+        if (loadedCharacters.length === 0) {
+          setLoadError(
+            descriptionsData
+              ? "No characters found in data/character_descriptions.json."
+              : "Could not load character data from /api/dev/character-descriptions. Use npm run dev (not npm start) or set ENABLE_CARD_EDITOR=true in .env, then restart the server."
+          );
+        } else {
+          setLoadError(null);
+        }
 
-        const loadedFrontAssets = frontData.assets ?? [];
-
-        const loadedBackAssets = backData.assets ?? [];
-
+        setCardPrints(loadedCardPrints);
+        setStatRecords(statsFileData?.stats ?? []);
+        setGagStatRecords(gagData?.gag_stats ?? []);
         setCharacters(loadedCharacters);
-
         setFrontAssets(loadedFrontAssets);
-
         setBackAssets(loadedBackAssets);
 
+        const title = SERIES_TITLES[DEFAULT_SERIES_ID];
 
-
-        if (loadedCharacters.length > 0) {
-
-          const defaultId = normalizeCharacterId(DEFAULT_EDITOR_CHARACTER_ID);
-
-          const defaultCharacter =
-
-            loadedCharacters.find((c) => c.id === defaultId) ??
-
-            loadedCharacters.find((c) =>
-
-              c.name.toLowerCase().includes("trash-man")
-
+        if (loadedCardPrints.length > 0) {
+          const defaultPrint =
+            loadedCardPrints.find(
+              (p) =>
+                formatCardPrintId(p.id) ===
+                formatCardPrintId(DEFAULT_EDITOR_CARD_PRINT_ID)
             ) ??
+            loadedCardPrints.find((p) =>
+              characterIdsMatch(p.character, DEFAULT_EDITOR_CHARACTER_ID)
+            ) ??
+            loadedCardPrints[0];
 
-            loadedCharacters[0];
-
-
-
-          const resolved = resolveCharacterSelection(
-
-            defaultCharacter.id,
-
+          const resolved = resolveCardPrintSelection(
+            defaultPrint,
             loadedCharacters,
-
             loadedFrontAssets,
-
             loadedBackAssets,
-
-            loadedRepoDesigns
-
+            title
           );
 
           if (resolved) {
-
+            setSelectedCardPrintId(resolved.cardPrint.id);
             setSelectedCharacterId(resolved.character.id);
-
             setMeta(resolved.meta);
-
             setDesign(resolved.design);
-
             if (resolved.frontFilename) {
-
               setSelectedFrontFilename(resolved.frontFilename);
-
             }
-
             setSelectedBackFilename(resolved.backFilename);
-
           }
+        } else if (loadedCharacters.length > 0) {
+          const defaultId = normalizeCharacterId(DEFAULT_EDITOR_CHARACTER_ID);
+          const defaultCharacter =
+            loadedCharacters.find((c) => c.id === defaultId) ??
+            loadedCharacters[0];
 
-        } else if (loadedFrontAssets.length > 0) {
-
-          setSelectedFrontFilename(loadedFrontAssets[0].filename);
-
-          setDesign(
-            withFrontDefaults(
-              mergeCharacterDesign(
-                null,
-                loadedFrontAssets[0].filename,
-                loadedRepoDesigns
-              )
-            )
+          const resolved = resolveCharacterSelection(
+            defaultCharacter.id,
+            loadedCharacters,
+            loadedFrontAssets,
+            loadedBackAssets,
+            [],
+            title
           );
 
+          if (resolved) {
+            setSelectedCardPrintId(resolved.cardPrint.id);
+            setSelectedCharacterId(resolved.character.id);
+            setMeta(resolved.meta);
+            setDesign(resolved.design);
+            if (resolved.frontFilename) {
+              setSelectedFrontFilename(resolved.frontFilename);
+            }
+            setSelectedBackFilename(resolved.backFilename);
+          }
+        } else if (loadedFrontAssets.length > 0) {
+          setSelectedFrontFilename(loadedFrontAssets[0].filename);
+          setDesign(
+            withFrontDefaults(
+              mergeCardPrintDesign(null, null, loadedFrontAssets[0].filename)
+            )
+          );
         }
-
+      } finally {
+        setLoading(false);
       }
-      )
-
-      .finally(() => setLoading(false));
-
+    })();
   }, []);
 
 
@@ -673,51 +695,48 @@ export function useCardDesignEditor() {
 
 
 
-  const saveToLocalStorage = useCallback(() => {
+  const selectedCardPrint =
+    (selectedCardPrintId ? getCardPrintById(selectedCardPrintId) : undefined) ??
+    cardPrints.find(
+      (p) =>
+        selectedCardPrintId &&
+        formatCardPrintId(p.id) === formatCardPrintId(selectedCardPrintId)
+    );
 
-    const key = selectedCharacterId
-      ? storageKeyForCharacter(selectedCharacterId)
+  const saveToLocalStorage = useCallback(() => {
+    const key = selectedCardPrintId
+      ? storageKeyForCardPrint(selectedCardPrintId)
       : selectedFrontFilename;
 
     if (!key) return;
 
     localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(design));
-
-  }, [selectedCharacterId, selectedFrontFilename, design]);
-
-
+  }, [selectedCardPrintId, selectedFrontFilename, design]);
 
   const exportJson = useCallback(() => {
+    if (!selectedCardPrint) return;
 
-    if (!selectedCharacterId) return;
-
-    const payload = buildRepoExportPayload(selectedCharacterId, design, {
-
+    const payload = buildRepoExportPayload(selectedCardPrint, design, {
       frontFilename: selectedFrontFilename,
-
       backFilename: selectedBackFilename,
-
     });
 
     const blob = new Blob([JSON.stringify(payload, null, 2)], {
-
       type: "application/json",
-
     });
 
     const url = URL.createObjectURL(blob);
-
     const a = document.createElement("a");
-
     a.href = url;
-
-    a.download = `card-design-${selectedCharacterId}-export.json`;
-
+    a.download = `card-print-${formatCardPrintId(selectedCardPrint.id)}-export.json`;
     a.click();
-
     URL.revokeObjectURL(url);
-
-  }, [selectedFrontFilename, selectedBackFilename, selectedCharacterId, design]);
+  }, [
+    selectedFrontFilename,
+    selectedBackFilename,
+    selectedCardPrint,
+    design,
+  ]);
 
 
 
@@ -759,6 +778,16 @@ export function useCardDesignEditor() {
 
     characters,
 
+    cardPrints,
+
+    selectedCardPrintId,
+
+    selectedCardPrint,
+
+    selectCardPrint,
+
+    selectAdjacentCardPrint,
+
     selectedFrontFilename,
 
     selectRawFrontAsset,
@@ -770,6 +799,8 @@ export function useCardDesignEditor() {
     selectedCharacterId,
 
     selectCharacter,
+
+    selectAdjacentCharacter,
 
     selectedCharacter,
 
@@ -796,6 +827,8 @@ export function useCardDesignEditor() {
     meta,
 
     loading,
+
+    loadError,
 
     updateSideDesign,
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { getCardRaritySymbol } from "@/constants/card-rarity";
 import {
   BACKGROUND_PRESETS,
   BORDER_PRESETS,
@@ -7,10 +8,13 @@ import {
   LAYOUT_PRESETS,
 } from "@/constants/card-design-presets";
 import { SERIES_TITLES, DEFAULT_SERIES_ID } from "@/constants/series";
+import { characterIdsMatch } from "@/lib/character-id";
+import { formatCardPrintId } from "@/lib/format-card-series-footer";
 import { useCardDesignEditor } from "@/hooks/useCardDesignEditor";
 import { CharacterStatsPanel } from "./CharacterStatsPanel";
 import { CollapsibleSection } from "./CollapsibleSection";
 import type { CardStats } from "@/types/card";
+import { DEFAULT_CARD_DESIGN } from "@/types/card-design";
 import { EditableCardFace } from "./EditableCardFace";
 import { TextOffsetControl } from "./TextOffsetControl";
 import styles from "./editor.module.css";
@@ -25,7 +29,13 @@ export function CardDesignEditor() {
     selectedBackFilename,
     selectRawBackAsset,
     selectedCharacterId,
+    cardPrints,
+    selectedCardPrintId,
+    selectedCardPrint,
+    selectCardPrint,
     selectCharacter,
+    selectAdjacentCharacter,
+    selectAdjacentCardPrint,
     selectedCharacter,
     selectedStatRecord,
     selectedGagStatRecord,
@@ -37,6 +47,7 @@ export function CardDesignEditor() {
     design,
     meta,
     loading,
+    loadError,
     updateSideDesign,
     updateDesign,
     updateMeta,
@@ -55,7 +66,11 @@ export function CardDesignEditor() {
   if (characters.length === 0) {
     return (
       <p className={styles.hint}>
-        No characters in <code>data/character_descriptions.json</code>.
+        {loadError ?? (
+          <>
+            No characters in <code>data/character_descriptions.json</code>.
+          </>
+        )}
       </p>
     );
   }
@@ -87,9 +102,50 @@ export function CardDesignEditor() {
   return (
     <div className={styles.editor}>
       <aside className={styles.panel}>
-        <CollapsibleSection title="Character" defaultOpen>
+        <CollapsibleSection title="Card print" defaultOpen>
           <div className={styles.field}>
-            <label htmlFor="character-name-select">Name</label>
+            <label htmlFor="card-print-select">Print</label>
+            <div className={styles.characterNav}>
+              <button
+                type="button"
+                className={styles.characterNavBtn}
+                onClick={() => selectAdjacentCardPrint(-1)}
+                disabled={cardPrints.length <= 1}
+                aria-label="Previous card print"
+              >
+                ←
+              </button>
+              <select
+                id="card-print-select"
+                value={selectedCardPrintId ?? ""}
+                onChange={(e) => selectCardPrint(e.target.value)}
+              >
+                {cardPrints.map((p) => {
+                  const ch = characters.find((c) =>
+                    characterIdsMatch(c.id, p.character)
+                  );
+                  const chName = ch?.name ?? `Character ${p.character}`;
+                  const printId = formatCardPrintId(p.id);
+                  return (
+                    <option key={p.id} value={p.id}>
+                      {getCardRaritySymbol(p.rarity)} {printId} — {chName}
+                    </option>
+                  );
+                })}
+              </select>
+              <button
+                type="button"
+                className={styles.characterNavBtn}
+                onClick={() => selectAdjacentCardPrint(1)}
+                disabled={cardPrints.length <= 1}
+                aria-label="Next card print"
+              >
+                →
+              </button>
+            </div>
+          </div>
+          <div className={styles.field}>
+            <label htmlFor="character-name-select">Character</label>
             <select
               id="character-name-select"
               value={selectedCharacterId ?? ""}
@@ -356,22 +412,56 @@ export function CardDesignEditor() {
         {activeSide === "back" && (
           <>
             <div className={styles.field}>
-              <label>OG image zoom</label>
+              <label>OG Image</label>
               <TextOffsetControl
                 label="Zoom"
-                value={design.backOgScale ?? 70}
+                value={design.backOgScale ?? DEFAULT_CARD_DESIGN.backOgScale}
                 onChange={(backOgScale) => updateDesign({ backOgScale })}
                 min={50}
                 max={300}
                 step={5}
                 valueSuffix="%"
               />
+              <TextOffsetControl
+                label="Down / Up"
+                value={design.backOgOffsetY ?? DEFAULT_CARD_DESIGN.backOgOffsetY}
+                onChange={(backOgOffsetY) => updateDesign({ backOgOffsetY })}
+                min={-120}
+                max={120}
+              />
+              <TextOffsetControl
+                label="Bottom border"
+                value={
+                  design.backOgBottomBorderOffsetY ??
+                  DEFAULT_CARD_DESIGN.backOgBottomBorderOffsetY
+                }
+                onChange={(backOgBottomBorderOffsetY) =>
+                  updateDesign({ backOgBottomBorderOffsetY })
+                }
+                min={-120}
+                max={120}
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Stats section border</label>
+              <TextOffsetControl
+                label="Down / Up"
+                value={
+                  design.backStatsBorderOffsetY ??
+                  DEFAULT_CARD_DESIGN.backStatsBorderOffsetY
+                }
+                onChange={(backStatsBorderOffsetY) =>
+                  updateDesign({ backStatsBorderOffsetY })
+                }
+                min={-120}
+                max={120}
+              />
             </div>
             <div className={styles.field}>
               <label>Front image ghost (background)</label>
               <TextOffsetControl
                 label="Opacity"
-                value={design.backGhostOpacity ?? 40}
+                value={design.backGhostOpacity ?? DEFAULT_CARD_DESIGN.backGhostOpacity}
                 onChange={(backGhostOpacity) =>
                   updateDesign({ backGhostOpacity })
                 }
@@ -386,13 +476,17 @@ export function CardDesignEditor() {
                 onChange={(backGhostOffsetX) =>
                   updateDesign({ backGhostOffsetX })
                 }
+                min={-120}
+                max={120}
               />
               <TextOffsetControl
                 label="Down / Up"
-                value={design.backGhostOffsetY ?? 0}
+                value={design.backGhostOffsetY ?? DEFAULT_CARD_DESIGN.backGhostOffsetY}
                 onChange={(backGhostOffsetY) =>
                   updateDesign({ backGhostOffsetY })
                 }
+                min={-120}
+                max={120}
               />
             </div>
             <div className={styles.field}>
@@ -512,10 +606,10 @@ export function CardDesignEditor() {
         )}
 
         <p className={styles.hint}>
-          Layout saves per character in browser localStorage. Committed tuning
-          lives in <code>data/card_editor_designs.json</code> (keyed by character
-          id). Export JSON includes a <code>repoFileSnippet</code> to paste into
-          that file.
+          Layout saves per card print in browser localStorage. Committed entries
+          live in <code>data/card_editor_designs.json</code> (<code>cards</code>{" "}
+          array: print id, rarity, character). Export JSON includes a{" "}
+          <code>repoFileSnippet</code> to merge into that file.
         </p>
       </aside>
 
@@ -538,33 +632,55 @@ export function CardDesignEditor() {
           </button>
         </div>
 
-        <EditableCardFace
-          side={activeSide}
-          portraitUrl={portraitUrl}
-          backPortraitUrl={backPortraitUrl}
-          meta={{
-            displayName: meta.displayName,
-            cardId: meta.cardId,
-            alignment: meta.alignment,
-            tier: cardBackTier,
-            realm: meta.realm,
-            home_plane: selectedCharacter?.home_plane ?? meta.home_plane,
-            home_location:
-              selectedCharacter?.home_location ?? meta.home_location,
-            home_district:
-              selectedCharacter?.home_district ?? meta.home_district,
-            description: meta.description,
-            seriesTitle: SERIES_TITLES[DEFAULT_SERIES_ID],
-            flavorText: meta.flavorText || undefined,
-            stats: cardBackStats,
-            gagStat: cardBackGagStat,
-          }}
-          design={design}
-        />
+        <div className={styles.previewWithNav}>
+          <button
+            type="button"
+            className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
+            onClick={() => selectAdjacentCharacter(-1)}
+            disabled={characters.length <= 1}
+            aria-label="Previous character"
+          >
+            ←
+          </button>
+          <EditableCardFace
+            side={activeSide}
+            portraitUrl={portraitUrl}
+            backPortraitUrl={backPortraitUrl}
+            meta={{
+              displayName: meta.displayName,
+              cardId: meta.cardId,
+              alignment: meta.alignment,
+              tier: cardBackTier,
+              realm: meta.realm,
+              home_plane: selectedCharacter?.home_plane ?? meta.home_plane,
+              home_location:
+                selectedCharacter?.home_location ?? meta.home_location,
+              home_district:
+                selectedCharacter?.home_district ?? meta.home_district,
+              description: meta.description,
+              seriesFooterLine:
+                meta.seriesFooterLine ||
+                `${getCardRaritySymbol(selectedCardPrint?.rarity ?? "common")} ${formatCardPrintId(selectedCardPrintId ?? "")} – ${SERIES_TITLES[DEFAULT_SERIES_ID]}`,
+              flavorText: meta.flavorText || undefined,
+              stats: cardBackStats,
+              gagStat: cardBackGagStat,
+            }}
+            design={design}
+          />
+          <button
+            type="button"
+            className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
+            onClick={() => selectAdjacentCharacter(1)}
+            disabled={characters.length <= 1}
+            aria-label="Next character"
+          >
+            →
+          </button>
+        </div>
 
         <p className={styles.hint}>
           Preview at 300×420px — export final art externally at print resolution.
-          Use Export JSON to update the repo record for this character.
+          Use Export JSON to update the repo record for this card print.
         </p>
       </section>
     </div>

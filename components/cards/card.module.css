@@ -1,6 +1,7 @@
 .card {
   --card-width: 200px;
   --card-height: 280px;
+  --back-stats-top: calc(var(--card-height) * 276 / 420);
   width: var(--card-width);
   height: var(--card-height);
   perspective: 1200px;
@@ -155,13 +156,23 @@
 }
 
 .backContent {
-  padding: 0.75rem calc(0.75rem + 2px);
+  padding: 0.4rem calc(0.75rem + 2px) 0.75rem;
   height: 100%;
   display: flex;
   flex-direction: column;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
   font-size: 0.7rem;
   color: #cbd5e0;
   text-transform: none;
+  position: relative;
+}
+
+.backTopStack {
+  flex-shrink: 0;
+  max-height: var(--back-stats-top);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .backHeader {
@@ -169,6 +180,11 @@
   border-bottom: 1px solid #4a5568;
   padding-bottom: 0.4rem;
   margin-bottom: 0.4rem;
+}
+
+.backHeader .backText {
+  margin: 0;
+  line-height: 1.4;
 }
 
 .backSectionDivider {
@@ -188,9 +204,10 @@
 
 .backSeriesFooter {
   margin-top: auto;
-  padding-top: 0.45rem;
-  border-top: 1px solid #4a5568;
-  text-align: center;
+  margin-bottom: 15px;
+  margin-right: 10px;
+  padding-top: 0.35rem;
+  text-align: right;
 }
 
 .backText {
@@ -202,17 +219,27 @@
 }
 
 .tierPowerLine {
-  text-align: center;
+  text-align: left;
 }
 
 .backSectionDivider.description {
   flex: 1;
+  min-height: 0;
   overflow: hidden;
   text-align: left;
 }
 
 .backStatsSection {
-  width: 100%;
+  position: absolute;
+  top: var(--back-stats-top);
+  left: calc(0.75rem + 2px);
+  right: calc(0.75rem + 2px);
+  z-index: 1;
+  width: auto;
+}
+
+.backStatsSection .tierPowerLine {
+  margin-top: 0;
 }
 
 .flavor {

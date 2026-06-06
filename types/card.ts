@@ -41,7 +41,10 @@ export interface GeneratedCardBack {
   tier: number;
   stats: CardStats;
   gagStat?: GagStatDisplay | null;
-  seriesTitle: string;
+  /** Full footer line, e.g. `● 001 – Coplanar Comics Trading Cards – Series 1`. */
+  seriesFooterLine: string;
+  /** @deprecated Use seriesFooterLine */
+  seriesTitle?: string;
   flavorText?: string;
 }
 

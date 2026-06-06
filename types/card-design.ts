@@ -22,6 +22,12 @@ export interface CardDesignConfig {
   logoOffsetY: number;
   /** Back OG art zoom (%). */
   backOgScale: number;
+  /** Back OG frame position tweak (px). +Y moves up. */
+  backOgOffsetY: number;
+  /** Back OG frame bottom border tweak (px). +Y raises bottom edge. */
+  backOgBottomBorderOffsetY: number;
+  /** Stats-section top border Y tweak (px). +Y moves divider/stats down. */
+  backStatsBorderOffsetY: number;
   /** Back metadata (#, alignment, home) font size (% of base 0.75rem). */
   backMetaFontSize: number;
   /** Back description font size (% of base 0.75rem). */
@@ -52,10 +58,14 @@ const DEFAULT_NAME_OFFSET_Y = 6;
 const DEFAULT_LOGO_SCALE = 270;
 const DEFAULT_LOGO_OFFSET_X = 64;
 const DEFAULT_LOGO_OFFSET_Y = -24;
-const DEFAULT_BACK_OG_SCALE = 70;
+const DEFAULT_BACK_OG_SCALE = 100;
+const DEFAULT_BACK_OG_OFFSET_Y = 0;
+const DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y = 0;
+const DEFAULT_BACK_STATS_BORDER_OFFSET_Y = 0;
 const DEFAULT_BACK_FONT_SIZE = 80;
-const DEFAULT_BACK_GHOST_OPACITY = 40;
-const DEFAULT_BACK_GHOST_OFFSET = 0;
+const DEFAULT_BACK_GHOST_OPACITY = 100;
+const DEFAULT_BACK_GHOST_OFFSET_X = -44;
+const DEFAULT_BACK_GHOST_OFFSET_Y = 80;
 const DEFAULT_FRONT_BORDER_GLOW = 100;
 const DEFAULT_BACK_BORDER_GLOW = 45;
 
@@ -116,6 +126,15 @@ export function normalizeCardDesign(
     logoOffsetX: toOffset(d.logoOffsetX, DEFAULT_LOGO_OFFSET_X),
     logoOffsetY: toOffset(d.logoOffsetY, DEFAULT_LOGO_OFFSET_Y),
     backOgScale: toScale(d.backOgScale, DEFAULT_BACK_OG_SCALE),
+    backOgOffsetY: toOffset(d.backOgOffsetY, DEFAULT_BACK_OG_OFFSET_Y),
+    backOgBottomBorderOffsetY: toOffset(
+      d.backOgBottomBorderOffsetY,
+      DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y
+    ),
+    backStatsBorderOffsetY: toOffset(
+      d.backStatsBorderOffsetY,
+      DEFAULT_BACK_STATS_BORDER_OFFSET_Y
+    ),
     backMetaFontSize: toBackTextFontSize(
       d.backMetaFontSize ?? legacyFontSize,
       DEFAULT_BACK_FONT_SIZE
@@ -137,8 +156,8 @@ export function normalizeCardDesign(
       d.backGhostOpacity,
       DEFAULT_BACK_GHOST_OPACITY
     ),
-    backGhostOffsetX: toOffset(d.backGhostOffsetX, DEFAULT_BACK_GHOST_OFFSET),
-    backGhostOffsetY: toOffset(d.backGhostOffsetY, DEFAULT_BACK_GHOST_OFFSET),
+    backGhostOffsetX: toOffset(d.backGhostOffsetX, DEFAULT_BACK_GHOST_OFFSET_X),
+    backGhostOffsetY: toOffset(d.backGhostOffsetY, DEFAULT_BACK_GHOST_OFFSET_Y),
   };
 }
 
@@ -146,13 +165,13 @@ export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
   front: {
     borderId: "classic-gold",
     backgroundId: "midnight-gradient",
-    fontId: "serif-display",
+    fontId: "rounded-friendly",
     layoutId: "front-minimal",
   },
   back: {
     borderId: "classic-gold",
     backgroundId: "slate-gradient",
-    fontId: "serif-display",
+    fontId: "rounded-friendly",
     layoutId: "back-classic",
   },
   portraitFit: "cover",
@@ -163,12 +182,15 @@ export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
   logoOffsetX: DEFAULT_LOGO_OFFSET_X,
   logoOffsetY: DEFAULT_LOGO_OFFSET_Y,
   backOgScale: DEFAULT_BACK_OG_SCALE,
+  backOgOffsetY: DEFAULT_BACK_OG_OFFSET_Y,
+  backOgBottomBorderOffsetY: DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y,
+  backStatsBorderOffsetY: DEFAULT_BACK_STATS_BORDER_OFFSET_Y,
   backMetaFontSize: DEFAULT_BACK_FONT_SIZE,
   backDescriptionFontSize: DEFAULT_BACK_FONT_SIZE,
   backStatsFontSize: DEFAULT_BACK_FONT_SIZE,
   frontBorderGlow: DEFAULT_FRONT_BORDER_GLOW,
   backBorderGlow: DEFAULT_BACK_BORDER_GLOW,
   backGhostOpacity: DEFAULT_BACK_GHOST_OPACITY,
-  backGhostOffsetX: DEFAULT_BACK_GHOST_OFFSET,
-  backGhostOffsetY: DEFAULT_BACK_GHOST_OFFSET,
+  backGhostOffsetX: DEFAULT_BACK_GHOST_OFFSET_X,
+  backGhostOffsetY: DEFAULT_BACK_GHOST_OFFSET_Y,
 };

@@ -1,26 +1,56 @@
 import cardEditorDesignsData from "@/data/card_editor_designs.json";
-import { normalizeCharacterId } from "@/lib/character-id";
-import type { CardDesignConfig } from "@/types/card-design";
-import type { CardEditorDesignsFile } from "@/types/card-editor-designs";
+import { characterIdsMatch, normalizeCharacterId } from "@/lib/character-id";
+import { formatCardPrintId } from "@/lib/format-card-series-footer";
+import type {
+  CardEditorDesignsFile,
+  CardPrintDefinition,
+} from "@/types/card-editor-designs";
 
-let cached: Record<string, Partial<CardDesignConfig>> | null = null;
+let cachedCards: CardPrintDefinition[] | null = null;
+let cachedByPrintId: Map<string, CardPrintDefinition> | null = null;
 
-export function getCardEditorDesignsMap(): Record<
-  string,
-  Partial<CardDesignConfig>
-> {
-  if (!cached) {
+function loadCards(): CardPrintDefinition[] {
+  if (!cachedCards) {
     const file = cardEditorDesignsData as CardEditorDesignsFile;
-    cached = { ...(file.designs ?? {}) };
-    for (const [id, design] of Object.entries(cached)) {
-      cached[normalizeCharacterId(id)] = design;
-    }
+    cachedCards = [...(file.cards ?? [])].sort((a, b) =>
+      formatCardPrintId(a.id).localeCompare(formatCardPrintId(b.id), undefined, {
+        numeric: true,
+      })
+    );
+    cachedByPrintId = new Map(
+      cachedCards.map((card) => [formatCardPrintId(card.id), card])
+    );
   }
-  return cached;
+  return cachedCards;
 }
 
-export function getCardEditorDesignForCharacter(
-  characterId: string
-): Partial<CardDesignConfig> | undefined {
-  return getCardEditorDesignsMap()[normalizeCharacterId(characterId)];
+export function getCardPrintDefinitions(): CardPrintDefinition[] {
+  return loadCards();
+}
+
+export function getCardPrintById(
+  cardPrintId: number | string
+): CardPrintDefinition | undefined {
+  loadCards();
+  return cachedByPrintId?.get(formatCardPrintId(cardPrintId));
+}
+
+export function getCardPrintsForCharacter(
+  characterId: string | number
+): CardPrintDefinition[] {
+  return loadCards().filter((card) =>
+    characterIdsMatch(card.character, characterId)
+  );
+}
+
+/** First print entry for a character (lowest product id). */
+export function getDefaultCardPrintForCharacter(
+  characterId: string | number
+): CardPrintDefinition | undefined {
+  const matches = getCardPrintsForCharacter(characterId);
+  return matches[0];
+}
+
+export function storageKeyForCardPrint(cardPrintId: number | string): string {
+  return `print:${formatCardPrintId(cardPrintId)}`;
 }

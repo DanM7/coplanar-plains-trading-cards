@@ -9,7 +9,10 @@ import type {
   CharacterStatRecord,
   CharacterStatsFile,
 } from "@/types/character-stats";
-import type { CardEditorDesignsFile } from "@/types/card-editor-designs";
+import type {
+  CardEditorDesignsFile,
+  CardPrintDefinition,
+} from "@/types/card-editor-designs";
 
 /** Stats rows from the current `data/character_stats.json` on disk. */
 export function getFreshCharacterStatRecords(): CharacterStatRecord[] {
@@ -33,8 +36,8 @@ export function getFreshCharacterGagStatRecords() {
   return Array.from(buildGagStatMapFromFile(file).values());
 }
 
-/** Per-character editor layouts from `data/card_editor_designs.json`. */
-export function getFreshCardEditorDesigns(): CardEditorDesignsFile["designs"] {
+/** Trading card print definitions from `data/card_editor_designs.json`. */
+export function getFreshCardPrintDefinitions(): CardPrintDefinition[] {
   const file = readDataJsonFile<CardEditorDesignsFile>("card_editor_designs.json");
-  return file.designs ?? {};
+  return [...(file.cards ?? [])].sort((a, b) => Number(a.id) - Number(b.id));
 }

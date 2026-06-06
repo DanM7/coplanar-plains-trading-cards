@@ -1,10 +1,14 @@
-import { getCardEditorDesignForCharacter } from "@/lib/card-editor-designs-loader";
+import {
+  getCardPrintById,
+  storageKeyForCardPrint,
+} from "@/lib/card-editor-designs-loader";
 import { normalizeCharacterId } from "@/lib/character-id";
 import {
   DEFAULT_CARD_DESIGN,
   normalizeCardDesign,
   type CardDesignConfig,
 } from "@/types/card-design";
+import type { CardPrintDefinition } from "@/types/card-editor-designs";
 
 const STORAGE_PREFIX = "coplanar-comics-card-design:";
 
@@ -20,15 +24,14 @@ function loadDesignFromStorageKey(key: string): Partial<CardDesignConfig> | null
 }
 
 /**
- * Merges default → browser (local) → repo (committed per character id).
- * Repo wins on conflicting keys so checked-in tuning is the source of truth.
+ * Merges default → browser (per print, then per character/file) → repo card entry.
  */
-export function mergeCharacterDesign(
+export function mergeCardPrintDesign(
+  cardPrint: CardPrintDefinition | null,
   characterId: string | null,
-  frontFilename: string | null,
-  repoDesigns?: Record<string, Partial<CardDesignConfig>>
+  frontFilename: string | null
 ): CardDesignConfig {
-  const id = characterId ? normalizeCharacterId(characterId) : null;
+  const characterKey = characterId ? normalizeCharacterId(characterId) : null;
 
   let merged: Partial<CardDesignConfig> = { ...DEFAULT_CARD_DESIGN };
 
@@ -37,16 +40,44 @@ export function mergeCharacterDesign(
     if (byFile) merged = { ...merged, ...byFile };
   }
 
-  if (id) {
-    const byCharacter = loadDesignFromStorageKey(id);
+  if (characterKey) {
+    const byCharacter = loadDesignFromStorageKey(characterKey);
     if (byCharacter) merged = { ...merged, ...byCharacter };
+  }
 
-    const repo =
-      repoDesigns?.[id] ?? getCardEditorDesignForCharacter(id);
-    if (repo) merged = { ...merged, ...repo };
+  if (cardPrint) {
+    const byPrint = loadDesignFromStorageKey(storageKeyForCardPrint(cardPrint.id));
+    if (byPrint) merged = { ...merged, ...byPrint };
+    if (cardPrint.design) merged = { ...merged, ...cardPrint.design };
   }
 
   return normalizeCardDesign(merged);
+}
+
+/** @deprecated Use mergeCardPrintDesign with a card print entry. */
+export function mergeCharacterDesign(
+  characterId: string | null,
+  frontFilename: string | null,
+  repoDesigns?: Record<string, Partial<CardDesignConfig>>
+): CardDesignConfig {
+  const id = characterId ? normalizeCharacterId(characterId) : null;
+  const repoPrint: CardPrintDefinition | null =
+    id && repoDesigns?.[id]
+      ? {
+          id,
+          rarity: "common",
+          character: id,
+          design: repoDesigns[id],
+        }
+      : id
+        ? getCardPrintById(id) ?? null
+        : null;
+
+  if (repoPrint) {
+    return mergeCardPrintDesign(repoPrint, id, frontFilename);
+  }
+
+  return mergeCardPrintDesign(null, id, frontFilename);
 }
 
 export function storageKeyForCharacter(characterId: string): string {
@@ -54,21 +85,29 @@ export function storageKeyForCharacter(characterId: string): string {
 }
 
 export function buildRepoExportPayload(
-  characterId: string,
+  cardPrint: CardPrintDefinition,
   design: CardDesignConfig,
   options?: { frontFilename?: string | null; backFilename?: string | null }
 ) {
+  const entry: CardPrintDefinition = {
+    id: cardPrint.id,
+    rarity: cardPrint.rarity,
+    character: cardPrint.character,
+    ...(cardPrint.frontImage ? { frontImage: cardPrint.frontImage } : {}),
+    ...(cardPrint.backImage ? { backImage: cardPrint.backImage } : {}),
+    design,
+  };
+
   return {
     readme:
-      "Copy the `design` object into data/card_editor_designs.json under designs[characterId].",
-    characterId: normalizeCharacterId(characterId),
+      "Merge this entry into data/card_editor_designs.json (cards array). Match by print id.",
+    cardPrintId: cardPrint.id,
+    characterId: normalizeCharacterId(cardPrint.character),
     frontFilename: options?.frontFilename ?? null,
     backFilename: options?.backFilename ?? null,
     design,
     repoFileSnippet: {
-      designs: {
-        [normalizeCharacterId(characterId)]: design,
-      },
+      cards: [entry],
     },
   };
 }

@@ -13,8 +13,15 @@ import { formatCharacterBackHeaderLines } from "@/lib/format-character-home";
 import { CardStatBlocks } from "@/components/cards/CardStatBlocks";
 import type { GagStatDisplay } from "@/types/character-gag-stats";
 import type { CardStats } from "@/types/card";
-import type { CardDesignConfig, CardSide } from "@/types/card-design";
-import type { HomePlane, HomeRegion } from "@/types/character";
+import {
+  backStatsAnchorTopCssVar,
+} from "@/lib/back-card-layout";
+import {
+  DEFAULT_CARD_DESIGN,
+  type CardDesignConfig,
+  type CardSide,
+} from "@/types/card-design";
+import type { Alignment, HomePlane, HomeRegion } from "@/types/character";
 import styles from "./editor.module.css";
 
 export interface EditorCardMeta {
@@ -27,7 +34,7 @@ export interface EditorCardMeta {
   home_location: string;
   home_district: string;
   description: string;
-  seriesTitle: string;
+  seriesFooterLine: string;
   flavorText?: string;
   stats: CardStats;
   gagStat?: GagStatDisplay | null;
@@ -127,10 +134,24 @@ export function EditableCardFace({
       : sideDesign.layoutId === "back-lore"
         ? styles.layoutBackLore
         : "";
+  const isClassicBackLayout =
+    sideDesign.layoutId !== "back-compact" &&
+    sideDesign.layoutId !== "back-lore";
 
   const backOgScale = Number.isFinite(design.backOgScale)
     ? design.backOgScale
-    : 70;
+    : DEFAULT_CARD_DESIGN.backOgScale;
+  const backOgOffsetY = Number.isFinite(design.backOgOffsetY)
+    ? design.backOgOffsetY
+    : DEFAULT_CARD_DESIGN.backOgOffsetY;
+  const backOgBottomBorderOffsetY = Number.isFinite(
+    design.backOgBottomBorderOffsetY
+  )
+    ? design.backOgBottomBorderOffsetY
+    : DEFAULT_CARD_DESIGN.backOgBottomBorderOffsetY;
+  const backStatsBorderOffsetY = Number.isFinite(design.backStatsBorderOffsetY)
+    ? design.backStatsBorderOffsetY
+    : DEFAULT_CARD_DESIGN.backStatsBorderOffsetY;
   const backMetaFontSize = Number.isFinite(design.backMetaFontSize)
     ? design.backMetaFontSize
     : 80;
@@ -142,13 +163,13 @@ export function EditableCardFace({
     : 80;
   const backGhostOpacity = Number.isFinite(design.backGhostOpacity)
     ? design.backGhostOpacity
-    : 40;
+    : DEFAULT_CARD_DESIGN.backGhostOpacity;
   const backGhostOffsetX = Number.isFinite(design.backGhostOffsetX)
     ? design.backGhostOffsetX
-    : 0;
+    : DEFAULT_CARD_DESIGN.backGhostOffsetX;
   const backGhostOffsetY = Number.isFinite(design.backGhostOffsetY)
     ? design.backGhostOffsetY
-    : 0;
+    : DEFAULT_CARD_DESIGN.backGhostOffsetY;
   const ghostOffsetX = backGhostOffsetX;
   const ghostOffsetY = backGhostOffsetY;
   const ghostScale = design.portraitScale / 100;
@@ -165,10 +186,25 @@ export function EditableCardFace({
     home_district: meta.home_district,
   });
 
+  const backCanvasStyle = isClassicBackLayout
+    ? ({
+        "--back-stats-top": backStatsAnchorTopCssVar(
+          "var(--card-h, 420px)",
+          backStatsBorderOffsetY
+        ),
+      } as CSSProperties)
+    : undefined;
+
+  const ogFrameStyle = {
+    "--og-scale": backOgScale / 100,
+    "--og-offset-y": `${backOgOffsetY}px`,
+    "--og-bottom-border-offset": `${backOgBottomBorderOffsetY}px`,
+  } as CSSProperties;
+
   return (
     <div
       className={`${styles.cardCanvas} ${backLayoutClass}`}
-      style={borderStyle}
+      style={{ ...borderStyle, ...backCanvasStyle }}
     >
       <div
         className={`${styles.cardFace} ${styles.cardFaceBack} ${styles.cardFaceBackSentence} ${isFoil ? styles.foilAnim : ""}`}
@@ -192,35 +228,35 @@ export function EditableCardFace({
             />
           </div>
         ) : null}
-        {backPortraitUrl ? (
-          <div
-            className={styles.backOgFrame}
-            style={
-              {
-                "--og-scale": backOgScale / 100,
-              } as CSSProperties
-            }
-          >
-            <div className={styles.backOgScaler}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={backPortraitUrl} alt="" />
-            </div>
-          </div>
-        ) : null}
-        <div className={styles.backBody}>
-          <div className={styles.backMain}>
-            <header
-              className={styles.backHeader}
-              style={sectionFontStyle(backMetaFontSize)}
-            >
-              <p className={styles.backText}>{idAlignmentLine}</p>
-              <p className={styles.backText}>{homeLine}</p>
-            </header>
-            <div
-              className={styles.backSectionDivider}
-              style={sectionFontStyle(backDescriptionFontSize)}
-            >
-              <p className={styles.backText}>{meta.description}</p>
+        {isClassicBackLayout ? (
+          <>
+            <div className={styles.backTopStack}>
+              {backPortraitUrl ? (
+                <div
+                  className={styles.backOgFrame}
+                  style={ogFrameStyle}
+                >
+                  <div className={styles.backOgScaler}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={backPortraitUrl} alt="" />
+                  </div>
+                </div>
+              ) : null}
+              <div className={styles.backBody}>
+                <header
+                  className={styles.backHeader}
+                  style={sectionFontStyle(backMetaFontSize)}
+                >
+                  <p className={styles.backText}>{idAlignmentLine}</p>
+                  <p className={styles.backText}>{homeLine}</p>
+                </header>
+                <div
+                  className={styles.backSectionDivider}
+                  style={sectionFontStyle(backDescriptionFontSize)}
+                >
+                  <p className={styles.backText}>{meta.description}</p>
+                </div>
+              </div>
             </div>
             <div
               className={styles.backStatsSection}
@@ -234,15 +270,65 @@ export function EditableCardFace({
                 stats={meta.stats}
                 gagStat={meta.gagStat}
               />
+              {meta.flavorText ? (
+                <p className={styles.flavorText}>{meta.flavorText}</p>
+              ) : null}
             </div>
-            {meta.flavorText ? (
-              <p className={styles.flavorText}>{meta.flavorText}</p>
+            <footer className={styles.backFooter}>
+              <p className={styles.seriesTitle}>{meta.seriesFooterLine}</p>
+            </footer>
+          </>
+        ) : (
+          <>
+            {backPortraitUrl ? (
+              <div
+                className={styles.backOgFrame}
+                style={ogFrameStyle}
+              >
+                <div className={styles.backOgScaler}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={backPortraitUrl} alt="" />
+                </div>
+              </div>
             ) : null}
-          </div>
-          <footer className={styles.backFooter}>
-            <p className={styles.seriesTitle}>{meta.seriesTitle}</p>
-          </footer>
-        </div>
+            <div className={styles.backBody}>
+              <div className={styles.backMain}>
+                <header
+                  className={styles.backHeader}
+                  style={sectionFontStyle(backMetaFontSize)}
+                >
+                  <p className={styles.backText}>{idAlignmentLine}</p>
+                  <p className={styles.backText}>{homeLine}</p>
+                </header>
+                <div
+                  className={styles.backSectionDivider}
+                  style={sectionFontStyle(backDescriptionFontSize)}
+                >
+                  <p className={styles.backText}>{meta.description}</p>
+                </div>
+                <div
+                  className={styles.backStatsSection}
+                  style={sectionFontStyle(backStatsFontSize)}
+                >
+                  <p className={`${styles.backText} ${styles.tierPowerLine}`}>
+                    {formatTierPowerLine(meta.stats, meta.tier)}
+                  </p>
+                  <CardStatBlocks
+                    className={styles.backText}
+                    stats={meta.stats}
+                    gagStat={meta.gagStat}
+                  />
+                </div>
+                {meta.flavorText ? (
+                  <p className={styles.flavorText}>{meta.flavorText}</p>
+                ) : null}
+              </div>
+              <footer className={styles.backFooter}>
+                <p className={styles.seriesTitle}>{meta.seriesFooterLine}</p>
+              </footer>
+            </div>
+          </>
+        )}
       </div>
       <div className={styles.cardBorder} aria-hidden />
     </div>
