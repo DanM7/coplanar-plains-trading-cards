@@ -97,6 +97,24 @@ export function CardDesignEditor() {
     ? moveDisplaysFromRecord(selectedMoveRecord)
     : [];
 
+  const cardPreviewMeta = {
+    displayName: meta.displayName,
+    cardId: meta.cardId,
+    alignment: meta.alignment,
+    tier: cardBackTier,
+    realm: meta.realm,
+    home_plane: selectedCharacter?.home_plane ?? meta.home_plane,
+    home_location: selectedCharacter?.home_location ?? meta.home_location,
+    home_district: selectedCharacter?.home_district ?? meta.home_district,
+    description: meta.description,
+    seriesFooterLine:
+      meta.seriesFooterLine ||
+      `${getCardRaritySymbol(selectedCardPrint?.rarity ?? "common")} ${formatCardPrintId(selectedCardPrintId ?? "")} – ${SERIES_TITLES[DEFAULT_SERIES_ID]}`,
+    flavorText: meta.flavorText || undefined,
+    stats: cardBackStats,
+    moves: cardBackMoves,
+  };
+
   return (
     <div className={styles.editor}>
       <aside className={styles.panel}>
@@ -420,25 +438,6 @@ export function CardDesignEditor() {
                 step={5}
                 valueSuffix="%"
               />
-              <TextOffsetControl
-                label="Down / Up"
-                value={design.backOgOffsetY ?? DEFAULT_CARD_DESIGN.backOgOffsetY}
-                onChange={(backOgOffsetY) => updateDesign({ backOgOffsetY })}
-                min={-120}
-                max={120}
-              />
-              <TextOffsetControl
-                label="Bottom border"
-                value={
-                  design.backOgBottomBorderOffsetY ??
-                  DEFAULT_CARD_DESIGN.backOgBottomBorderOffsetY
-                }
-                onChange={(backOgBottomBorderOffsetY) =>
-                  updateDesign({ backOgBottomBorderOffsetY })
-                }
-                min={-120}
-                max={120}
-              />
             </div>
             <div className={styles.field}>
               <label>Stats section border</label>
@@ -627,12 +626,6 @@ export function CardDesignEditor() {
 
       <section className={styles.previewArea}>
         <div className={styles.previewToolbar}>
-          <button type="button" onClick={() => setActiveSide("front")}>
-            Show front
-          </button>
-          <button type="button" onClick={() => setActiveSide("back")}>
-            Show back
-          </button>
           <button type="button" onClick={saveToLocalStorage}>
             Save layout locally
           </button>
@@ -644,50 +637,43 @@ export function CardDesignEditor() {
           </button>
         </div>
 
-        <div className={styles.previewWithNav}>
-          <button
-            type="button"
-            className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
-            onClick={() => selectAdjacentCharacter(-1)}
-            disabled={characters.length <= 1}
-            aria-label="Previous character"
-          >
-            ←
-          </button>
-          <EditableCardFace
-            side={activeSide}
-            portraitUrl={portraitUrl}
-            backPortraitUrl={backPortraitUrl}
-            meta={{
-              displayName: meta.displayName,
-              cardId: meta.cardId,
-              alignment: meta.alignment,
-              tier: cardBackTier,
-              realm: meta.realm,
-              home_plane: selectedCharacter?.home_plane ?? meta.home_plane,
-              home_location:
-                selectedCharacter?.home_location ?? meta.home_location,
-              home_district:
-                selectedCharacter?.home_district ?? meta.home_district,
-              description: meta.description,
-              seriesFooterLine:
-                meta.seriesFooterLine ||
-                `${getCardRaritySymbol(selectedCardPrint?.rarity ?? "common")} ${formatCardPrintId(selectedCardPrintId ?? "")} – ${SERIES_TITLES[DEFAULT_SERIES_ID]}`,
-              flavorText: meta.flavorText || undefined,
-              stats: cardBackStats,
-              moves: cardBackMoves,
-            }}
-            design={design}
-          />
-          <button
-            type="button"
-            className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
-            onClick={() => selectAdjacentCharacter(1)}
-            disabled={characters.length <= 1}
-            aria-label="Next character"
-          >
-            →
-          </button>
+        <div className={styles.previewDual}>
+          <div className={styles.previewDualCards}>
+            <EditableCardFace
+              side="front"
+              portraitUrl={portraitUrl}
+              backPortraitUrl={backPortraitUrl}
+              meta={cardPreviewMeta}
+              design={design}
+            />
+            <EditableCardFace
+              side="back"
+              portraitUrl={portraitUrl}
+              backPortraitUrl={backPortraitUrl}
+              meta={cardPreviewMeta}
+              design={design}
+            />
+          </div>
+          <div className={styles.previewCharNav}>
+            <button
+              type="button"
+              className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
+              onClick={() => selectAdjacentCharacter(-1)}
+              disabled={characters.length <= 1}
+              aria-label="Previous character"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              className={`${styles.characterNavBtn} ${styles.characterNavBtnPreview}`}
+              onClick={() => selectAdjacentCharacter(1)}
+              disabled={characters.length <= 1}
+              aria-label="Next character"
+            >
+              →
+            </button>
+          </div>
         </div>
 
         <p className={styles.hint}>

@@ -23,10 +23,6 @@ export interface CardDesignConfig {
   logoOffsetY: number;
   /** Back OG art zoom (%). */
   backOgScale: number;
-  /** Back OG frame position tweak (px). +Y moves up. */
-  backOgOffsetY: number;
-  /** Back OG frame bottom border tweak (px). +Y raises bottom edge. */
-  backOgBottomBorderOffsetY: number;
   /** Stats-section top border Y tweak (px). +Y moves divider/stats down. */
   backStatsBorderOffsetY: number;
   /** Back metadata (#, alignment, home) font size (% of base 0.75rem). */
@@ -63,11 +59,9 @@ const DEFAULT_LOGO_SCALE = 270;
 const DEFAULT_LOGO_OFFSET_X = 64;
 const DEFAULT_LOGO_OFFSET_Y = -24;
 const DEFAULT_BACK_OG_SCALE = 100;
-const DEFAULT_BACK_OG_OFFSET_Y = 0;
-const DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y = 0;
 const DEFAULT_BACK_STATS_BORDER_OFFSET_Y = 0;
 const DEFAULT_BACK_FONT_SIZE = 85;
-const DEFAULT_BACK_GHOST_OPACITY = 100;
+const DEFAULT_BACK_GHOST_OPACITY = 50;
 const DEFAULT_BACK_GHOST_OFFSET_Y = 0;
 const DEFAULT_BACK_GHOST_MASK_OFFSET_X = 0;
 const DEFAULT_BACK_GHOST_MASK_OFFSET_Y = 0;
@@ -128,11 +122,6 @@ export function normalizeCardDesign(
     logoOffsetX: toOffset(d.logoOffsetX, DEFAULT_LOGO_OFFSET_X),
     logoOffsetY: toOffset(d.logoOffsetY, DEFAULT_LOGO_OFFSET_Y),
     backOgScale: toScale(d.backOgScale, DEFAULT_BACK_OG_SCALE),
-    backOgOffsetY: toOffset(d.backOgOffsetY, DEFAULT_BACK_OG_OFFSET_Y),
-    backOgBottomBorderOffsetY: toOffset(
-      d.backOgBottomBorderOffsetY,
-      DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y
-    ),
     backStatsBorderOffsetY: toOffset(
       d.backStatsBorderOffsetY,
       DEFAULT_BACK_STATS_BORDER_OFFSET_Y
@@ -191,8 +180,6 @@ export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
   logoOffsetX: DEFAULT_LOGO_OFFSET_X,
   logoOffsetY: DEFAULT_LOGO_OFFSET_Y,
   backOgScale: DEFAULT_BACK_OG_SCALE,
-  backOgOffsetY: DEFAULT_BACK_OG_OFFSET_Y,
-  backOgBottomBorderOffsetY: DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y,
   backStatsBorderOffsetY: DEFAULT_BACK_STATS_BORDER_OFFSET_Y,
   backMetaFontSize: DEFAULT_BACK_FONT_SIZE,
   backDescriptionFontSize: DEFAULT_BACK_FONT_SIZE,

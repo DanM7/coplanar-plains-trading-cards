@@ -13,11 +13,7 @@
     {
       "id": "3",
       "rarity": "common",
-      "character": 3,
-      "design": {
-        "backOgOffsetY": 14,
-        "backOgBottomBorderOffsetY": 36
-      }
+      "character": 3
     },
     {
       "id": "4",

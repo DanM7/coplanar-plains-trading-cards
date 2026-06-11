@@ -136,14 +136,6 @@ export function EditableCardFace({
   const backOgScale = Number.isFinite(design.backOgScale)
     ? design.backOgScale
     : DEFAULT_CARD_DESIGN.backOgScale;
-  const backOgOffsetY = Number.isFinite(design.backOgOffsetY)
-    ? design.backOgOffsetY
-    : DEFAULT_CARD_DESIGN.backOgOffsetY;
-  const backOgBottomBorderOffsetY = Number.isFinite(
-    design.backOgBottomBorderOffsetY
-  )
-    ? design.backOgBottomBorderOffsetY
-    : DEFAULT_CARD_DESIGN.backOgBottomBorderOffsetY;
   const backStatsBorderOffsetY = Number.isFinite(design.backStatsBorderOffsetY)
     ? design.backStatsBorderOffsetY
     : DEFAULT_CARD_DESIGN.backStatsBorderOffsetY;
@@ -186,13 +178,7 @@ export function EditableCardFace({
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [
-    backPortraitUrl,
-    backOgScale,
-    backOgOffsetY,
-    backOgBottomBorderOffsetY,
-    isClassicBackLayout,
-  ]);
+  }, [backPortraitUrl, backOgScale, isClassicBackLayout]);
 
   const ghostLayerStyle = {
     opacity: backGhostOpacity / 100,
@@ -229,8 +215,6 @@ export function EditableCardFace({
 
   const ogFrameStyle = {
     "--og-scale": backOgScale / 100,
-    "--og-offset-y": `${backOgOffsetY}px`,
-    "--og-bottom-border-offset": `${backOgBottomBorderOffsetY}px`,
   } as CSSProperties;
 
   return (
