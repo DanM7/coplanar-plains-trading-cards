@@ -3,19 +3,12 @@
     {
       "id": "1",
       "rarity": "common",
-      "character": 1,
-      "design": {
-        "backGhostOffsetX": -90,
-        "backOgScale": 85
-      }
+      "character": 1
     },
     {
       "id": "2",
       "rarity": "common",
-      "character": 2,
-      "design": {
-        "backGhostOffsetX": -48
-      }
+      "character": 2
     },
     {
       "id": "3",
@@ -29,10 +22,7 @@
     {
       "id": "4",
       "rarity": "common",
-      "character": 4,
-      "design": {
-        "backOgScale": 85
-      }
+      "character": 4
     },
     {
       "id": "5",

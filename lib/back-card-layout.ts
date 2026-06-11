@@ -3,7 +3,7 @@
  * (OG zoom 100%, meta/description/stats fonts 80%, default padding).
  * Tier line Y measured from card top; scales with card height.
  */
-export const BACK_STATS_ANCHOR_TOP_AT_420 = 276;
+export const BACK_STATS_ANCHOR_TOP_AT_420 = 302;
 export const BACK_STATS_ANCHOR_REFERENCE_HEIGHT = 420;
 
 export function backStatsAnchorTopCssVar(

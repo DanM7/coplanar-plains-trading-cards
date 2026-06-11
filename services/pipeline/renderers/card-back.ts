@@ -1,6 +1,6 @@
 import { characterToCardStats } from "@/lib/cards-loader";
 import { getDefaultCardPrintForCharacter } from "@/lib/card-editor-designs-loader";
-import { gagStatForCharacterId } from "@/lib/character-gag-stats-loader";
+import { movesForCharacterId } from "@/lib/character-moves-loader";
 import { formatCharacterBackHeaderLines } from "@/lib/format-character-home";
 import { formatCardSeriesFooter } from "@/lib/format-card-series-footer";
 import type { Character } from "@/types/character";
@@ -35,7 +35,7 @@ export function renderCardBack(
     }),
     tier: character.tier,
     stats,
-    gagStat: gagStatForCharacterId(character.id),
+    moves: movesForCharacterId(character.id),
     seriesFooterLine,
     seriesTitle: series.title,
     flavorText,

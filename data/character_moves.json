@@ -1,0 +1,60 @@
+{
+  "moves": [
+    {
+      "id": 1,
+      "move1": "Thagomizer Whip",
+      "move1_value": 2,
+      "move2": "Off-Key Screech",
+      "move2_value": 2
+    },
+    {
+      "id": 2,
+      "move1": "Adorable Vigilance",
+      "move1_value": 1,
+      "move2": "Forest Trail Hop",
+      "move2_value": 1
+    },
+    {
+      "id": 3,
+      "move1": "Spring Stomp",
+      "move1_value": 1,
+      "move2": "Boingy Pranks",
+      "move2_value": 2
+    },
+    {
+      "id": 4,
+      "move1": "Muck Mash",
+      "move1_value": 4,
+      "move2": "Stink Bomb",
+      "move2_value": 4
+    },
+    {
+      "id": 5,
+      "move1": "Gnarl",
+      "move1_value": 2,
+      "move2": "Skyward Slam",
+      "move2_value": 3
+    },
+    {
+      "id": 6,
+      "move1": "Shape-Shifting Showoff",
+      "move1_value": 3,
+      "move2": "Angle Assault",
+      "move2_value": 3
+    },
+    {
+      "id": 7,
+      "move1": "Rayfire",
+      "move1_value": 3,
+      "move2": "Geometric Noir",
+      "move2_value": 3
+    },
+    {
+      "id": 8,
+      "move1": "Comedic Wiggle",
+      "move1_value": 5,
+      "move2": "",
+      "move2_value": 0
+    }
+  ]
+}

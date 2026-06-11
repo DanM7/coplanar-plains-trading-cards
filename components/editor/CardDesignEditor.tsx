@@ -10,6 +10,7 @@ import {
 import { SERIES_TITLES, DEFAULT_SERIES_ID } from "@/constants/series";
 import { characterIdsMatch } from "@/lib/character-id";
 import { formatCardPrintId } from "@/lib/format-card-series-footer";
+import { moveDisplaysFromRecord } from "@/lib/character-moves-loader";
 import { useCardDesignEditor } from "@/hooks/useCardDesignEditor";
 import { CharacterStatsPanel } from "./CharacterStatsPanel";
 import { CollapsibleSection } from "./CollapsibleSection";
@@ -38,7 +39,7 @@ export function CardDesignEditor() {
     selectAdjacentCardPrint,
     selectedCharacter,
     selectedStatRecord,
-    selectedGagStatRecord,
+    selectedMoveRecord,
     selectedFrontAsset,
     selectedBackAsset,
     metaLocked,
@@ -92,12 +93,9 @@ export function CardDesignEditor() {
   const cardBackTier =
     selectedStatRecord?.tier ?? selectedCharacter?.tier ?? meta.tier;
 
-  const cardBackGagStat = selectedGagStatRecord
-    ? {
-        name: selectedGagStatRecord.gag_stat_name,
-        value: selectedGagStatRecord.gag_stat_value,
-      }
-    : null;
+  const cardBackMoves = selectedMoveRecord
+    ? moveDisplaysFromRecord(selectedMoveRecord)
+    : [];
 
   return (
     <div className={styles.editor}>
@@ -471,10 +469,25 @@ export function CardDesignEditor() {
                 valueSuffix="%"
               />
               <TextOffsetControl
-                label="Left / Right"
-                value={design.backGhostOffsetX ?? 0}
-                onChange={(backGhostOffsetX) =>
-                  updateDesign({ backGhostOffsetX })
+                label="Opacity Left / Right"
+                value={
+                  design.backGhostMaskOffsetX ??
+                  DEFAULT_CARD_DESIGN.backGhostMaskOffsetX
+                }
+                onChange={(backGhostMaskOffsetX) =>
+                  updateDesign({ backGhostMaskOffsetX })
+                }
+                min={-120}
+                max={120}
+              />
+              <TextOffsetControl
+                label="Opacity Down / Up"
+                value={
+                  design.backGhostMaskOffsetY ??
+                  DEFAULT_CARD_DESIGN.backGhostMaskOffsetY
+                }
+                onChange={(backGhostMaskOffsetY) =>
+                  updateDesign({ backGhostMaskOffsetY })
                 }
                 min={-120}
                 max={120}
@@ -493,7 +506,7 @@ export function CardDesignEditor() {
               <label>Metadata font size</label>
               <TextOffsetControl
                 label="Metadata"
-                value={design.backMetaFontSize ?? 80}
+                value={design.backMetaFontSize ?? DEFAULT_CARD_DESIGN.backMetaFontSize}
                 onChange={(backMetaFontSize) =>
                   updateDesign({ backMetaFontSize })
                 }
@@ -507,7 +520,10 @@ export function CardDesignEditor() {
               <label>Description font size</label>
               <TextOffsetControl
                 label="Description"
-                value={design.backDescriptionFontSize ?? 80}
+                value={
+                  design.backDescriptionFontSize ??
+                  DEFAULT_CARD_DESIGN.backDescriptionFontSize
+                }
                 onChange={(backDescriptionFontSize) =>
                   updateDesign({ backDescriptionFontSize })
                 }
@@ -521,7 +537,7 @@ export function CardDesignEditor() {
               <label>Stats font size</label>
               <TextOffsetControl
                 label="Stats"
-                value={design.backStatsFontSize ?? 80}
+                value={design.backStatsFontSize ?? DEFAULT_CARD_DESIGN.backStatsFontSize}
                 onChange={(backStatsFontSize) =>
                   updateDesign({ backStatsFontSize })
                 }
@@ -553,18 +569,14 @@ export function CardDesignEditor() {
               </select>
             </div>
             <div className={styles.field}>
-              <label htmlFor="portrait-scale">
-                Portrait scale ({design.portraitScale}%)
-              </label>
-              <input
-                id="portrait-scale"
-                type="range"
-                min={80}
-                max={120}
-                value={design.portraitScale}
-                onChange={(e) =>
-                  updateDesign({ portraitScale: parseInt(e.target.value, 10) })
+              <TextOffsetControl
+                label="Portrait Down / Up"
+                value={
+                  design.portraitOffsetY ?? DEFAULT_CARD_DESIGN.portraitOffsetY
                 }
+                onChange={(portraitOffsetY) => updateDesign({ portraitOffsetY })}
+                min={-120}
+                max={120}
               />
             </div>
             <div className={styles.field}>
@@ -663,7 +675,7 @@ export function CardDesignEditor() {
                 `${getCardRaritySymbol(selectedCardPrint?.rarity ?? "common")} ${formatCardPrintId(selectedCardPrintId ?? "")} – ${SERIES_TITLES[DEFAULT_SERIES_ID]}`,
               flavorText: meta.flavorText || undefined,
               stats: cardBackStats,
-              gagStat: cardBackGagStat,
+              moves: cardBackMoves,
             }}
             design={design}
           />

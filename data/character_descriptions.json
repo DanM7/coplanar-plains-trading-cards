@@ -290,7 +290,7 @@
     },
     {
       "id": 33,
-      "name": "Uniman",
+      "name": "Uni-man",
       "alignment": "Good",
       "home_plane": "2D",
       "home_location": "Coplanar City",
@@ -299,7 +299,7 @@
     },
     {
       "id": 34,
-      "name": "Shatered",
+      "name": "Shattered",
       "alignment": "Evil",
       "home_plane": "2D",
       "home_location": "Coplanar City",
@@ -475,6 +475,426 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "description": ""
+    },
+    {
+      "id": 54,
+      "name": "Mr. Big Stuff",
+      "alignment": "Neutral",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": ""
+    },
+    {
+      "id": 55,
+      "name": "Gas",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": ""
+    },
+    {
+      "id": 56,
+      "name": "Wrecking Ball",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": ""
+    },
+    {
+      "id": 57,
+      "name": "Ochindew",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": ""
+    },
+    {
+      "id": 58,
+      "name": "Spotlight",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "description": "A heroic figure from Sketchline Fields who uses his spotlight to illuminate the darkness and guide others through the district’s dangerous alleys."
+    },
+    {
+      "id": 59,
+      "name": "Buzzard",
+      "alignment": "Good",
+      "home_plane": "",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 60,
+      "name": "Powerline",
+      "alignment": "Evil",
+      "home_plane": "",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 61,
+      "name": "Sal the Radioactive Pizza Guy",
+      "alignment": "Neutral",
+      "home_plane": "Human",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 62,
+      "name": "Trajic",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 63,
+      "name": "Psycho Duck",
+      "alignment": "Evil",
+      "home_plane": "Human",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 64,
+      "name": "Spike Lord",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 65,
+      "name": "Arid Maker",
+      "alignment": "Good",
+      "home_plane": "Human",
+      "home_location": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 66,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 67,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 68,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 69,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 70,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 71,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 72,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 73,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 74,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 75,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+        "id": 76,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 77,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 78,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 79,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 80,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 81,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 82,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+          "id": 83,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 84,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 85,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 86,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+        "id": 87,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 88,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 89,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 90,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 91,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 92,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+        "id": 93,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 94,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 95,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 96,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 97,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 98,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 99,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 100,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 101,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 102,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 103,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
+      "description": ""
+    },
+    {
+      "id": 104,
+      "name": "",
+      "alignment": "",
+      "home_plane": "",
+      "home_district": "",
       "description": ""
     }
   ]

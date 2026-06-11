@@ -1,10 +1,10 @@
-import { buildGagStatMapFromFile } from "@/lib/character-gag-stats-loader";
+import { buildMoveMapFromFile } from "@/lib/character-moves-loader";
 import { buildCharactersFromDescriptions } from "@/lib/cards-loader";
 import { buildStatMapFromFile } from "@/lib/character-stats-loader";
 import { readDataJsonFile } from "@/lib/read-data-json.server";
 import type { Character } from "@/types/character";
 import type { CharacterDescriptionsFile } from "@/types/character";
-import type { CharacterGagStatsFile } from "@/types/character-gag-stats";
+import type { CharacterMovesFile } from "@/types/character-moves";
 import type {
   CharacterStatRecord,
   CharacterStatsFile,
@@ -30,10 +30,10 @@ export function getFreshCharacters(): Character[] {
   return buildCharactersFromDescriptions(descriptions, statsById);
 }
 
-/** Gag stat rows from the current `data/character_gag_stats.json` on disk. */
-export function getFreshCharacterGagStatRecords() {
-  const file = readDataJsonFile<CharacterGagStatsFile>("character_gag_stats.json");
-  return Array.from(buildGagStatMapFromFile(file).values());
+/** Move rows from the current `data/character_moves.json` on disk. */
+export function getFreshCharacterMoveRecords() {
+  const file = readDataJsonFile<CharacterMovesFile>("character_moves.json");
+  return Array.from(buildMoveMapFromFile(file).values());
 }
 
 /** Trading card print definitions from `data/card_editor_designs.json`. */

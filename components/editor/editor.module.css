@@ -228,7 +228,8 @@
 .cardCanvas {
   --card-w: 300px;
   --card-h: 420px;
-  --back-stats-top: calc(var(--card-h) * 276 / 420);
+  --back-stats-top: calc(var(--card-h) * 302 / 420);
+  --back-stats-bottom: 10px;
   width: var(--card-w);
   height: var(--card-h);
   position: relative;
@@ -384,6 +385,8 @@
 .cardFaceBack {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
   position: relative;
   overflow: hidden;
 }
@@ -394,30 +397,44 @@
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
-}
-
-.backGhostImage {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 115%;
-  height: 115%;
-  object-fit: cover;
-  object-position: center;
-  transform: translate(50%, 50%);
-  transform-origin: 100% 100%;
   -webkit-mask-image: radial-gradient(
-    circle at 50% 50%,
+    circle at calc(50% + var(--ghost-mask-offset-x, 0px))
+      calc(
+        var(--og-frame-height, 0px) +
+          (var(--card-h, 420px) - var(--og-frame-height, 0px)) / 2 -
+          var(--ghost-mask-offset-y, 0px)
+      ),
     #000 0%,
     #000 18%,
     transparent 62%
   );
   mask-image: radial-gradient(
-    circle at 50% 50%,
+    circle at calc(50% + var(--ghost-mask-offset-x, 0px))
+      calc(
+        var(--og-frame-height, 0px) +
+          (var(--card-h, 420px) - var(--og-frame-height, 0px)) / 2 -
+          var(--ghost-mask-offset-y, 0px)
+      ),
     #000 0%,
     #000 18%,
     transparent 62%
   );
+}
+
+.backGhostImage {
+  position: absolute;
+  left: 50%;
+  top: calc(
+    var(--og-frame-height, 0px) +
+      (var(--card-h, 420px) - var(--og-frame-height, 0px)) / 2 -
+      var(--ghost-offset-y, 0px)
+  );
+  width: 115%;
+  height: 115%;
+  object-fit: cover;
+  object-position: center;
+  transform: translate(-50%, -50%);
+  transform-origin: center center;
 }
 
 .backOgFrame,
@@ -477,35 +494,56 @@
 .cardCanvas:not(.layoutBackCompact):not(.layoutBackLore) .backTopStack {
   flex-shrink: 0;
   max-height: var(--back-stats-top);
+  min-height: 0;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
   z-index: 1;
+  background: none;
 }
 
 .cardCanvas:not(.layoutBackCompact):not(.layoutBackLore) .backBody {
   flex: 1;
   min-height: 0;
   padding-bottom: 0;
+  background: none;
+}
+
+.backStatsSection {
+  box-sizing: border-box;
+  padding-left: 12px;
+  padding-right: 12px;
+  display: flex;
+  flex-direction: column;
 }
 
 .cardCanvas:not(.layoutBackCompact):not(.layoutBackLore) .backStatsSection {
   position: absolute;
   top: var(--back-stats-top);
-  left: calc(0.75rem + 2px);
-  right: calc(0.75rem + 2px);
-  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: var(--back-stats-bottom);
+  z-index: 3;
   width: auto;
+  margin-top: 0;
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 0.35rem;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
 }
 
 .cardCanvas:not(.layoutBackCompact):not(.layoutBackLore) .backStatsSection .tierPowerLine {
   margin-top: 0;
 }
 
-.cardCanvas:not(.layoutBackCompact):not(.layoutBackLore) .backFooter {
-  position: relative;
-  z-index: 1;
+.backStatsSection .seriesTitle {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  text-align: right;
+  flex-shrink: 0;
 }
 
 .backMain {
@@ -534,15 +572,6 @@
   margin-bottom: 0.35rem;
 }
 
-.backFooter {
-  flex-shrink: 0;
-  margin-top: auto;
-  margin-bottom: 10px;
-  margin-right: 10px;
-  padding-top: 0.35rem;
-  text-align: right;
-}
-
 .seriesTitle {
   font-size: 0.52rem;
   text-transform: none;
@@ -550,6 +579,7 @@
   color: #c9a227;
   margin: 0;
   line-height: 1.35;
+  background: none;
 }
 
 .backText {

@@ -1,7 +1,7 @@
 import type { Alignment, HomeRegion } from "./character";
-import type { GagStatDisplay } from "./character-gag-stats";
+import type { MoveDisplay } from "./character-moves";
 
-export type { GagStatDisplay };
+export type { MoveDisplay };
 
 export interface CardStats {
   strength: number | null;
@@ -40,7 +40,7 @@ export interface GeneratedCardBack {
   homeLine: string;
   tier: number;
   stats: CardStats;
-  gagStat?: GagStatDisplay | null;
+  moves?: MoveDisplay[];
   /** Full footer line, e.g. `● 001 – Coplanar Comics Trading Cards – Series 1`. */
   seriesFooterLine: string;
   /** @deprecated Use seriesFooterLine */

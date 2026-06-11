@@ -36,7 +36,7 @@ import {
 import type { CardPrintDefinition } from "@/types/card-editor-designs";
 import type { CardStats } from "@/types/card";
 import type { Alignment, Character } from "@/types/character";
-import type { CharacterGagStatRecord } from "@/types/character-gag-stats";
+import type { CharacterMoveRecord } from "@/types/character-moves";
 import type { CharacterStatRecord } from "@/types/character-stats";
 
 
@@ -123,6 +123,14 @@ function withFrontDefaults(design: CardDesignConfig): CardDesignConfig {
       ...design.front,
 
       layoutId: "front-minimal",
+
+      fontId: "rounded-friendly",
+
+    },
+
+    back: {
+
+      ...design.back,
 
       fontId: "rounded-friendly",
 
@@ -288,9 +296,7 @@ export function useCardDesignEditor() {
 
   const [statRecords, setStatRecords] = useState<CharacterStatRecord[]>([]);
 
-  const [gagStatRecords, setGagStatRecords] = useState<CharacterGagStatRecord[]>(
-    []
-  );
+  const [moveRecords, setMoveRecords] = useState<CharacterMoveRecord[]>([]);
 
   const [cardPrints, setCardPrints] = useState<CardPrintDefinition[]>([]);
 
@@ -509,7 +515,7 @@ export function useCardDesignEditor() {
           backData,
           descriptionsData,
           statsFileData,
-          gagData,
+          movesData,
           cardPrintsData,
         ] = await Promise.all([
           devFetchJson<{ assets: RawAssetEntry[] }>(
@@ -522,8 +528,8 @@ export function useCardDesignEditor() {
           devFetchJson<{ stats: CharacterStatRecord[] }>(
             "/api/dev/character-stats"
           ),
-          devFetchJson<{ gag_stats: CharacterGagStatRecord[] }>(
-            "/api/dev/character-gag-stats"
+          devFetchJson<{ moves: CharacterMoveRecord[] }>(
+            "/api/dev/character-moves"
           ),
           devFetchJson<{ cards: CardPrintDefinition[] }>(
             "/api/dev/card-editor-designs"
@@ -547,7 +553,7 @@ export function useCardDesignEditor() {
 
         setCardPrints(loadedCardPrints);
         setStatRecords(statsFileData?.stats ?? []);
-        setGagStatRecords(gagData?.gag_stats ?? []);
+        setMoveRecords(movesData?.moves ?? []);
         setCharacters(loadedCharacters);
         setFrontAssets(loadedFrontAssets);
         setBackAssets(loadedBackAssets);
@@ -649,10 +655,8 @@ export function useCardDesignEditor() {
 
   );
 
-  const selectedGagStatRecord = gagStatRecords.find(
-
+  const selectedMoveRecord = moveRecords.find(
     (r) => r.id === selectedCharacterId
-
   );
 
   const metaLocked = Boolean(selectedCharacter);
@@ -806,11 +810,11 @@ export function useCardDesignEditor() {
 
     selectedStatRecord,
 
-    selectedGagStatRecord,
+    selectedMoveRecord,
 
     statRecords,
 
-    gagStatRecords,
+    moveRecords,
 
     selectedFrontAsset,
 

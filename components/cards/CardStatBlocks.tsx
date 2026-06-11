@@ -1,19 +1,25 @@
 import type { CSSProperties } from "react";
-import { GAG_STAT_COLOR, coreStatBlockRows } from "@/lib/card-stat-blocks";
-import type { GagStatDisplay } from "@/types/character-gag-stats";
+import {
+  MOVE_STAT_COLOR,
+  LEFT_STAT_COLUMN_KEYS,
+  RIGHT_STAT_COLUMN_KEYS,
+  statBlockRowsForKeys,
+  type StatBlockRowData,
+} from "@/lib/card-stat-blocks";
+import type { MoveDisplay } from "@/types/character-moves";
 import {
   MAX_CORE_STAT_BLOCKS,
-  MAX_GAG_STAT_BLOCKS,
-} from "@/types/character-gag-stats";
+  MAX_MOVE_STAT_BLOCKS,
+} from "@/types/character-moves";
 import type { CardStats } from "@/types/card";
 
 import styles from "./stat-blocks.module.css";
 
-export type { GagStatDisplay };
+export type { MoveDisplay };
 
 interface CardStatBlocksProps {
   stats: CardStats;
-  gagStat?: GagStatDisplay | null;
+  moves?: MoveDisplay[];
   className?: string;
 }
 
@@ -22,11 +28,13 @@ function StatBlockRow({
   value,
   maxBlocks,
   color,
+  isMove,
 }: {
   label: string;
   value: number | null | undefined;
   maxBlocks: number;
   color: string;
+  isMove?: boolean;
 }) {
   const filled =
     typeof value === "number" && Number.isFinite(value)
@@ -36,7 +44,10 @@ function StatBlockRow({
   const rowStyle = { "--stat-color": color } as CSSProperties;
 
   return (
-    <div className={styles.statBlockRow} style={rowStyle}>
+    <div
+      className={`${styles.statBlockRow}${isMove ? ` ${styles.statBlockRowMove}` : ""}`}
+      style={rowStyle}
+    >
       <span className={styles.statBlockLabel}>{label}</span>
       <span
         className={styles.statBlocks}
@@ -56,32 +67,56 @@ function StatBlockRow({
   );
 }
 
-export function CardStatBlocks({
-  stats,
-  gagStat,
-  className,
-}: CardStatBlocksProps) {
-  const rows = coreStatBlockRows(stats);
-
+function StatColumn({ rows }: { rows: StatBlockRowData[] }) {
   return (
-    <div className={[styles.statBlockList, className].filter(Boolean).join(" ")}>
+    <div className={styles.statBlockColumn}>
       {rows.map((row) => (
         <StatBlockRow
           key={row.label}
           label={row.label}
           value={row.value}
-          maxBlocks={MAX_CORE_STAT_BLOCKS}
+          maxBlocks={row.maxBlocks ?? MAX_CORE_STAT_BLOCKS}
           color={row.color}
+          isMove={row.isMove}
         />
       ))}
-      {gagStat ? (
-        <StatBlockRow
-          label={gagStat.name}
-          value={gagStat.value}
-          maxBlocks={MAX_GAG_STAT_BLOCKS}
-          color={GAG_STAT_COLOR}
-        />
-      ) : null}
+    </div>
+  );
+}
+
+export function CardStatBlocks({
+  stats,
+  moves = [],
+  className,
+}: CardStatBlocksProps) {
+  const leftRows = statBlockRowsForKeys(stats, LEFT_STAT_COLUMN_KEYS);
+  const rightRows = statBlockRowsForKeys(stats, RIGHT_STAT_COLUMN_KEYS);
+
+  const move1 = moves[0];
+  const move2 = moves[1];
+  if (move1?.name.trim()) {
+    leftRows.push({
+      label: move1.name,
+      value: move1.value,
+      color: MOVE_STAT_COLOR,
+      maxBlocks: MAX_MOVE_STAT_BLOCKS,
+      isMove: true,
+    });
+  }
+  if (move2?.name.trim()) {
+    rightRows.push({
+      label: move2.name,
+      value: move2.value,
+      color: MOVE_STAT_COLOR,
+      maxBlocks: MAX_MOVE_STAT_BLOCKS,
+      isMove: true,
+    });
+  }
+
+  return (
+    <div className={[styles.statBlockList, className].filter(Boolean).join(" ")}>
+      <StatColumn rows={leftRows} />
+      <StatColumn rows={rightRows} />
     </div>
   );
 }

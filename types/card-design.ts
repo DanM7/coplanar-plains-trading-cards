@@ -11,7 +11,8 @@ export interface CardDesignConfig {
   front: SideDesign;
   back: SideDesign;
   portraitFit: "cover" | "contain";
-  portraitScale: number;
+  /** Front portrait position tweak (px). +Y moves up. */
+  portraitOffsetY: number;
   /** Name banner position tweak (px). +X right, +Y up. */
   nameOffsetX: number;
   nameOffsetY: number;
@@ -40,10 +41,12 @@ export interface CardDesignConfig {
   backBorderGlow: number;
   /** Back ghost (front art) max opacity (%). */
   backGhostOpacity: number;
-  /** Ghost position: +X right (px). */
-  backGhostOffsetX: number;
   /** Ghost position: +Y up (px). */
   backGhostOffsetY: number;
+  /** Ghost fade center: +X right (px), relative to card center. */
+  backGhostMaskOffsetX: number;
+  /** Ghost fade center: +Y up (px), relative to card center. */
+  backGhostMaskOffsetY: number;
 }
 
 export interface RawAssetEntry {
@@ -53,6 +56,7 @@ export interface RawAssetEntry {
   displayName: string;
 }
 
+const DEFAULT_PORTRAIT_OFFSET_Y = 0;
 const DEFAULT_NAME_OFFSET_X = 6;
 const DEFAULT_NAME_OFFSET_Y = 6;
 const DEFAULT_LOGO_SCALE = 270;
@@ -62,10 +66,11 @@ const DEFAULT_BACK_OG_SCALE = 100;
 const DEFAULT_BACK_OG_OFFSET_Y = 0;
 const DEFAULT_BACK_OG_BOTTOM_BORDER_OFFSET_Y = 0;
 const DEFAULT_BACK_STATS_BORDER_OFFSET_Y = 0;
-const DEFAULT_BACK_FONT_SIZE = 80;
+const DEFAULT_BACK_FONT_SIZE = 85;
 const DEFAULT_BACK_GHOST_OPACITY = 100;
-const DEFAULT_BACK_GHOST_OFFSET_X = -44;
-const DEFAULT_BACK_GHOST_OFFSET_Y = 80;
+const DEFAULT_BACK_GHOST_OFFSET_Y = 0;
+const DEFAULT_BACK_GHOST_MASK_OFFSET_X = 0;
+const DEFAULT_BACK_GHOST_MASK_OFFSET_Y = 0;
 const DEFAULT_FRONT_BORDER_GLOW = 100;
 const DEFAULT_BACK_BORDER_GLOW = 45;
 
@@ -116,10 +121,7 @@ export function normalizeCardDesign(
     front: { ...DEFAULT_CARD_DESIGN.front, ...d.front },
     back: { ...DEFAULT_CARD_DESIGN.back, ...d.back },
     portraitFit: d.portraitFit ?? DEFAULT_CARD_DESIGN.portraitFit,
-    portraitScale:
-      typeof d.portraitScale === "number" && Number.isFinite(d.portraitScale)
-        ? d.portraitScale
-        : DEFAULT_CARD_DESIGN.portraitScale,
+    portraitOffsetY: toOffset(d.portraitOffsetY, DEFAULT_PORTRAIT_OFFSET_Y),
     nameOffsetX: toOffset(d.nameOffsetX, DEFAULT_NAME_OFFSET_X),
     nameOffsetY: toOffset(d.nameOffsetY, DEFAULT_NAME_OFFSET_Y),
     logoScale: toScale(d.logoScale, DEFAULT_LOGO_SCALE),
@@ -156,8 +158,15 @@ export function normalizeCardDesign(
       d.backGhostOpacity,
       DEFAULT_BACK_GHOST_OPACITY
     ),
-    backGhostOffsetX: toOffset(d.backGhostOffsetX, DEFAULT_BACK_GHOST_OFFSET_X),
     backGhostOffsetY: toOffset(d.backGhostOffsetY, DEFAULT_BACK_GHOST_OFFSET_Y),
+    backGhostMaskOffsetX: toOffset(
+      d.backGhostMaskOffsetX,
+      DEFAULT_BACK_GHOST_MASK_OFFSET_X
+    ),
+    backGhostMaskOffsetY: toOffset(
+      d.backGhostMaskOffsetY,
+      DEFAULT_BACK_GHOST_MASK_OFFSET_Y
+    ),
   };
 }
 
@@ -175,7 +184,7 @@ export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
     layoutId: "back-classic",
   },
   portraitFit: "cover",
-  portraitScale: 100,
+  portraitOffsetY: DEFAULT_PORTRAIT_OFFSET_Y,
   nameOffsetX: DEFAULT_NAME_OFFSET_X,
   nameOffsetY: DEFAULT_NAME_OFFSET_Y,
   logoScale: DEFAULT_LOGO_SCALE,
@@ -191,6 +200,7 @@ export const DEFAULT_CARD_DESIGN: CardDesignConfig = {
   frontBorderGlow: DEFAULT_FRONT_BORDER_GLOW,
   backBorderGlow: DEFAULT_BACK_BORDER_GLOW,
   backGhostOpacity: DEFAULT_BACK_GHOST_OPACITY,
-  backGhostOffsetX: DEFAULT_BACK_GHOST_OFFSET_X,
   backGhostOffsetY: DEFAULT_BACK_GHOST_OFFSET_Y,
+  backGhostMaskOffsetX: DEFAULT_BACK_GHOST_MASK_OFFSET_X,
+  backGhostMaskOffsetY: DEFAULT_BACK_GHOST_MASK_OFFSET_Y,
 };

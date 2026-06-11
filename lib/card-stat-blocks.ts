@@ -1,25 +1,57 @@
 import type { CoreStatKey } from "@/types/character-stats";
 import type { CardStats } from "@/types/card";
 
-export const GAG_STAT_COLOR = "#f7fafc";
+export const MOVE_STAT_COLOR = "#f7fafc";
 
-export const CORE_STAT_BLOCK_ROWS: {
-  key: CoreStatKey;
-  label: string;
-  color: string;
-}[] = [
-  { key: "strength", label: "Strength", color: "#fc8181" },
-  { key: "speed", label: "Speed", color: "#f6e05e" },
-  { key: "intelligence", label: "Intelligence", color: "#63b3ed" },
-  { key: "durability", label: "Durability", color: "#68d391" },
-  { key: "energy_projection", label: "Energy Proj.", color: "#b794f4" },
-  { key: "skill", label: "Skill", color: "#f6ad55" },
+export const CORE_STAT_BLOCK_DEFS: Record<
+  CoreStatKey,
+  { label: string; color: string }
+> = {
+  strength: { label: "Strength", color: "#fc8181" },
+  speed: { label: "Speed", color: "#f6e05e" },
+  intelligence: { label: "Intelligence", color: "#63b3ed" },
+  durability: { label: "Durability", color: "#68d391" },
+  energy_projection: { label: "Energy Proj.", color: "#b794f4" },
+  skill: { label: "Skill", color: "#f6ad55" },
+};
+
+/** Left column: Intelligence, Strength, Durability (+ move1 when present). */
+export const LEFT_STAT_COLUMN_KEYS: CoreStatKey[] = [
+  "intelligence",
+  "strength",
+  "durability",
 ];
 
-export function coreStatBlockRows(stats: CardStats) {
-  return CORE_STAT_BLOCK_ROWS.map(({ key, label, color }) => ({
-    label,
-    value: stats[key],
-    color,
-  }));
+/** Right column: Skill, Energy Proj., Speed (+ move2 when present). */
+export const RIGHT_STAT_COLUMN_KEYS: CoreStatKey[] = [
+  "skill",
+  "energy_projection",
+  "speed",
+];
+
+export type StatBlockRowData = {
+  label: string;
+  value: number | null | undefined;
+  color: string;
+  maxBlocks?: number;
+  /** Move rows top-align label + blocks when names wrap. */
+  isMove?: boolean;
+};
+
+export function statBlockRowsForKeys(
+  stats: CardStats,
+  keys: CoreStatKey[]
+): StatBlockRowData[] {
+  return keys.map((key) => {
+    const { label, color } = CORE_STAT_BLOCK_DEFS[key];
+    return { label, value: stats[key], color };
+  });
+}
+
+/** @deprecated Use statBlockRowsForKeys with column key lists. */
+export function coreStatBlockRows(stats: CardStats): StatBlockRowData[] {
+  return [
+    ...statBlockRowsForKeys(stats, LEFT_STAT_COLUMN_KEYS),
+    ...statBlockRowsForKeys(stats, RIGHT_STAT_COLUMN_KEYS),
+  ];
 }

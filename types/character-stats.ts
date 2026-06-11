@@ -1,4 +1,4 @@
-/** Six core stats (0–5 each). Gag stats are stored separately in a future file. */
+/** Six core stats (0–5 each). Character moves are stored in character_moves.json. */
 export const CORE_STAT_KEYS = [
   "strength",
   "speed",
