@@ -500,40 +500,6 @@ export function CardDesignEditor() {
             </button>
           </div>
 
-        <div className={styles.field}>
-          <label htmlFor="layout-select">Layout</label>
-          <select
-            id="layout-select"
-            value={sideDesign.layoutId}
-            onChange={(e) =>
-              updateSideDesign(activeSide, { layoutId: e.target.value })
-            }
-          >
-            {layoutOptions.map((l) => (
-              <option key={l.id} value={l.id}>
-                {l.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="border-select">Border</label>
-          <select
-            id="border-select"
-            value={sideDesign.borderId}
-            onChange={(e) =>
-              updateSideDesign(activeSide, { borderId: e.target.value })
-            }
-          >
-            {BORDER_PRESETS.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
         {activeSide === "back" && (
           <>
             <div className={styles.field}>
@@ -580,21 +546,6 @@ export function CardDesignEditor() {
                   </button>
                 ) : null}
               </div>
-            </div>
-            <div className={styles.field}>
-              <label>Stats section border</label>
-              <TextOffsetControl
-                label="Down / Up"
-                value={
-                  design.backStatsBorderOffsetY ??
-                  DEFAULT_CARD_DESIGN.backStatsBorderOffsetY
-                }
-                onChange={(backStatsBorderOffsetY) =>
-                  updateDesign({ backStatsBorderOffsetY })
-                }
-                min={-120}
-                max={120}
-              />
             </div>
             <div className={styles.field}>
               <label>Front image ghost (background)</label>
@@ -747,6 +698,58 @@ export function CardDesignEditor() {
             ))}
           </select>
         </div>
+
+        <div className={styles.field}>
+          <label htmlFor="layout-select">Layout</label>
+          <select
+            id="layout-select"
+            value={sideDesign.layoutId}
+            onChange={(e) =>
+              updateSideDesign(activeSide, { layoutId: e.target.value })
+            }
+          >
+            {layoutOptions.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="border-select">Border</label>
+          <select
+            id="border-select"
+            value={sideDesign.borderId}
+            onChange={(e) =>
+              updateSideDesign(activeSide, { borderId: e.target.value })
+            }
+          >
+            {BORDER_PRESETS.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {activeSide === "back" && (
+          <div className={styles.field}>
+            <label>Stats section border</label>
+            <TextOffsetControl
+              label="Down / Up"
+              value={
+                design.backStatsBorderOffsetY ??
+                DEFAULT_CARD_DESIGN.backStatsBorderOffsetY
+              }
+              onChange={(backStatsBorderOffsetY) =>
+                updateDesign({ backStatsBorderOffsetY })
+              }
+              min={-120}
+              max={120}
+            />
+          </div>
+        )}
         </CollapsibleSection>
 
         {activeSide === "front" && (

@@ -267,10 +267,10 @@
             "stats": {
                 "intelligence": 2,
                 "strength": 0,
-                "durability": 1,
+                "durability": 0,
                 "skill": 2,
-                "energy_projection": 0,
-                "speed": 1
+                "energy_projection": 1,
+                "speed": 0
             }
         },
         {

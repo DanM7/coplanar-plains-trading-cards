@@ -116,17 +116,33 @@
     {
       "id": "14",
       "rarity": "common",
-      "character": 14
+      "character": 14,
+      "design": {
+        "backOgScale": 65,
+        "backGhostOpacity": 50,
+        "backOgBackdropColor": "#96978a",
+        "backGhostOffsetY": -70
+      }
     },
     {
       "id": "15",
       "rarity": "common",
-      "character": 15
+      "character": 15,
+      "design": {
+        "backOgScale": 70,
+        "backGhostOpacity": 50,
+        "backOgBackdropColor": "#7b7c73",
+        "backGhostOffsetY": -20
+      }
     },
     {
       "id": "16",
       "rarity": "common",
-      "character": 16
+      "character": 16,
+      "design": {
+        "backGhostOpacity": 40,
+        "backGhostOffsetY": -40
+      }
     },
     {
       "id": "17",
@@ -141,12 +157,22 @@
     {
       "id": "19",
       "rarity": "common",
-      "character": 19
+      "character": 19,
+      "design": {
+        "backOgScale": 75,
+        "backGhostOpacity": 50,
+        "backOgBackdropColor": "#a2a496"
+      }
     },
     {
       "id": "20",
       "rarity": "common",
-      "character": 20
+      "character": 20,
+      "design": {
+        "backOgScale": 100,
+        "backGhostOpacity": 55,
+        "backGhostOffsetY": -18
+      }
     },
     {
       "id": "21",

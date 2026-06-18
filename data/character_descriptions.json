@@ -141,7 +141,9 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
-      "description": "A muscular acid-wielding guardian who patrols Realspace Row, using his corrosive abilities to dissolve threats and heal allies caught in street-level conflicts."
+      "type": "Creature",
+      "identity": "",
+      "description": "Mack is a muscular acid-wielder who patrols Realspace Row, using his corrosive abilities to dissolve threats and heal allies caught in street-level conflicts."
     },
     {
       "id": 14,
@@ -150,7 +152,9 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
-      "description": "A volatile being of living electricity who shorts out power grids across Realspace Row, leaving the district flickering in his wake."
+      "type": "Superhuman",
+      "identity": "Edison 'Eddy' Volt",
+      "description": "Driven half-mad after a bolt of mysterious electrical energy transformed him into living lightning during a high‑school football game, Sparky is obsessed with uncovering what caused the strike. He is convinced someone engineered the strike, and unleashes his raw power on anyone he thinks is hiding the truth."
     },
     {
       "id": 15,
@@ -159,7 +163,9 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
-      "description": "A sentient tangle of steel chains who defends Realspace Row’s alleys, reshaping his metal body to restrain criminals and shield civilians."
+      "type": "Superhuman",
+      "identity": "Calvin 'Cal' Mercer",
+      "description": "Chain is a tough‑looking, skateboard‑riding guardian of the city, using his size, swagger, and constant motion to make troublemakers think twice. Though he’s not the most powerful hero around, his presence alone keeps the streets steady—and he’s determined to protect his neighborhood with grit, heart, and a rolling start."
     },
     {
       "id": 16,
@@ -168,7 +174,9 @@
       "home_plane": "Human",
       "home_location": "Parallel Pines",
       "home_district": "Pine Hollow",
-      "description": "A mischievous creature formed from desert sand that somehow found its way to Pine Hollow, where it stirs up gritty trouble along the forest trails."
+      "type": "Creature",
+      "identity": "Simio Littoralis Mischievus",
+      "description": "Sand Monkey is a chaotic beachside menace who stirs up trouble along the shores of Coplanar County, kicking up sandstorms and mischief wherever he scampers. He delights in meddling with tourists, lifeguards, and anyone who dares to relax, turning the coastline into his personal playground of irritation and upheaval."
     },
     {
       "id": 17,
@@ -177,7 +185,9 @@
       "home_plane": "Human",
       "home_location": "Parallel Pines",
       "home_district": "Pine Hollow",
-      "description": "A hulking snow beast that stomps through Pine Hollow during cold snaps, shaking cabins with each thunderous step of its oversized belly."
+      "type": "",
+      "identity": "",
+      "description": "The Abdominal Snowman is a deranged cartoon snow beast whose entire midsection is literally a giant stomach organ, rumbling and flexing as if it has a mind of its own. It lurks atop the highest peaks of Coplanar County, living for the thrill of devouring anything foolish enough to climb its mountains, turning every ascent into a desperate race against its insatiable hunger."
     },
     {
       "id": 18,
@@ -186,16 +196,21 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
-      "description": "A compact support robot deployed throughout Realspace Row, supplying ammunition and repairs to anyone caught in the district’s constant skirmishes."
+      "type": "Robot",
+      "identity": "Coplanar Corp - Weapons Division",
+      "description": "ASR is a compact, cube‑shaped Ammo Supplying Robot, quietly rolling through Coplanar County with no allegiance to heroes or villains. It simply follows its programming with calm precision—dispensing ammunition to whoever requests it—making its neutrality both useful and unnervingly unpredictable."
     },
     {
       "id": 19,
-      "name": "Ms. Pac-Man's Evil Ex-Husband From Hell",
+      "name": "Ms. Pac-Man's Evil Ex-Husband From Hell - Bob",
       "alignment": "Evil",
       "home_plane": "Comic",
       "home_location": "Coplanar Plains",
       "home_district": "Gag Gulch",
-      "description": "A monstrous, chomping menace from Gag Gulch whose jagged grin and insatiable appetite make him one of the valley’s most feared cartoon predators."    },
+      "type": "Creature / Cartoon",
+      "identity": "Manducator Gaggalchi Possessivus",
+      "description": "A monstrous, chomping menace whose jagged grin and insatiable appetite make him one of the valley’s most feared cartoon predators, especially if you try to date his ex-wife."
+    },
     {
       "id": 20,
       "name": "Grafitti",
@@ -203,25 +218,31 @@
       "home_plane": "Comic",
       "home_location": "Coplanar City",
       "home_district": "Panel Park",
+      "type": "Construct / Cartoon",
+      "identity": "Chromatic Runoff",
       "description": "A spray-can trickster who streaks through Panel Park, painting living graffiti that crawls across buildings and rewrites the district’s cartoonish skyline."
     },
     {
       "id": 21,
       "name": "David Letter-Man",
       "alignment": "Neutral",
-      "home_plane": "",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Comic",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "type": "Cartoon",
+      "identity": "Dexterous Dan Maguire",
+      "description": "He is a walking pile of punchlines and one-liners - literally - since is body is made of jittery, shifting letters. He delivers monologue jokes so sharp even his own vowels wince."
     },
     {
       "id": "22",
       "name": "Invisible Dude",
       "alignment": "Good",
-      "home_plane": "",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "type": "Superhuman",
+      "identity": "CJ Anonymity",
+      "description": "He's the coolest cat you've never seen. The ladies say he's a real looker... which is impressive, considering none of them can actually see him."
     },
     {
       "id": 23,
@@ -230,25 +251,31 @@
       "home_plane": "3D",
       "home_location": "Parallel Pines",
       "home_district": "Fractal Timberline",
-      "description": "A floating cluster of metallic rings that drift through the Fractal Timberline, resonating with harmonic tones that bend the forest’s geometry."
+      "type": "Cartoon",
+      "identity": "Dauntless Dan Maguire",
+      "description": "A baseball bat with bat wings who can't decide if he's meant to hit things or just flap angrily at them. He screeches puns mid-swing, making him the only weapon that can both smack you and make you laugh at the same time."
     },
     {
       "id": 24,
       "name": "Black Hole Kitty",
       "alignment": "Good",
-      "home_plane": "",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "type": "Creature",
+      "identity": "Felis Singulatrix",
+      "description": "A sweet little furball whose face just happens to be a swirling cosmic void that occasionally slurps up loose snacks and unattended shoelaces. She purrs like a collapsing star and somehow makes existential doom feel cuddly."
     },
     {
       "id": 25,
       "name": "Rocket Redd",
       "alignment": "Good",
-      "home_plane": "3D",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "type": "Human",
+      "identity": "Reddick Redderson",
+      "description": "Rocket Redd is a wild‑eyed ginger tinkerer who strapped himself to a homemade rocket because “walking is for losers.” He blasts around the valley grinning like a man who trusts his inventions way more than anyone else should."
     },
     {
       "id": 26,
@@ -257,61 +284,75 @@
       "home_plane": "2D",
       "home_location": "Parallel Pines",
       "home_district": "Paperbark Woods",
-      "description": "A flat, ancient handprint creature that peels itself off cave walls in Paperbark Woods, grasping at anything that wanders too close."
+      "type": "Creature",
+      "identity": "Manum Rexumbrae",
+      "description": "With the hand’s owner somehow always off‑screen, it casts a gigantic shadow so convincing it sends citizens sprinting for their lives. The shadow causes maximum panic while the hand just kind of… gestures there menacingly."
     },
     {
       "id": 27,
       "name": "Alfred MacKenzy Posh IX",
       "alignment": "Neutral",
       "home_plane": "Human",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "type": "Human",
+      "identity": "Alfred MacKenzy Posh IX (duh)",
+      "description": "He’s a posh, entitled aristocrat who treats the entire valley like it’s beneath his polished loafers, but nothing earns his disgust quite like cartoons. He considers them an insult to “proper culture,” sneering at their bouncy physics and exaggerated expressions as if they personally wronged him. No one is aware of just what he has in store..."
     },
     {
       "id": 28,
       "name": "Evil Isaac the Tax Collector",
       "alignment": "Evil",
       "home_plane": "Comic",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_location": "Coplanar Plains",
+      "home_district": "Gag Gulch",
+      "type": "Creature",
+      "identity": "Lepus Fiscalius Maleficus",
+      "description": "He’s a sharp‑toothed, sharp‑suited rabbit who treats tax collection like a personal protection racket, hopping from door to door with ledgers that look suspiciously like criminal dossiers. Beneath the polite “just doing my job” routine, he runs his own little underworld empire—because in his mind, nothing says power like making everyone terrified of owed carrots."
     },
     {
       "id": 29,
       "name": "Geo Metric",
       "alignment": "Evil",
       "home_plane": "3D",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "type": "Construct",
+      "identity": "Dimensional Vector Forge",
+      "description": "He’s an angular, malevolent entity built entirely from shifting 3D shapes—cubes, prisms, and razor‑edged polyhedra that click and rotate with unsettling precision. Every edge gleams like a warning sign, and every corner is a deadly hazard."
     },
     {
       "id": 30,
       "name": "The Mime",
       "alignment": "Good",
-      "home_plane": "2D",
+      "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
-      "description": ""
+      "type": "Creature",
+      "identity": "Mimus Gelatinus Viridis",
+      "description": "A creature of eerie green goo who can briefly mold itself into any human form, using its uncanny mimicry not for deception but for rescue, infiltration, and misdirection. Though its transformations are always a little off, it throws itself into danger with silent, expressive determination."
     },
     {
       "id": 31,
       "name": "CO2",
       "alignment": "Good",
-      "home_plane": "",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Human",
+      "home_location": "Coplanar Plains",
+      "home_district": "Sketchline Fields",
+      "type": "Superhuman",
+      "identity": "Caleb Carbonell",
+      "description": "A calm, sharp‑minded hero who can rip carbon straight out of the air and forge it into striking crystalline structures with a flick of his hand. Despite wielding a power that could level buildings, he uses it with quiet precision, always choosing protection over destruction. In every crisis, he’s the steady presence turning thin air into hope, one crystal at a time."
     },
     {
       "id": 32,
       "name": "Crimson Maker",
       "alignment": "Evil",
-      "home_plane": "",
-      "home_location": "",
-      "home_district": "",
-      "description": ""
+      "home_plane": "Human",
+      "home_location": "Coplanar City",
+      "home_district": "Realspace Row",
+      "type": "Robot",
+      "identity": "Coplanar Corp - Weapons Division",
+      "description": "A towering killing machine with spiked feet that punch through steel. His lasers cut with cold precision and his flamethrowers flood the field with fire. He moves with brutal purpose and leaves nothing standing."
     },
     {
       "id": 33,
@@ -320,7 +361,9 @@
       "home_plane": "2D",
       "home_location": "Coplanar City",
       "home_district": "Flatiron Fold",
-      "description": "A heroic paper-thin figure from Flatiron Fold who folds and unfolds his body into shields, gliders, and tools to protect the city’s 2D residents."
+      "type": "Human",
+      "identity": "Dr. Starley 'Mac' MacMillan",
+      "description": "A brilliant scientist who lost his legs in a lab accident and refused to let the world slow him down. He fused himself to a motorized unicycle he controls through a helmet‑mounted cable, zipping into danger with sharp intellect and sharper balance."
     },
     {
       "id": 34,
@@ -329,7 +372,9 @@
       "home_plane": "2D",
       "home_location": "Coplanar City",
       "home_district": "Flatiron Fold",
-      "description": "A fractured silhouette from Flatiron Fold whose body breaks into shards of living paper, each piece moving with its own malicious intent."
+      "type": "",
+      "identity": "",
+      "description": "A jagged horror of broken armor and colder intent, Shattered drags himself through the world like a curse that refuses to die. No one knows whether the armor itself lives or if a vengeful spirit puppets the shards from within, but every step he takes grinds like a grave being opened, and every appearance ends with someone begging the darkness for mercy he no longer remembers how to give."
     },
     {
       "id": 35,
@@ -338,6 +383,8 @@
       "home_plane": "2D",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": "A shadowy figure that drifts across Sketchline Fields, flattening into the ground to ambush travelers with sudden, slicing strikes."
     },
     {
@@ -347,6 +394,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
+      "type": "",
+      "identity": "",
       "description": "A masked slasher who stalks the alleys of Realspace Row, striking with surgical precision and vanishing into the shadows before anyone can react."
     },
     {
@@ -356,6 +405,8 @@
       "home_plane": "3D",
       "home_location": "Parallel Pines",
       "home_district": "Fractal Timberline",
+      "type": "",
+      "identity": "",
       "description": "A floating cluster of metallic rings that drift through the Fractal Timberline, resonating with harmonic tones that bend the forest’s geometry."
     },
     {
@@ -365,6 +416,8 @@
       "home_plane": "",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -374,6 +427,8 @@
       "home_plane": "",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -383,6 +438,8 @@
       "home_plane": "3D",
       "home_location": "Coplanar Plains",
       "home_district": "Angle Ranch",
+      "type": "",
+      "identity": "",
       "description": "A crystalline construct from Angle Ranch whose shifting facets store ancient geometric data, making it a living archive of the plains’ 3D anomalies."
     },
     {
@@ -392,6 +449,8 @@
       "home_plane": "3D",
       "home_location": "Coplanar City",
       "home_district": "Vector Heights",
+      "type": "",
+      "identity": "",
       "description": "A sleek geometric warrior forged from aerodynamic shapes, gliding through Vector Heights to slice apart threats with razor-thin air currents."
     },
     {
@@ -401,6 +460,8 @@
       "home_plane": "Comic",
       "home_location": "Coplanar Plains",
       "home_district": "Gag Gulch",
+      "type": "",
+      "identity": "",
       "description": "A tiny, jittery robot from Gag Gulch who communicates only in comedic beeps and boops, often causing slapstick misunderstandings around the valley."
     },
     {
@@ -410,6 +471,8 @@
       "home_plane": "3D",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -419,6 +482,8 @@
       "home_plane": "Human",
       "home_location": "Parallel Pines",
       "home_district": "Pine Hollow",
+      "type": "",
+      "identity": "",
       "description": "A predatory creature that lurks in the waterways of Pine Hollow, ambushing unsuspecting hikers with its circular rows of teeth."
     },
     {
@@ -428,6 +493,8 @@
       "home_plane": "Comic",
       "home_location": "Coplanar Plains",
       "home_district": "Gag Gulch",
+      "type": "",
+      "identity": "",
       "description": "A towering, goofy giant who roams Gag Gulch telling terrible jokes, his booming laughter echoing across the cartoonish valley."
     },
     {
@@ -437,6 +504,8 @@
       "home_plane": "Comic",
       "home_location": "Coplanar City",
       "home_district": "Panel Park",
+      "type": "",
+      "identity": "",
       "description": "A hyperactive martial artist from Panel Park who leaps into action with exaggerated, cartoon-perfect scissor kicks that send villains spinning off-screen."
     },
     {
@@ -446,6 +515,8 @@
       "home_plane": "2D",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": "A collage-built villain from Sketchline Fields who slices apart the environment and rearranges it into chaotic new forms."
     },
     {
@@ -455,6 +526,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -464,6 +537,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -473,6 +548,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -482,6 +559,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -491,6 +570,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -500,6 +581,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -509,6 +592,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -518,6 +603,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -527,6 +614,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -536,6 +625,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -545,6 +636,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Sketchline Fields",
+      "type": "",
+      "identity": "",
       "description": "A heroic figure from Sketchline Fields who uses his spotlight to illuminate the darkness and guide others through the district’s dangerous alleys."
     },
     {
@@ -554,6 +647,8 @@
       "home_plane": "",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -563,6 +658,8 @@
       "home_plane": "",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -572,6 +669,8 @@
       "home_plane": "Human",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -581,6 +680,8 @@
       "home_plane": "Human",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -590,6 +691,8 @@
       "home_plane": "Human",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -599,6 +702,8 @@
       "home_plane": "Human",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -608,6 +713,8 @@
       "home_plane": "Human",
       "home_location": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -616,6 +723,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -624,6 +733,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -632,6 +743,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -640,6 +753,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -648,6 +763,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -656,6 +773,8 @@
       "alignment": "Neutral",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -664,6 +783,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -672,6 +793,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -680,6 +803,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -688,14 +813,18 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
-        "id": 76,
+      "id": 76,
       "name": "Hair",
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -704,6 +833,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -712,6 +843,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -720,6 +853,8 @@
       "alignment": "Neutral",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -728,6 +863,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -736,6 +873,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -744,14 +883,18 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
-          "id": 83,
+      "id": 83,
       "name": "Scarab Beetle",
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -760,6 +903,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -768,6 +913,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -776,14 +923,18 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
-        "id": 87,
+      "id": 87,
       "name": "The Lice Girls",
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -792,6 +943,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -800,6 +953,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -808,6 +963,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -816,6 +973,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -824,14 +983,18 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
-        "id": 93,
+      "id": 93,
       "name": "Fork",
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -840,6 +1003,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -848,6 +1013,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -856,6 +1023,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -864,6 +1033,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -872,6 +1043,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -880,6 +1053,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -888,6 +1063,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -896,6 +1073,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -904,6 +1083,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -912,6 +1093,8 @@
       "alignment": "Evil",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     },
     {
@@ -920,6 +1103,8 @@
       "alignment": "Good",
       "home_plane": "",
       "home_district": "",
+      "type": "",
+      "identity": "",
       "description": ""
     }
   ]

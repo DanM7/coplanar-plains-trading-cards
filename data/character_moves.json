@@ -117,7 +117,7 @@
     {
       "id": 14,
       "name": "Sparky",
-      "move1": "Static Shock",
+      "move1": "Static Havoc",
       "move1_value": 3,
       "move1_type": "energy",
       "move2": "Grid Overload",
@@ -127,17 +127,17 @@
     {
       "id": 15,
       "name": "Chain",
-      "move1": "Chain Bind",
+      "move1": "Rail Grind Rush",
       "move1_value": 2,
-      "move2": "Metal Shield",
+      "move2": "Lock-Up Loop",
       "move2_value": 2
     },
     {
       "id": 16,
       "name": "Sand Monkey",
-      "move1": "Sand Toss",
+      "move1": "Tidal Tantrum Toss",
       "move1_value": 2,
-      "move2": "Dust Cloud",
+      "move2": "Dune Cloud",
       "move2_value": 1
     },
     {
@@ -170,54 +170,57 @@
       "move1": "Spray Tag",
       "move1_value": 2,
       "move2": "Living Mural",
-      "move2_value": 2
+      "move2_value": 2,
+      "move2_type": "energy"
     },
     {
       "id": 21,
       "name": "David Letter-Man",
-      "move1": "Top Ten List",
+      "move1": "Vowel Volley",
       "move1_value": 1,
+      "move1_type": "energy",
       "move2": "Monologue Jab",
-      "move2_value": 1
+      "move2_value": 1,
+      "move2_type": "energy"
     },
     {
       "id": 22,
       "name": "Invisible Dude",
-      "move1": "Fade Strike",
+      "move1": "Phantom Flex",
       "move1_value": 3,
-      "move2": "Vanishing Grab",
+      "move2": "Air-Punch Ambush",
       "move2_value": 3
     },
     {
       "id": 23,
       "name": "Mr. Homonym",
-      "move1": "Echo Ring",
+      "move1": "Wing & Whack",
       "move1_value": 1,
-      "move2": "Word Swap",
+      "move2": "Homer Howl",
       "move2_value": 1
     },
     {
       "id": 24,
       "name": "Black Hole Kitty",
-      "move1": "Gravity Purr",
+      "move1": "Event Purr-izon",
       "move1_value": 2,
-      "move2": "Event Meow",
+      "move2": "Singularity Swat",
       "move2_value": 2
     },
     {
       "id": 25,
       "name": "Rocket Redd",
-      "move1": "Rocket Punch",
+      "move1": "Turbo Tinker Tackle",
       "move1_value": 3,
-      "move2": "Redline Burn",
+      "move2": "Reddline Burn",
       "move2_value": 3
     },
     {
       "id": 26,
       "name": "Prehistoric Hand",
-      "move1": "Wall Peel",
+      "move1": "Jurassic Jazz-Hands",
       "move1_value": 2,
-      "move2": "Stone Grasp",
+      "move2": "Shadow Stomp Scare",
       "move2_value": 2
     },
     {
