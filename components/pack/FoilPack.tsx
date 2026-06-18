@@ -1,6 +1,6 @@
 "use client";
 
-import { UNIVERSE_BRAND } from "@/constants/project";
+import { CARD_PUBLISHER_LOGO_URL, PROJECT_NAME } from "@/constants/project";
 import styles from "./pack.module.css";
 
 interface FoilPackProps {
@@ -28,10 +28,16 @@ export function FoilPack({ phase, onOpen, disabled }: FoilPackProps) {
     >
       <div className={styles.foilSurface}>
         <div className={styles.foilBurst} aria-hidden />
-        <span className={styles.foilLabel}>{UNIVERSE_BRAND}</span>
-        <span className={styles.foilLabel} style={{ bottom: "3.5rem", fontSize: "0.7rem" }}>
-          10 Cards
-        </span>
+        <div className={styles.foilLogoWrap}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={CARD_PUBLISHER_LOGO_URL}
+            alt=""
+            className={styles.foilLogo}
+            crossOrigin="anonymous"
+          />
+        </div>
+        <p className={styles.foilFooter}>{PROJECT_NAME.toUpperCase()}</p>
       </div>
     </button>
   );

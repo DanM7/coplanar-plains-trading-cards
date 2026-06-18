@@ -32,6 +32,8 @@ export function renderCardBack(
       home_plane: character.home_plane,
       home_location: character.home_location,
       home_district: character.home_district,
+      type: character.type,
+      identity: character.identity,
     }),
     tier: character.tier,
     stats,

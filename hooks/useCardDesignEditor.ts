@@ -6,9 +6,14 @@ import { useCallback, useEffect, useState } from "react";
 
 import {
   cardPrintHasCustomFrontBorder,
+  imageUrlsForCardPrint,
   resolveCardPrintBackFilename,
   resolveCardPrintFrontFilename,
 } from "@/lib/card-print-assets";
+import {
+  preloadImageUrls,
+  preloadImageUrlsIdle,
+} from "@/lib/preload-images";
 
 import {
   DEFAULT_CARD_DESIGN,
@@ -25,6 +30,10 @@ import {
   getCardPrintById,
   storageKeyForCardPrint,
 } from "@/lib/card-editor-designs-loader";
+import {
+  readEditorCardPrintIdFromUrl,
+  writeEditorCardPrintIdToUrl,
+} from "@/lib/editor-query";
 import {
   formatCardPrintId,
   formatCardSeriesFooter,
@@ -47,11 +56,11 @@ const STORAGE_PREFIX = "coplanar-comics-card-design:";
 
 /** Default character when the editor opens */
 
-export const DEFAULT_EDITOR_CHARACTER_ID = "004";
+export const DEFAULT_EDITOR_CHARACTER_ID = "6";
 
-/** Default card print (Trash-Man common) when the editor opens */
+/** Default card print (Abstract common) when the editor opens */
 
-export const DEFAULT_EDITOR_CARD_PRINT_ID = "4";
+export const DEFAULT_EDITOR_CARD_PRINT_ID = "6";
 
 
 
@@ -70,6 +79,8 @@ export interface EditorMeta {
   home_plane: Character["home_plane"];
   home_location: string;
   home_district: string;
+  type?: string;
+  identity?: string;
 
   description: string;
 
@@ -159,6 +170,8 @@ export function metaFromCharacter(character: Character): EditorMeta {
     home_plane: character.home_plane,
     home_location: character.home_location,
     home_district: character.home_district,
+    type: character.type,
+    identity: character.identity,
 
     description: character.description,
 
@@ -322,7 +335,7 @@ export function useCardDesignEditor() {
 
   );
 
-  const [activeSide, setActiveSide] = useState<CardSide>("front");
+  const [activeSide, setActiveSide] = useState<CardSide>("back");
 
   const [design, setDesign] = useState<CardDesignConfig>(DEFAULT_CARD_DESIGN);
 
@@ -561,7 +574,16 @@ export function useCardDesignEditor() {
         const title = SERIES_TITLES[DEFAULT_SERIES_ID];
 
         if (loadedCardPrints.length > 0) {
+          const urlCardPrintId = readEditorCardPrintIdFromUrl();
+          const printFromUrl = urlCardPrintId
+            ? loadedCardPrints.find(
+                (p) =>
+                  formatCardPrintId(p.id) === formatCardPrintId(urlCardPrintId)
+              )
+            : undefined;
+
           const defaultPrint =
+            printFromUrl ??
             loadedCardPrints.find(
               (p) =>
                 formatCardPrintId(p.id) ===
@@ -628,6 +650,64 @@ export function useCardDesignEditor() {
       }
     })();
   }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    writeEditorCardPrintIdToUrl(selectedCardPrintId);
+  }, [loading, selectedCardPrintId]);
+
+  useEffect(() => {
+    if (loading || (frontAssets.length === 0 && backAssets.length === 0)) {
+      return;
+    }
+
+    const urls = [
+      ...frontAssets.map((asset) => asset.url),
+      ...backAssets.map((asset) => asset.url),
+    ];
+
+    return preloadImageUrlsIdle(urls);
+  }, [loading, frontAssets, backAssets]);
+
+  useEffect(() => {
+    if (cardPrints.length === 0 || characters.length === 0) {
+      return;
+    }
+
+    const currentIndex = selectedCardPrintId
+      ? cardPrints.findIndex(
+          (print) =>
+            formatCardPrintId(print.id) ===
+            formatCardPrintId(selectedCardPrintId)
+        )
+      : 0;
+
+    if (currentIndex < 0) {
+      return;
+    }
+
+    const neighborIndexes = [-2, -1, 1, 2].map(
+      (delta) =>
+        (currentIndex + delta + cardPrints.length) % cardPrints.length
+    );
+
+    const urls = neighborIndexes.flatMap((index) =>
+      imageUrlsForCardPrint(
+        cardPrints[index],
+        characters,
+        frontAssets,
+        backAssets
+      )
+    );
+
+    preloadImageUrls(urls);
+  }, [
+    selectedCardPrintId,
+    cardPrints,
+    characters,
+    frontAssets,
+    backAssets,
+  ]);
 
 
 

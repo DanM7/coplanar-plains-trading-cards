@@ -5,28 +5,43 @@ import { authOptions } from "@/services/auth/config";
 import { openPack } from "@/services/collection/pack-opener";
 import {
   addCardsToCollection,
+  getOwnedCharacterIds,
   recordPackOpened,
 } from "@/services/collection/user-collection";
 
 export async function POST() {
   const session = await getServerSession(authOptions);
-  if (!session?.user?.id) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const userId = session?.user?.id;
+
+  try {
+    const ownedCharacterIds = userId
+      ? await getOwnedCharacterIds(userId)
+      : new Set<string>();
+
+    const { cardIds, cards } = openPack(ownedCharacterIds);
+    if (cards.length === 0) {
+      return NextResponse.json(
+        { error: "No cards with finished art are available yet." },
+        { status: 503 }
+      );
+    }
+
+    let packId: string | undefined;
+    if (userId) {
+      await addCardsToCollection(userId, cardIds);
+      packId = await recordPackOpened(userId, cardIds, DEFAULT_SERIES_ID);
+    }
+
+    return NextResponse.json({
+      packId,
+      cardIds,
+      cards,
+      openedAt: new Date().toISOString(),
+      savedToCollection: Boolean(userId),
+    });
+  } catch (error) {
+    const message =
+      error instanceof Error ? error.message : "Failed to open pack";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
-
-  const { cardIds, cards } = openPack();
-
-  await addCardsToCollection(session.user.id, cardIds);
-  const packId = await recordPackOpened(
-    session.user.id,
-    cardIds,
-    DEFAULT_SERIES_ID
-  );
-
-  return NextResponse.json({
-    packId,
-    cardIds,
-    cards,
-    openedAt: new Date().toISOString(),
-  });
 }

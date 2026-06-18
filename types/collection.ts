@@ -14,17 +14,20 @@ export interface UserCollection {
 }
 
 export interface PackOpenResult {
-  packId: string;
+  packId?: string;
   cardIds: string[];
   cards: GeneratedCard[];
   openedAt: string;
+  savedToCollection?: boolean;
 }
 
 export interface BinderSlot {
   cardId: string;
+  printId: string;
   owned: boolean;
   quantity: number;
   card?: GeneratedCard;
+  isCollectible: boolean;
 }
 
 export interface BinderPage {

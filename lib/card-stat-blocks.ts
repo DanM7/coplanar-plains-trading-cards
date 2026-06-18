@@ -1,5 +1,6 @@
 import type { CoreStatKey } from "@/types/character-stats";
 import type { CardStats } from "@/types/card";
+import type { MoveAttackType } from "@/types/character-moves";
 
 export const MOVE_STAT_COLOR = "#f7fafc";
 
@@ -7,12 +8,12 @@ export const CORE_STAT_BLOCK_DEFS: Record<
   CoreStatKey,
   { label: string; color: string }
 > = {
-  strength: { label: "Strength", color: "#fc8181" },
+  strength: { label: "Strength", color: "#e84848" },
   speed: { label: "Speed", color: "#f6e05e" },
-  intelligence: { label: "Intelligence", color: "#63b3ed" },
-  durability: { label: "Durability", color: "#68d391" },
-  energy_projection: { label: "Energy Proj.", color: "#b794f4" },
-  skill: { label: "Skill", color: "#f6ad55" },
+  intelligence: { label: "Intelligence", color: "#f6ad55" },
+  durability: { label: "Durability", color: "#b794f4" },
+  energy_projection: { label: "Energy Proj.", color: "#48c868" },
+  skill: { label: "Skill", color: "#63b3ed" },
 };
 
 /** Left column: Intelligence, Strength, Durability (+ move1 when present). */
@@ -29,6 +30,11 @@ export const RIGHT_STAT_COLUMN_KEYS: CoreStatKey[] = [
   "speed",
 ];
 
+export const MOVE_ATTACK_TYPE_COLORS: Record<MoveAttackType, string> = {
+  physical: CORE_STAT_BLOCK_DEFS.strength.color,
+  energy: CORE_STAT_BLOCK_DEFS.energy_projection.color,
+};
+
 export type StatBlockRowData = {
   label: string;
   value: number | null | undefined;
@@ -36,6 +42,7 @@ export type StatBlockRowData = {
   maxBlocks?: number;
   /** Move rows top-align label + blocks when names wrap. */
   isMove?: boolean;
+  moveAttackType?: MoveAttackType;
 };
 
 export function statBlockRowsForKeys(

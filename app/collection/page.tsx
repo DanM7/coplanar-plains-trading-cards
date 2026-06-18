@@ -16,7 +16,7 @@ export default function CollectionPage() {
   }
 
   if (error) {
-    return <p style={{ color: "#fc8181" }}>{error}</p>;
+    return <p style={{ color: "var(--error)" }}>{error}</p>;
   }
 
   if (!collection) {
@@ -25,7 +25,6 @@ export default function CollectionPage() {
 
   return (
     <>
-      <h1>My Collection</h1>
       <div className="collection-summary">
         <div className="stat-card">
           <strong>{collection.totalUnique}</strong>

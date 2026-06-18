@@ -1,6 +1,12 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type Ref,
+} from "react";
 import {
   getBackgroundPreset,
   getBorderPreset,
@@ -20,6 +26,8 @@ import {
 } from "@/types/card-design";
 import type { Alignment, HomePlane, HomeRegion } from "@/types/character";
 import { backStatsAnchorTopCssVar } from "@/lib/back-card-layout";
+import { usePreloadedImageSrc } from "@/hooks/usePreloadedImageSrc";
+import { useOgBackdropColor } from "@/hooks/useOgBackdropColor";
 import styles from "./editor.module.css";
 
 export interface EditorCardMeta {
@@ -31,6 +39,8 @@ export interface EditorCardMeta {
   home_plane: HomePlane;
   home_location: string;
   home_district: string;
+  type?: string;
+  identity?: string;
   description: string;
   seriesFooterLine: string;
   flavorText?: string;
@@ -44,6 +54,7 @@ interface EditableCardFaceProps {
   backPortraitUrl?: string;
   meta: EditorCardMeta;
   design: CardDesignConfig;
+  canvasRef?: Ref<HTMLDivElement>;
 }
 
 export function EditableCardFace({
@@ -52,7 +63,15 @@ export function EditableCardFace({
   backPortraitUrl,
   meta,
   design,
+  canvasRef,
 }: EditableCardFaceProps) {
+  const displayPortraitUrl = usePreloadedImageSrc(portraitUrl);
+  const displayBackPortraitUrl = usePreloadedImageSrc(backPortraitUrl ?? "");
+  const { effectiveColor: ogBackdropColor } = useOgBackdropColor(
+    displayBackPortraitUrl,
+    design.backOgBackdropColor
+  );
+
   const sideDesign = side === "front" ? design.front : design.back;
   const border = getBorderPreset(sideDesign.borderId);
   const background = getBackgroundPreset(sideDesign.backgroundId);
@@ -75,6 +94,38 @@ export function EditableCardFace({
     letterSpacing: font.letterSpacing,
   } as CSSProperties;
 
+  const isClassicBackLayout =
+    side === "back" &&
+    sideDesign.layoutId !== "back-compact" &&
+    sideDesign.layoutId !== "back-lore";
+  const backOgScale = Number.isFinite(design.backOgScale)
+    ? design.backOgScale
+    : DEFAULT_CARD_DESIGN.backOgScale;
+  const ogFrameRef = useRef<HTMLDivElement>(null);
+  const [ogFrameHeight, setOgFrameHeight] = useState(0);
+
+  useLayoutEffect(() => {
+    if (side !== "back") {
+      setOgFrameHeight(0);
+      return;
+    }
+
+    const frame = ogFrameRef.current;
+    if (!frame) {
+      setOgFrameHeight(0);
+      return;
+    }
+
+    const measure = () => {
+      setOgFrameHeight(frame.getBoundingClientRect().height);
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [side, backPortraitUrl, backOgScale, isClassicBackLayout]);
+
   if (side === "front") {
     const layoutClass =
       sideDesign.layoutId === "front-banner"
@@ -85,6 +136,7 @@ export function EditableCardFace({
 
     return (
       <div
+        ref={canvasRef}
         className={`${styles.cardCanvas} ${layoutClass}`}
         style={borderStyle}
       >
@@ -95,8 +147,9 @@ export function EditableCardFace({
           <div className={styles.portraitZone}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={portraitUrl}
+              src={displayPortraitUrl}
               alt=""
+              crossOrigin="anonymous"
               style={{
                 objectFit: design.portraitFit,
                 objectPosition: `center calc(50% - ${Number.isFinite(design.portraitOffsetY) ? design.portraitOffsetY : DEFAULT_CARD_DESIGN.portraitOffsetY}px)`,
@@ -129,13 +182,7 @@ export function EditableCardFace({
       : sideDesign.layoutId === "back-lore"
         ? styles.layoutBackLore
         : "";
-  const isClassicBackLayout =
-    sideDesign.layoutId !== "back-compact" &&
-    sideDesign.layoutId !== "back-lore";
 
-  const backOgScale = Number.isFinite(design.backOgScale)
-    ? design.backOgScale
-    : DEFAULT_CARD_DESIGN.backOgScale;
   const backStatsBorderOffsetY = Number.isFinite(design.backStatsBorderOffsetY)
     ? design.backStatsBorderOffsetY
     : DEFAULT_CARD_DESIGN.backStatsBorderOffsetY;
@@ -160,25 +207,6 @@ export function EditableCardFace({
   const backGhostMaskOffsetY = Number.isFinite(design.backGhostMaskOffsetY)
     ? design.backGhostMaskOffsetY
     : DEFAULT_CARD_DESIGN.backGhostMaskOffsetY;
-  const ogFrameRef = useRef<HTMLDivElement>(null);
-  const [ogFrameHeight, setOgFrameHeight] = useState(0);
-
-  useLayoutEffect(() => {
-    const frame = ogFrameRef.current;
-    if (!frame) {
-      setOgFrameHeight(0);
-      return;
-    }
-
-    const measure = () => {
-      setOgFrameHeight(frame.getBoundingClientRect().height);
-    };
-
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, [backPortraitUrl, backOgScale, isClassicBackLayout]);
 
   const ghostLayerStyle = {
     opacity: backGhostOpacity / 100,
@@ -192,13 +220,16 @@ export function EditableCardFace({
     fontSize: `calc(0.75rem * ${percent / 100})`,
   });
 
-  const { idAlignmentLine, homeLine } = formatCharacterBackHeaderLines({
-    cardId: meta.cardId,
-    alignment: meta.alignment as Alignment,
-    home_plane: meta.home_plane,
-    home_location: meta.home_location,
-    home_district: meta.home_district,
-  });
+  const { idAlignmentLine, homeLine, typeIdentityLine } =
+    formatCharacterBackHeaderLines({
+      cardId: meta.cardId,
+      alignment: meta.alignment as Alignment,
+      home_plane: meta.home_plane,
+      home_location: meta.home_location,
+      home_district: meta.home_district,
+      type: meta.type,
+      identity: meta.identity,
+    });
 
   const backStatsSectionStyle: CSSProperties = sectionFontStyle(
     backStatsFontSize
@@ -215,10 +246,12 @@ export function EditableCardFace({
 
   const ogFrameStyle = {
     "--og-scale": backOgScale / 100,
+    "--og-frame-backdrop": ogBackdropColor,
   } as CSSProperties;
 
   return (
     <div
+      ref={canvasRef}
       className={`${styles.cardCanvas} ${backLayoutClass}`}
       style={{ ...borderStyle, ...backCanvasStyle }}
     >
@@ -235,8 +268,9 @@ export function EditableCardFace({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className={styles.backGhostImage}
-              src={portraitUrl}
+              src={displayPortraitUrl}
               alt=""
+              crossOrigin="anonymous"
               style={{ objectFit: design.portraitFit }}
             />
           </div>
@@ -252,7 +286,7 @@ export function EditableCardFace({
                 >
                   <div className={styles.backOgScaler}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={backPortraitUrl} alt="" />
+                    <img src={displayBackPortraitUrl} alt="" crossOrigin="anonymous" />
                   </div>
                 </div>
               ) : null}
@@ -263,6 +297,7 @@ export function EditableCardFace({
                 >
                   <p className={styles.backText}>{idAlignmentLine}</p>
                   <p className={styles.backText}>{homeLine}</p>
+                  <p className={styles.backText}>{typeIdentityLine}</p>
                 </header>
                 <div
                   className={styles.backSectionDivider}
@@ -276,17 +311,19 @@ export function EditableCardFace({
               className={styles.backStatsSection}
               style={backStatsSectionStyle}
             >
-              <p className={`${styles.backText} ${styles.tierPowerLine}`}>
-                {formatTierPowerLine(meta.stats, meta.tier)}
-              </p>
-              <CardStatBlocks
-                className={styles.backText}
-                stats={meta.stats}
-                moves={meta.moves}
-              />
-              {meta.flavorText ? (
-                <p className={styles.flavorText}>{meta.flavorText}</p>
-              ) : null}
+              <div className={styles.backStatsMain}>
+                <p className={`${styles.backText} ${styles.tierPowerLine}`}>
+                  {formatTierPowerLine(meta.stats, meta.tier, meta.moves)}
+                </p>
+                <CardStatBlocks
+                  className={styles.backText}
+                  stats={meta.stats}
+                  moves={meta.moves}
+                />
+                {meta.flavorText ? (
+                  <p className={styles.flavorText}>{meta.flavorText}</p>
+                ) : null}
+              </div>
               <p className={styles.seriesTitle}>{meta.seriesFooterLine}</p>
             </div>
           </>
@@ -300,7 +337,7 @@ export function EditableCardFace({
               >
                 <div className={styles.backOgScaler}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={backPortraitUrl} alt="" />
+                  <img src={displayBackPortraitUrl} alt="" crossOrigin="anonymous" />
                 </div>
               </div>
             ) : null}
@@ -312,6 +349,7 @@ export function EditableCardFace({
                 >
                   <p className={styles.backText}>{idAlignmentLine}</p>
                   <p className={styles.backText}>{homeLine}</p>
+                  <p className={styles.backText}>{typeIdentityLine}</p>
                 </header>
                 <div
                   className={styles.backSectionDivider}
@@ -323,17 +361,19 @@ export function EditableCardFace({
                   className={styles.backStatsSection}
                   style={sectionFontStyle(backStatsFontSize)}
                 >
-                  <p className={`${styles.backText} ${styles.tierPowerLine}`}>
-                    {formatTierPowerLine(meta.stats, meta.tier)}
-                  </p>
-                  <CardStatBlocks
-                    className={styles.backText}
-                    stats={meta.stats}
-                    moves={meta.moves}
-                  />
-                  {meta.flavorText ? (
-                    <p className={styles.flavorText}>{meta.flavorText}</p>
-                  ) : null}
+                  <div className={styles.backStatsMain}>
+                    <p className={`${styles.backText} ${styles.tierPowerLine}`}>
+                      {formatTierPowerLine(meta.stats, meta.tier, meta.moves)}
+                    </p>
+                    <CardStatBlocks
+                      className={styles.backText}
+                      stats={meta.stats}
+                      moves={meta.moves}
+                    />
+                    {meta.flavorText ? (
+                      <p className={styles.flavorText}>{meta.flavorText}</p>
+                    ) : null}
+                  </div>
                   <p className={styles.seriesTitle}>{meta.seriesFooterLine}</p>
                 </div>
               </div>

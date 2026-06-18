@@ -1,15 +1,43 @@
+import { normalizeCharacterId } from "@/lib/character-id";
 import { BINDER_SLOTS_PER_PAGE } from "@/constants/series";
-import { getAllCharacters, getCharacterById } from "@/lib/cards-loader";
+import { getCharacterById } from "@/lib/cards-loader";
+import { getBinderCatalog } from "@/lib/binder-catalog";
+import {
+  characterHasFinishedCardArt,
+  getDisplayableCharacters,
+} from "@/lib/displayable-cards";
+import { getDefaultCardPrintForCharacter } from "@/lib/card-editor-designs-loader";
+import { cardPrintPngPublicUrl } from "@/lib/card-export-filenames";
 import { prisma } from "@/lib/prisma";
+import { ensureUserExists } from "@/services/auth/ensure-user";
 import { generateCardById } from "@/services/pipeline";
 import type { BinderPage, BinderSlot, UserCollection } from "@/types/collection";
 import type { GeneratedCard } from "@/types/card";
 
+export async function getOwnedCharacterIds(userId: string): Promise<Set<string>> {
+  await ensureUserExists(userId);
+
+  const rows = await prisma.userCard.findMany({
+    where: { userId },
+    select: { cardId: true },
+  });
+
+  return new Set(rows.map((row) => normalizeCharacterId(row.cardId)));
+}
+
 export async function syncCatalogToDatabase(): Promise<void> {
-  const characters = getAllCharacters();
+  const characters = getDisplayableCharacters();
   await prisma.$transaction(
-    characters.map((character) =>
-      prisma.card.upsert({
+    characters.map((character) => {
+      const print = getDefaultCardPrintForCharacter(character.id);
+      const frontImagePath = print
+        ? cardPrintPngPublicUrl(print.id, "front")
+        : null;
+      const backImagePath = print
+        ? cardPrintPngPublicUrl(print.id, "back")
+        : null;
+
+      return prisma.card.upsert({
         where: { id: character.id },
         create: {
           id: character.id,
@@ -17,16 +45,19 @@ export async function syncCatalogToDatabase(): Promise<void> {
           alignment: character.alignment,
           tier: character.tier,
           homeRegion: character.home_region,
-          frontImagePath: `/assets/cards/${character.id}.png`,
+          frontImagePath,
+          backImagePath,
         },
         update: {
           name: character.name,
           alignment: character.alignment,
           tier: character.tier,
           homeRegion: character.home_region,
+          frontImagePath,
+          backImagePath,
         },
-      })
-    )
+      });
+    })
   );
 }
 
@@ -34,9 +65,12 @@ export async function addCardsToCollection(
   userId: string,
   cardIds: string[]
 ): Promise<void> {
+  await ensureUserExists(userId);
+
   const counts = new Map<string, number>();
   for (const cardId of cardIds) {
-    counts.set(cardId, (counts.get(cardId) ?? 0) + 1);
+    const id = normalizeCharacterId(cardId);
+    counts.set(id, (counts.get(id) ?? 0) + 1);
   }
 
   await syncCatalogToDatabase();
@@ -68,19 +102,23 @@ export async function recordPackOpened(
 }
 
 export async function getUserCollection(userId: string): Promise<UserCollection> {
+  await ensureUserExists(userId);
+
   const rows = await prisma.userCard.findMany({
     where: { userId },
     include: { card: true },
   });
 
-  const cards = rows.map((row) => {
-    const generated = generateCardById(row.cardId);
-    return {
-      cardId: row.cardId,
-      quantity: row.quantity,
-      card: generated ?? undefined,
-    };
-  });
+  const cards = rows
+    .filter((row) => characterHasFinishedCardArt(row.cardId))
+    .map((row) => {
+      const generated = generateCardById(row.cardId);
+      return {
+        cardId: row.cardId,
+        quantity: row.quantity,
+        card: generated ?? undefined,
+      };
+    });
 
   const totalCards = cards.reduce((sum, c) => sum + c.quantity, 0);
 
@@ -96,14 +134,17 @@ export function buildBinderPages(
   ownedByCardId: Map<string, number>,
   cardsPerPage: number = BINDER_SLOTS_PER_PAGE
 ): BinderPage[] {
-  const catalog = getAllCharacters();
-  const slots: BinderSlot[] = catalog.map((character) => {
-    const quantity = ownedByCardId.get(character.id) ?? 0;
-    const card = quantity > 0 ? generateCardById(character.id) ?? undefined : undefined;
+  const catalog = getBinderCatalog();
+  const slots: BinderSlot[] = catalog.map(({ printId, characterId, isCollectible }) => {
+    const quantity = isCollectible ? (ownedByCardId.get(characterId) ?? 0) : 0;
+    const owned = isCollectible && quantity > 0;
+    const card = owned ? generateCardById(characterId) ?? undefined : undefined;
     return {
-      cardId: character.id,
-      owned: quantity > 0,
-      quantity,
+      printId,
+      cardId: characterId,
+      isCollectible,
+      owned,
+      quantity: owned ? quantity : 0,
       card,
     };
   });
@@ -126,6 +167,7 @@ export async function getBinderPagesForUser(userId: string): Promise<BinderPage[
 
 export function enrichPackCards(cardIds: string[]): GeneratedCard[] {
   return cardIds
+    .filter((id) => characterHasFinishedCardArt(id))
     .map((id) => generateCardById(id))
     .filter((c): c is GeneratedCard => Boolean(c));
 }

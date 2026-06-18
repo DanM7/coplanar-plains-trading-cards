@@ -7,7 +7,9 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Old Coplanar",
-      "description": "A venomous serpent feared throughout Old Coplanar, he slithers through the quiet streets at night unleashing window‑rattling sonic blasts that send shivers across the plains. Known for terrorizing the tiny Centims and springy Millims with his shrieks and ambushes, he thrives on chaos and the fear his eerie presence leaves behind."
+      "type": "Creature",
+      "identity": "Trombonophis Barbitailus",
+      "description": "A venomous forest serpent feared across the county, it slithers from the treeline to unleash sonic shrieks that terrorize tiny Centims and Millims. It thrives on fear and the eerie silence that follows its retreat back into the woods."
     },
     {
       "id": 2,
@@ -16,6 +18,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Old Coplanar",
+      "type": "Creature",
+      "identity": "Cornuculus Saltator",
       "description": "A tiny owl‑like guardian perched along the fences of Old Coplanar, he watches over the plains with a calm vigilance that belies his size. Despite being frequently harassed by Zwingbat’s nightly terror runs, his gentle nature, sharp instincts, and surprising bursts of courage make him a beloved protector of the district."
     },
     {
@@ -25,7 +29,9 @@
       "home_plane": "Comic",
       "home_location": "Coplanar Plains",
       "home_district": "Gag Gulch",
-      "description": "A lively spring‑born critter from the cartoonish valleys of Gag Gulch, he springs through the Coplanar Plains with boundless energy and a knack for harmless mischief. Even when Zwingbat’s shrieks send him tumbling into comedic chaos, his playful resilience and quick reflexes keep him smiling and ready for the next adventure."
+      "type": "Creature",
+      "identity": "Saltospira Coplanaris",
+      "description": "A spring‑born mischief‑maker from Gag Gulch, he bounds across the Coplanar Plains with endless energy and harmless chaos. Even when Zwingbat sends him tumbling, his quick reflexes and resilient grin keep him ready for the next adventure."
     },
     {
       "id": 4,
@@ -34,6 +40,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
+      "type": "Construct",
+      "identity": "Coplanar Corp Unit 7 Waste",
       "description": "Animated by experimental waste spilled from Coplanar Corp, he stands as Realspace Row’s stubborn, sludge‑born defender. His brute strength, near‑impossible durability, and ability to unleash corrosive muck blasts and rolling stink waves make him a messy but unstoppable force."
     },
     {
@@ -43,6 +51,8 @@
       "home_plane": "Human",
       "home_location": "Coplanar City",
       "home_district": "Realspace Row",
+      "type": "Creature",
+      "identity": "Orbis Dentatus",
       "description": "A fearsome sphere that bounces across skyscrapers of Realspace Row, its unblinking eyes and menacing maw unsettle everyone who crosses its path. Known for dropping without warning onto unsuspecting pedestrians and revealing rows of razor‑sharp teeth at the worst possible moment, it turns even a calm walk downtown into a nerve‑wracking gamble."
     },
     {
@@ -52,7 +62,9 @@
       "home_plane": "3D",
       "home_location": "Coplanar City",
       "home_district": "Vector Heights",
-      "description": "A jagged, shifting figure born from the unstable geometry of Vector Heights, where angles warp and shapes refuse to stay still."
+      "type": "Construct / Cartoon",
+      "identity": "Gag Gulch Comic Book Ink Contaminant",
+      "description": "A volatile mass of pure geometry, Abstract twists through Coplanar City with jagged strokes and impossible geometry. Where Line‑Man walks the straight and narrow, Abstract bends every rule of physics, perspective, and common sense. To him, reality is just another page to redraw, erase, or tear apart."
     },
     {
       "id": 7,
@@ -61,7 +73,9 @@
       "home_plane": "3D",
       "home_location": "Coplanar City",
       "home_district": "Vector Heights",
-      "description": "A heroic construct of pure geometry who protects Vector Heights, reshaping his linear form into weapons when danger threatens the district."
+      "type": "Human / Cartoon",
+      "identity": "Jack Draft",
+      "description": "A heroic hand-drawn detective who protects Vector Heights, reshaping his linear form into weapons when danger threatens the district. As walking sketch of justice, he cuts through the neon haze with sharp resolve and detective instincts honed on the crooked edges of Coplanar crime."
     },
     {
       "id": 8,
@@ -70,6 +84,8 @@
       "home_plane": "Comic",
       "home_location": "Coplanar City",
       "home_district": "Panel Park",
+      "type": "Cartoon",
+      "identity": "Dynamic Dan Maguire",
       "description": "A stout worm creature who wriggles through the cartoonish streets of Panel Park, defending its residents with slapstick ferocity and a whip-like tongue."
     },
     {
@@ -79,16 +95,20 @@
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Old Coplanar",
-      "description": "A tar-born creature who emerged from an old industrial pit on the outskirts of Old Coplanar, now using its fluid form to protect the townsfolk."
+      "type": "Construct",
+      "identity": "Cosmic Bitumen Meteorite",
+      "description": "A tar-born creature who emerged from an old industrial pit on the outskirts of Old Coplanar, now using its fluid form to protect the townsfolk. Its body contains hydrocarbons traced to a meteor fragment that struck the region decades ago."
     },
     {
       "id": 10,
-      "name": "Molten Man",
+      "name": "Molten-Man",
       "alignment": "Evil",
       "home_plane": "Human",
       "home_location": "Coplanar Plains",
       "home_district": "Old Coplanar",
-      "description": "A towering lava-born menace who erupted from beneath Old Coplanar, scorching the plains and leaving molten footprints wherever he roams.",
+      "type": "Construct",
+      "identity": "Volcanic Core Automaton",
+      "description": "A towering magma-born menace who erupted from beneath Old Coplanar, some say he is a molten mind fused with broken machinery, but no one can tell whether the lava is driving the tech or the tech is barely containing the lava.",
       "is_boss": true
     },
     {
@@ -98,7 +118,10 @@
       "home_plane": "Comic",
       "home_location": "Coplanar Plains",
       "home_district": "Gag Gulch",
-      "description": "A deranged gingerbread outlaw from Gag Gulch, known for terrorizing the cartoonish valley with frosting-smeared pistols and crumb-filled chaos."
+      "type": "Construct",
+      "identity": "Coplanar Confectionary's experimental sweetener GBX",
+      "description": "A deranged gingerbread outlaw baked in the malfunctioning ovens of Gag Gulch, Bobo is the disastrous result of Coplanar Confectionary’s reckless experiments with volatile sweeteners and sinister contraptions.",
+      "description_2": "Tiny but terrifying, he scurries through the valley with frosting‑smeared bravado, a real firearm clutched in one hand and a jittering mechanical arm bolted to the other. Every encounter with Bobo ends in a spray of crumbs, scorch marks, and the unsettling realization that someone at Coplanar Confectionary signed off on this recipe."
     },
     {
       "id": 12,
@@ -107,7 +130,9 @@
       "home_plane": "Human",
       "home_location": "Parallel Pines",
       "home_district": "Pine Hollow",
-      "description": "A swirling mass of smoke and energy that drifts through Pine Hollow, warping the forest air and leaving hikers disoriented in its wake."
+      "type": "Creature",
+      "identity": "Nebulomalus Aegyptiacus",
+      "description": "A shifting black haze that moves silently through Pine Hollow, warping the air and disorienting anyone who crosses its path. Locals fear it is the lingering spirit of a long‑buried temple demon, its smoky form searching for a vessel to inhabit."
     },
     {
       "id": 13,

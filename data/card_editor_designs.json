@@ -3,62 +3,110 @@
     {
       "id": "1",
       "rarity": "common",
-      "character": 1
+      "character": 1,
+      "status": "done",
+      "design": {
+        "backGhostOpacity": 70
+      }
     },
     {
       "id": "2",
       "rarity": "common",
-      "character": 2
+      "character": 2,
+      "status": "done",
+      "design": {
+        "backGhostOpacity": 70
+      }
     },
     {
       "id": "3",
       "rarity": "common",
-      "character": 3
+      "character": 3,
+      "status": "done",
+      "design": {
+        "backGhostOpacity": 55
+      }
     },
     {
       "id": "4",
       "rarity": "common",
-      "character": 4
+      "character": 4,
+      "status": "done",
+      "design": {
+        "backGhostOpacity": 70,
+        "backGhostOffsetY": -30
+      }
     },
     {
       "id": "5",
       "rarity": "common",
-      "character": 5
+      "character": 5,
+      "status": "done"
     },
     {
       "id": "6",
       "rarity": "common",
-      "character": 6
+      "character": 6,
+      "status": "need front image"
     },
     {
       "id": "7",
       "rarity": "common",
-      "character": 7
+      "character": 7,
+      "design": {
+        "backGhostOpacity": 50
+      },
+      "status": "done"
     },
     {
       "id": "8",
       "rarity": "common",
-      "character": 8
+      "character": 8,
+      "status": "need front image"
     },
     {
       "id": "9",
       "rarity": "common",
-      "character": 9
+      "character": 9,
+      "design": {
+        "backGhostOpacity": 80,
+        "backGhostOffsetY": -52
+      },
+      "status": "done"
     },
     {
       "id": "10",
       "rarity": "common",
-      "character": 10
+      "character": 10,
+      "design": {
+        "backOgScale": 90,
+        "backGhostOpacity": 45,
+        "backOgBackdropColor": "#c9baa4"
+      },
+      "status": "done"
     },
     {
       "id": "11",
       "rarity": "common",
-      "character": 11
+      "character": 11,
+      "status": "done",
+      "design": {
+        "backOgScale": 90,
+        "backGhostOpacity": 50,
+        "backOgBackdropColor": "#c9baa4"
+      }
     },
     {
       "id": "12",
       "rarity": "common",
-      "character": 12
+      "character": 12,
+      "design": {
+        "backOgScale": 70,
+        "backGhostOpacity": 60,
+        "backOgBackdropColor": "#c3b097",
+        "backGhostOffsetY": -120
+      },
+      "status": "done"
     },
     {
       "id": "13",

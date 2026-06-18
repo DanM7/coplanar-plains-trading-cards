@@ -1,8 +1,9 @@
-export { openPack, pickRandomCardIds, resolvePackCards } from "./pack-opener";
+export { openPack, pickCardIdsFromPools, pickRandomCardIds, resolvePackCards } from "./pack-opener";
 export {
   addCardsToCollection,
   buildBinderPages,
   getBinderPagesForUser,
+  getOwnedCharacterIds,
   getUserCollection,
   recordPackOpened,
   syncCatalogToDatabase,

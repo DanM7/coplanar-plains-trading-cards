@@ -9,3 +9,6 @@ export const SERIES_TITLES: Record<string, string> = {
 export const CARDS_PER_PACK = 10;
 
 export const BINDER_SLOTS_PER_PAGE = 9;
+
+/** Print numbers 001–N shown in the binder (9 per page). */
+export const BINDER_TOTAL_PRINT_SLOTS = 27;

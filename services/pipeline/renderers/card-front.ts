@@ -1,5 +1,6 @@
 import type { Character } from "@/types/character";
 import type { GeneratedCardFront } from "@/types/card";
+import { portraitUrlForCharacter } from "@/lib/character-portrait-url";
 import type { SeriesConfig } from "../types";
 
 export function renderCardFront(
@@ -7,7 +8,9 @@ export function renderCardFront(
   series: SeriesConfig
 ): GeneratedCardFront {
   return {
-    portraitUrl: series.placeholderPortraitPath(character.id),
+    portraitUrl:
+      portraitUrlForCharacter(character.id) ??
+      series.placeholderPortraitPath(character.id),
     name: character.name,
     alignment: character.alignment,
     tier: character.tier,

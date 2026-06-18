@@ -23,6 +23,8 @@ export interface CardDesignConfig {
   logoOffsetY: number;
   /** Back OG art zoom (%). */
   backOgScale: number;
+  /** Back OG frame backdrop (hex). Auto-sampled from OG art when omitted. */
+  backOgBackdropColor?: string;
   /** Stats-section top border Y tweak (px). +Y moves divider/stats down. */
   backStatsBorderOffsetY: number;
   /** Back metadata (#, alignment, home) font size (% of base 0.75rem). */
@@ -61,7 +63,7 @@ const DEFAULT_LOGO_OFFSET_Y = -24;
 const DEFAULT_BACK_OG_SCALE = 100;
 const DEFAULT_BACK_STATS_BORDER_OFFSET_Y = 0;
 const DEFAULT_BACK_FONT_SIZE = 85;
-const DEFAULT_BACK_GHOST_OPACITY = 50;
+const DEFAULT_BACK_GHOST_OPACITY = 35;
 const DEFAULT_BACK_GHOST_OFFSET_Y = 0;
 const DEFAULT_BACK_GHOST_MASK_OFFSET_X = 0;
 const DEFAULT_BACK_GHOST_MASK_OFFSET_Y = 0;
@@ -97,6 +99,24 @@ function toGhostOpacity(value: unknown, fallback: number): number {
   return Math.min(100, Math.max(0, n));
 }
 
+function toOptionalHexColor(value: unknown): string | undefined {
+  if (typeof value !== "string") {
+    return undefined;
+  }
+
+  const trimmed = value.trim();
+  if (/^#[0-9a-fA-F]{6}$/.test(trimmed)) {
+    return trimmed.toLowerCase();
+  }
+
+  if (/^#[0-9a-fA-F]{3}$/.test(trimmed)) {
+    const [, r, g, b] = trimmed;
+    return (`#${r}${r}${g}${g}${b}${b}`).toLowerCase();
+  }
+
+  return undefined;
+}
+
 /** Ensures saved/partial designs always have valid numeric fields. */
 export function normalizeCardDesign(
   input: Partial<CardDesignConfig> & {
@@ -122,6 +142,7 @@ export function normalizeCardDesign(
     logoOffsetX: toOffset(d.logoOffsetX, DEFAULT_LOGO_OFFSET_X),
     logoOffsetY: toOffset(d.logoOffsetY, DEFAULT_LOGO_OFFSET_Y),
     backOgScale: toScale(d.backOgScale, DEFAULT_BACK_OG_SCALE),
+    backOgBackdropColor: toOptionalHexColor(d.backOgBackdropColor),
     backStatsBorderOffsetY: toOffset(
       d.backStatsBorderOffsetY,
       DEFAULT_BACK_STATS_BORDER_OFFSET_Y

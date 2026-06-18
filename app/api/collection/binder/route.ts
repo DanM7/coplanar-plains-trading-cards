@@ -1,6 +1,6 @@
 import { getServerSession } from "next-auth";
 import { NextResponse } from "next/server";
-import { getAllCharacters } from "@/lib/cards-loader";
+import { getDisplayableCharacterCount } from "@/lib/displayable-cards";
 import { authOptions } from "@/services/auth/config";
 import { getBinderPagesForUser } from "@/services/collection/user-collection";
 
@@ -15,7 +15,7 @@ export async function GET() {
     (sum, page) => sum + page.slots.filter((s) => s.owned).length,
     0
   );
-  const total = getAllCharacters().length;
+  const total = getDisplayableCharacterCount();
 
   return NextResponse.json({ pages, owned, total });
 }

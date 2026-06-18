@@ -1,6 +1,7 @@
 "use client";
 
 import { CardFront } from "@/components/cards/CardFront";
+import { FinishedCardImage } from "@/components/cards/FinishedCardImage";
 import cardStyles from "@/components/cards/card.module.css";
 import type { BinderSlot } from "@/types/collection";
 import { EmptySlot } from "./EmptySlot";
@@ -15,7 +16,7 @@ export function BinderGrid({ slots, onSelectCard }: BinderGridProps) {
   return (
     <div className={styles.pageGrid}>
       {slots.map((slot) => (
-        <div key={slot.cardId} className={styles.slotWrapper}>
+        <div key={slot.printId} className={styles.slotWrapper}>
           {slot.owned && slot.card ? (
             <button
               type="button"
@@ -25,12 +26,17 @@ export function BinderGrid({ slots, onSelectCard }: BinderGridProps) {
             >
               <div className={`${cardStyles.card} ${cardStyles.compact}`}>
                 <div className={cardStyles.cardInner}>
-                  <CardFront front={slot.card.front} compact />
+                  <FinishedCardImage
+                    side="front"
+                    url={slot.card.finishedFrontUrl}
+                    alt={`${slot.card.front.name} card front`}
+                    fallback={<CardFront front={slot.card.front} compact />}
+                  />
                 </div>
               </div>
             </button>
           ) : (
-            <EmptySlot />
+            <EmptySlot printId={slot.printId} />
           )}
           {slot.quantity > 1 && (
             <span className={styles.duplicateBadge}>×{slot.quantity}</span>

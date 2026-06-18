@@ -24,7 +24,7 @@ export async function GET(
     return new NextResponse(buffer, {
       headers: {
         "Content-Type": getRawAssetMime(filename),
-        "Cache-Control": "no-store",
+        "Cache-Control": "private, max-age=3600, stale-while-revalidate=86400",
       },
     });
   } catch {

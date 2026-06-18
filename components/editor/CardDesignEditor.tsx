@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getCardRaritySymbol } from "@/constants/card-rarity";
 import {
   BACKGROUND_PRESETS,
@@ -10,8 +11,19 @@ import {
 import { SERIES_TITLES, DEFAULT_SERIES_ID } from "@/constants/series";
 import { characterIdsMatch } from "@/lib/character-id";
 import { formatCardPrintId } from "@/lib/format-card-series-footer";
+import { cardPrintPngFilename } from "@/lib/card-export-filenames";
+import { fetchCardAssetStatus, type CardAssetStatus } from "@/lib/card-asset-status";
+import {
+  CARD_EDITOR_HEIGHT,
+  CARD_EDITOR_WIDTH,
+  PNG_EXPORT_SCALE_DEFAULT,
+  PNG_EXPORT_SCALE_MAX,
+  PNG_EXPORT_SCALE_MIN,
+  saveCardElementPng,
+} from "@/lib/export-card-png";
 import { moveDisplaysFromRecord } from "@/lib/character-moves-loader";
 import { useCardDesignEditor } from "@/hooks/useCardDesignEditor";
+import { useOgBackdropColor } from "@/hooks/useOgBackdropColor";
 import { CharacterStatsPanel } from "./CharacterStatsPanel";
 import { CollapsibleSection } from "./CollapsibleSection";
 import type { CardStats } from "@/types/card";
@@ -19,6 +31,62 @@ import { DEFAULT_CARD_DESIGN } from "@/types/card-design";
 import { EditableCardFace } from "./EditableCardFace";
 import { TextOffsetControl } from "./TextOffsetControl";
 import styles from "./editor.module.css";
+
+type PngExportTarget = "front" | "back" | "both";
+
+function ExportPngButton({
+  label,
+  exportingLabel,
+  saved,
+  savedTitle,
+  isExporting,
+  disabled,
+  onClick,
+  fullWidth,
+}: {
+  label: string;
+  exportingLabel: string;
+  saved: boolean;
+  savedTitle: string;
+  isExporting: boolean;
+  disabled: boolean;
+  onClick: () => void;
+  fullWidth?: boolean;
+}) {
+  return (
+    <div
+      className={[
+        styles.previewExportButtonWrap,
+        fullWidth ? styles.previewExportButtonWrapFull : "",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      {saved ? (
+        <span
+          className={styles.previewExportSaved}
+          title={savedTitle}
+          aria-label={savedTitle}
+        >
+          ✓
+        </span>
+      ) : null}
+      <button
+        type="button"
+        className={[
+          styles.previewExportBtn,
+          fullWidth ? styles.previewExportBtnBoth : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        onClick={onClick}
+        disabled={disabled}
+      >
+        {isExporting ? exportingLabel : label}
+      </button>
+    </div>
+  );
+}
 
 export function CardDesignEditor() {
   const {
@@ -57,8 +125,110 @@ export function CardDesignEditor() {
     resetDesign,
   } = useCardDesignEditor();
 
+  const frontCanvasRef = useRef<HTMLDivElement>(null);
+  const backCanvasRef = useRef<HTMLDivElement>(null);
+  const [pngExportScale, setPngExportScale] = useState(PNG_EXPORT_SCALE_DEFAULT);
+  const [pngExporting, setPngExporting] = useState<PngExportTarget | null>(null);
+  const [cardAssetStatus, setCardAssetStatus] = useState<CardAssetStatus | null>(
+    null
+  );
+
+  const activePrintId = selectedCardPrintId ?? meta.cardId;
+
+  const refreshCardAssetStatus = useCallback(async () => {
+    if (!activePrintId) {
+      setCardAssetStatus(null);
+      return;
+    }
+
+    const status = await fetchCardAssetStatus(activePrintId);
+    setCardAssetStatus(status);
+  }, [activePrintId]);
+
+  useEffect(() => {
+    void refreshCardAssetStatus();
+  }, [refreshCardAssetStatus]);
+
   const sideDesign = activeSide === "front" ? design.front : design.back;
   const layoutOptions = LAYOUT_PRESETS.filter((l) => l.side === activeSide);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (cardPrints.length <= 1) return;
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+      const target = event.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      selectAdjacentCardPrint(event.key === "ArrowLeft" ? -1 : 1);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [cardPrints.length, selectAdjacentCardPrint]);
+
+  const saveSidePng = useCallback(
+    async (side: "front" | "back") => {
+      const element =
+        side === "front" ? frontCanvasRef.current : backCanvasRef.current;
+
+      if (!element) {
+        throw new Error(`Could not find ${side} card preview.`);
+      }
+
+      const filename = cardPrintPngFilename(activePrintId, side);
+      return saveCardElementPng(element, filename, pngExportScale);
+    },
+    [activePrintId, pngExportScale]
+  );
+
+  const downloadSidePng = useCallback(
+    async (side: "front" | "back") => {
+      setPngExporting(side);
+      try {
+        const result = await saveSidePng(side);
+        window.alert(`Saved ${result.relativePath}`);
+        await refreshCardAssetStatus();
+      } catch (error) {
+        window.alert(
+          error instanceof Error ? error.message : "PNG export failed."
+        );
+      } finally {
+        setPngExporting(null);
+      }
+    },
+    [refreshCardAssetStatus, saveSidePng]
+  );
+
+  const downloadBothPng = useCallback(async () => {
+    setPngExporting("both");
+    try {
+      const front = await saveSidePng("front");
+      const back = await saveSidePng("back");
+      window.alert(`Saved ${front.relativePath}\nSaved ${back.relativePath}`);
+      await refreshCardAssetStatus();
+    } catch (error) {
+      window.alert(
+        error instanceof Error ? error.message : "PNG export failed."
+      );
+    } finally {
+      setPngExporting(null);
+    }
+  }, [refreshCardAssetStatus, saveSidePng]);
+
+  const portraitUrl = selectedFrontAsset?.url ?? "";
+  const backPortraitUrl = selectedBackAsset?.url ?? "";
+  const { effectiveColor: ogBackdropColor, sampledColor: ogSampledBackdrop } =
+    useOgBackdropColor(backPortraitUrl, design.backOgBackdropColor);
 
   if (loading) {
     return <p className={styles.hint}>Loading characters and raw assets…</p>;
@@ -75,9 +245,6 @@ export function CardDesignEditor() {
       </p>
     );
   }
-
-  const portraitUrl = selectedFrontAsset?.url ?? "";
-  const backPortraitUrl = selectedBackAsset?.url ?? "";
 
   const cardBackStats: CardStats = selectedStatRecord
     ? {
@@ -106,6 +273,8 @@ export function CardDesignEditor() {
     home_plane: selectedCharacter?.home_plane ?? meta.home_plane,
     home_location: selectedCharacter?.home_location ?? meta.home_location,
     home_district: selectedCharacter?.home_district ?? meta.home_district,
+    type: selectedCharacter?.type ?? meta.type,
+    identity: selectedCharacter?.identity ?? meta.identity,
     description: meta.description,
     seriesFooterLine:
       meta.seriesFooterLine ||
@@ -118,7 +287,7 @@ export function CardDesignEditor() {
   return (
     <div className={styles.editor}>
       <aside className={styles.panel}>
-        <CollapsibleSection title="Card print" defaultOpen>
+        <CollapsibleSection title="Card print">
           <div className={styles.field}>
             <label htmlFor="card-print-select">Print</label>
             <div className={styles.characterNav}>
@@ -209,10 +378,7 @@ export function CardDesignEditor() {
           )}
         </CollapsibleSection>
 
-        <CollapsibleSection
-          title="Character stats (character_stats.json)"
-          defaultOpen
-        >
+        <CollapsibleSection title="Character stats (character_stats.json)">
           <CharacterStatsPanel
             characterId={selectedCharacterId}
             statRecord={selectedStatRecord}
@@ -368,63 +534,6 @@ export function CardDesignEditor() {
           </select>
         </div>
 
-        <div className={styles.field}>
-          <label>Border glow</label>
-          <TextOffsetControl
-            label="Glow"
-            value={
-              activeSide === "front"
-                ? (design.frontBorderGlow ?? 100)
-                : (design.backBorderGlow ?? 45)
-            }
-            onChange={(value) =>
-              updateDesign(
-                activeSide === "front"
-                  ? { frontBorderGlow: value }
-                  : { backBorderGlow: value }
-              )
-            }
-            min={0}
-            max={200}
-            step={5}
-            valueSuffix="%"
-          />
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="bg-select">Background</label>
-          <select
-            id="bg-select"
-            value={sideDesign.backgroundId}
-            onChange={(e) =>
-              updateSideDesign(activeSide, { backgroundId: e.target.value })
-            }
-          >
-            {BACKGROUND_PRESETS.map((b) => (
-              <option key={b.id} value={b.id}>
-                {b.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className={styles.field}>
-          <label htmlFor="font-select">Font</label>
-          <select
-            id="font-select"
-            value={sideDesign.fontId}
-            onChange={(e) =>
-              updateSideDesign(activeSide, { fontId: e.target.value })
-            }
-          >
-            {FONT_PRESETS.map((f) => (
-              <option key={f.id} value={f.id}>
-                {f.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
         {activeSide === "back" && (
           <>
             <div className={styles.field}>
@@ -438,6 +547,39 @@ export function CardDesignEditor() {
                 step={5}
                 valueSuffix="%"
               />
+              <div className={styles.ogBackdropRow}>
+                <span className={styles.ogBackdropLabel}>Frame backdrop</span>
+                <span
+                  className={styles.ogBackdropSwatch}
+                  style={{ background: ogBackdropColor }}
+                  title={ogBackdropColor}
+                  aria-hidden
+                />
+                <code className={styles.ogBackdropHex}>{ogBackdropColor}</code>
+                <button
+                  type="button"
+                  className={styles.ogBackdropSaveBtn}
+                  disabled={!ogSampledBackdrop}
+                  onClick={() =>
+                    updateDesign({
+                      backOgBackdropColor: ogSampledBackdrop ?? undefined,
+                    })
+                  }
+                >
+                  Save sampled
+                </button>
+                {design.backOgBackdropColor ? (
+                  <button
+                    type="button"
+                    className={styles.ogBackdropSaveBtn}
+                    onClick={() =>
+                      updateDesign({ backOgBackdropColor: undefined })
+                    }
+                  >
+                    Clear saved
+                  </button>
+                ) : null}
+              </div>
             </div>
             <div className={styles.field}>
               <label>Stats section border</label>
@@ -548,10 +690,67 @@ export function CardDesignEditor() {
             </div>
           </>
         )}
+
+        <div className={styles.field}>
+          <label>Border glow</label>
+          <TextOffsetControl
+            label="Glow"
+            value={
+              activeSide === "front"
+                ? (design.frontBorderGlow ?? 100)
+                : (design.backBorderGlow ?? 45)
+            }
+            onChange={(value) =>
+              updateDesign(
+                activeSide === "front"
+                  ? { frontBorderGlow: value }
+                  : { backBorderGlow: value }
+              )
+            }
+            min={0}
+            max={200}
+            step={5}
+            valueSuffix="%"
+          />
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="bg-select">Background</label>
+          <select
+            id="bg-select"
+            value={sideDesign.backgroundId}
+            onChange={(e) =>
+              updateSideDesign(activeSide, { backgroundId: e.target.value })
+            }
+          >
+            {BACKGROUND_PRESETS.map((b) => (
+              <option key={b.id} value={b.id}>
+                {b.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div className={styles.field}>
+          <label htmlFor="font-select">Font</label>
+          <select
+            id="font-select"
+            value={sideDesign.fontId}
+            onChange={(e) =>
+              updateSideDesign(activeSide, { fontId: e.target.value })
+            }
+          >
+            {FONT_PRESETS.map((f) => (
+              <option key={f.id} value={f.id}>
+                {f.label}
+              </option>
+            ))}
+          </select>
+        </div>
         </CollapsibleSection>
 
         {activeSide === "front" && (
-          <CollapsibleSection title="Front tuning" defaultOpen>
+          <CollapsibleSection title="Front tuning">
             <div className={styles.field}>
               <label htmlFor="portrait-fit">Portrait fit</label>
               <select
@@ -641,6 +840,7 @@ export function CardDesignEditor() {
           <div className={styles.previewDualCards}>
             <EditableCardFace
               side="front"
+              canvasRef={frontCanvasRef}
               portraitUrl={portraitUrl}
               backPortraitUrl={backPortraitUrl}
               meta={cardPreviewMeta}
@@ -648,6 +848,7 @@ export function CardDesignEditor() {
             />
             <EditableCardFace
               side="back"
+              canvasRef={backCanvasRef}
               portraitUrl={portraitUrl}
               backPortraitUrl={backPortraitUrl}
               meta={cardPreviewMeta}
@@ -674,11 +875,60 @@ export function CardDesignEditor() {
               →
             </button>
           </div>
+
+          <div className={styles.previewExport}>
+            <TextOffsetControl
+              label="Export scale"
+              value={pngExportScale}
+              onChange={setPngExportScale}
+              min={PNG_EXPORT_SCALE_MIN}
+              max={PNG_EXPORT_SCALE_MAX}
+              step={1}
+              valueSuffix="×"
+            />
+            <div className={styles.previewExportButtons}>
+              <ExportPngButton
+                label="Download front PNG"
+                exportingLabel="Exporting front…"
+                saved={cardAssetStatus?.front ?? false}
+                savedTitle="Front PNG saved in assets/cards/"
+                isExporting={pngExporting === "front"}
+                disabled={pngExporting !== null}
+                onClick={() => void downloadSidePng("front")}
+              />
+              <ExportPngButton
+                label="Download back PNG"
+                exportingLabel="Exporting back…"
+                saved={cardAssetStatus?.back ?? false}
+                savedTitle="Back PNG saved in assets/cards/"
+                isExporting={pngExporting === "back"}
+                disabled={pngExporting !== null}
+                onClick={() => void downloadSidePng("back")}
+              />
+            </div>
+            <ExportPngButton
+              label="Download front & back PNG"
+              exportingLabel="Exporting both…"
+              saved={Boolean(cardAssetStatus?.front && cardAssetStatus?.back)}
+              savedTitle="Front and back PNGs saved in assets/cards/"
+              isExporting={pngExporting === "both"}
+              disabled={pngExporting !== null}
+              onClick={() => void downloadBothPng()}
+              fullWidth
+            />
+            <p className={styles.previewExportHint}>
+              {CARD_EDITOR_WIDTH * pngExportScale}×
+              {CARD_EDITOR_HEIGHT * pngExportScale}px per side at{" "}
+              {pngExportScale}× scale. Saves to{" "}
+              <code>assets/cards/</code> (mirrored to{" "}
+              <code>public/assets/cards/</code>).
+            </p>
+          </div>
         </div>
 
         <p className={styles.hint}>
-          Preview at 300×420px — export final art externally at print resolution.
-          Use Export JSON to update the repo record for this card print.
+          Preview at 300×420px. Use Export JSON to update the repo record for
+          this card print.
         </p>
       </section>
     </div>

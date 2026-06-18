@@ -38,6 +38,8 @@ export interface GeneratedCardBack {
   idAlignmentLine: string;
   /** `Home: Human Plane › …` from character descriptions */
   homeLine: string;
+  /** `Type: Creature • Species: …` from character descriptions */
+  typeIdentityLine: string;
   tier: number;
   stats: CardStats;
   moves?: MoveDisplay[];
@@ -51,6 +53,12 @@ export interface GeneratedCardBack {
 export interface GeneratedCard {
   characterId: string;
   seriesId: string;
+  /** Card print id when a print entry exists (e.g. `010`). */
+  printId?: string;
+  /** Full baked front PNG from assets/cards when exported. */
+  finishedFrontUrl?: string;
+  /** Full baked back PNG from assets/cards when exported. */
+  finishedBackUrl?: string;
   front: GeneratedCardFront;
   back: GeneratedCardBack;
 }

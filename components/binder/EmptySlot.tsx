@@ -1,9 +1,19 @@
 import styles from "./binder.module.css";
 
-export function EmptySlot() {
+interface EmptySlotProps {
+  printId?: string;
+}
+
+export function EmptySlot({ printId }: EmptySlotProps) {
+  const label = printId
+    ? `Card ${printId} — not collected`
+    : "Uncollected card";
+
   return (
-    <div className={styles.emptySlot} aria-label="Empty binder slot">
-      <div className={styles.silhouette} />
+    <div className={styles.emptySlot} aria-label={label}>
+      <span className={styles.emptySlotUnknown} aria-hidden>
+        ?
+      </span>
     </div>
   );
 }

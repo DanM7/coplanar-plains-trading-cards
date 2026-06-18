@@ -54,6 +54,7 @@ export function CardPublisherLogo({
       style={
         hasTuning ? publisherLogoTransformStyle(scale, offsetX, offsetY) : undefined
       }
+      crossOrigin="anonymous"
       aria-hidden
     />
   );

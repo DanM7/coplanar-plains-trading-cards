@@ -3,10 +3,17 @@ import { normalizeCharacterId } from "@/lib/character-id";
 import type {
   CharacterMoveRecord,
   CharacterMovesFile,
+  MoveAttackType,
   MoveDisplay,
 } from "@/types/character-moves";
 
 let cachedById: Map<string, CharacterMoveRecord> | null = null;
+
+export function normalizeMoveAttackType(
+  value: unknown
+): MoveAttackType {
+  return value === "energy" ? "energy" : "physical";
+}
 
 export function buildMoveMapFromFile(
   file: CharacterMovesFile
@@ -45,10 +52,18 @@ export function moveDisplaysFromRecord(
 ): MoveDisplay[] {
   const moves: MoveDisplay[] = [];
   if (record.move1.trim()) {
-    moves.push({ name: record.move1, value: record.move1_value });
+    moves.push({
+      name: record.move1,
+      value: record.move1_value,
+      attackType: normalizeMoveAttackType(record.move1_type),
+    });
   }
   if (record.move2.trim()) {
-    moves.push({ name: record.move2, value: record.move2_value });
+    moves.push({
+      name: record.move2,
+      value: record.move2_value,
+      attackType: normalizeMoveAttackType(record.move2_type),
+    });
   }
   return moves;
 }

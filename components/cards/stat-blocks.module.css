@@ -4,6 +4,8 @@
   align-items: flex-start;
   gap: calc(0.35rem + 10px);
   width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
 .statBlockColumn {
@@ -24,11 +26,23 @@
 }
 
 .statBlockRowMove {
-  align-items: flex-start;
-  margin-top: 5px;
+  display: block;
+  margin-top: 8px;
+}
+
+.statBlockRowMove::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.statBlockRowMove .statBlockLabel {
+  line-height: 1.15;
 }
 
 .statBlockRowMove .statBlocks {
+  float: right;
+  margin-left: 0.25rem;
   align-items: flex-start;
 }
 
@@ -65,4 +79,9 @@
 
 .statBlockEmpty {
   background: transparent;
+}
+
+.statBlockMoveFilled {
+  background: var(--move-type-fill, #fc8181);
+  border-color: #f7fafc;
 }

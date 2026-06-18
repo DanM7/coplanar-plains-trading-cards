@@ -32,9 +32,9 @@ export const BORDER_PRESETS: BorderPreset[] = [
     label: "Classic Gold",
     cssVars: {
       "--border-width": "4px",
-      "--border-color": "#c9a227",
+      "--border-color": "#f07830",
       "--border-radius": "10px",
-      "--border-glow": "rgba(201, 162, 39, 0.35)",
+      "--border-glow": "rgba(240, 120, 48, 0.35)",
       "--border-style": "solid",
     },
   },
@@ -122,7 +122,7 @@ export const BACKGROUND_PRESETS: BackgroundPreset[] = [
     id: "midnight-gradient",
     label: "Midnight",
     style: {
-      background: "linear-gradient(160deg, #2d2d44 0%, #1a1a2e 100%)",
+      background: "linear-gradient(160deg, #2a4a68 0%, #0d2848 100%)",
     },
   },
   {

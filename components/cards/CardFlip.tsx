@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { GeneratedCard } from "@/types/card";
 import { CardFront } from "./CardFront";
 import { CardBack } from "./CardBack";
+import { FinishedCardImage } from "./FinishedCardImage";
 import styles from "./card.module.css";
 
 interface CardFlipProps {
@@ -35,8 +36,18 @@ export function CardFlip({
       aria-label={flipped ? "Show card front" : "Show card back"}
     >
       <div className={`${styles.cardInner} ${flipped ? styles.flipped : ""}`}>
-        <CardFront front={card.front} compact={compact} />
-        <CardBack back={card.back} />
+        <FinishedCardImage
+          side="front"
+          url={card.finishedFrontUrl}
+          alt={`${card.front.name} card front`}
+          fallback={<CardFront front={card.front} compact={compact} />}
+        />
+        <FinishedCardImage
+          side="back"
+          url={card.finishedBackUrl}
+          alt={`${card.front.name} card back`}
+          fallback={<CardBack back={card.back} />}
+        />
       </div>
     </button>
   );

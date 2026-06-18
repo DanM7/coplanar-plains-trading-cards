@@ -12,7 +12,7 @@ interface CollapsibleSectionProps {
 export function CollapsibleSection({
   title,
   children,
-  defaultOpen = true,
+  defaultOpen = false,
 }: CollapsibleSectionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const contentId = useId();

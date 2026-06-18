@@ -19,14 +19,18 @@ export function usePackOpen() {
 
     try {
       const res = await fetch("/api/packs/open", { method: "POST" });
-      if (res.status === 401) {
-        throw new Error("Sign in to open packs");
-      }
+      const data = (await res.json().catch(() => ({}))) as Partial<
+        PackOpenResult & { error?: string }
+      >;
+
       if (!res.ok) {
-        throw new Error("Failed to open pack");
+        throw new Error(data.error ?? "Failed to open pack");
       }
-      const data = (await res.json()) as PackOpenResult;
-      setResult(data);
+      if (!data.cards?.length) {
+        throw new Error("Pack opened with no cards to reveal");
+      }
+
+      setResult(data as PackOpenResult);
       setPhase("revealing");
       setRevealIndex(0);
     } catch (e) {

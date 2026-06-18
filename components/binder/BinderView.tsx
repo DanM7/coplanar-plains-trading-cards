@@ -38,10 +38,15 @@ export function BinderView() {
   }, []);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      void loadBinder();
+    if (authLoading) {
+      return;
     }
-  }, [isAuthenticated, loadBinder]);
+    if (!isAuthenticated) {
+      setLoading(false);
+      return;
+    }
+    void loadBinder();
+  }, [authLoading, isAuthenticated, loadBinder]);
 
   const handleSelect = (slot: BinderSlot) => {
     if (slot.card) {
@@ -65,11 +70,6 @@ export function BinderView() {
 
   return (
     <div className={styles.binder}>
-      <h2 className={styles.title}>Digital Binder</h2>
-      <p className={styles.stats}>
-        {stats.owned} / {stats.total} cards collected
-      </p>
-
       <div className={styles.binderShell}>
         <div className={styles.binderRings} aria-hidden>
           <div className={styles.ring} />
@@ -82,29 +82,35 @@ export function BinderView() {
         )}
       </div>
 
-      {pages.length > 1 && (
-        <div className={styles.pagination}>
-          <button
-            type="button"
-            className={styles.pageBtn}
-            disabled={pageIndex === 0}
-            onClick={() => setPageIndex((p) => p - 1)}
-          >
-            ← Prev
-          </button>
-          <span className={styles.pageIndicator}>
-            Page {pageIndex + 1} of {pages.length}
-          </span>
-          <button
-            type="button"
-            className={styles.pageBtn}
-            disabled={pageIndex >= pages.length - 1}
-            onClick={() => setPageIndex((p) => p + 1)}
-          >
-            Next →
-          </button>
-        </div>
-      )}
+      <div className={styles.binderFooter}>
+        <p className={styles.stats}>
+          {stats.owned} / {stats.total} cards collected
+        </p>
+
+        {pages.length > 1 && (
+          <div className={styles.pagination}>
+            <button
+              type="button"
+              className={styles.pageBtn}
+              disabled={pageIndex === 0}
+              onClick={() => setPageIndex((p) => p - 1)}
+            >
+              ← Prev
+            </button>
+            <span className={styles.pageIndicator}>
+              Page {pageIndex + 1} of {pages.length}
+            </span>
+            <button
+              type="button"
+              className={styles.pageBtn}
+              disabled={pageIndex >= pages.length - 1}
+              onClick={() => setPageIndex((p) => p + 1)}
+            >
+              Next →
+            </button>
+          </div>
+        )}
+      </div>
 
       {selected && (
         <BinderModal

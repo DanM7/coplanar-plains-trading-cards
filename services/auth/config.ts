@@ -3,6 +3,7 @@ import type { NextAuthOptions } from "next-auth";
 import { prisma } from "@/lib/prisma";
 import { isDevAuthBypassEnabled } from "./dev-bypass";
 import { buildAuthProviders } from "./providers";
+import { ensureUserExists } from "./ensure-user";
 
 const providers = buildAuthProviders();
 
@@ -20,6 +21,15 @@ export const authOptions: NextAuthOptions = {
     signIn: "/",
   },
   callbacks: {
+    async signIn({ user }) {
+      if (user?.id) {
+        await ensureUserExists(user.id, {
+          email: user.email,
+          name: user.name,
+        });
+      }
+      return true;
+    },
     jwt({ token, user }) {
       if (user) {
         token.sub = user.id;

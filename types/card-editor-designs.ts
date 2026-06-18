@@ -20,6 +20,8 @@ export interface CardPrintDefinition {
   backImage?: string;
   /** Optional layout overrides; omit to use global defaults. */
   design?: Partial<CardDesignConfig>;
+  /** Editorial / production status (e.g. done, wip). */
+  status?: string;
 }
 
 export interface CardEditorDesignsFile {

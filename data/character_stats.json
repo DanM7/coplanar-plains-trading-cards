@@ -5,12 +5,12 @@
             "name": "Zwingbat",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -18,12 +18,12 @@
             "name": "Centim",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -31,12 +31,12 @@
             "name": "Millim",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 0,
                 "durability": 2,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -44,12 +44,12 @@
             "name": "Trash-Man",
             "tier": 4,
             "stats": {
-                "strength": 4,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 4,
                 "durability": 5,
+                "skill": 3,
                 "energy_projection": 3,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -57,12 +57,12 @@
             "name": "Ball Thing",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 2,
-                "energy_projection": 1,
-                "skill": 2
+                "skill": 2,
+                "energy_projection": 0,
+                "speed": 4
             }
         },
         {
@@ -70,12 +70,12 @@
             "name": "Abstract",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 4,
+                "strength": 1,
                 "durability": 2,
+                "skill": 4,
                 "energy_projection": 3,
-                "skill": 4
+                "speed": 2
             }
         },
         {
@@ -83,12 +83,12 @@
             "name": "Line-Man",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 3,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -96,12 +96,12 @@
             "name": "Wormy",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 3,
+                "skill": 5,
                 "energy_projection": 1,
-                "skill": 5
+                "speed": 4
             }
         },
         {
@@ -109,12 +109,12 @@
             "name": "Tar",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -122,12 +122,12 @@
             "name": "Molten Man",
             "tier": 4,
             "stats": {
-                "strength": 5,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 5,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -135,12 +135,12 @@
             "name": "Bobo the Evil Gingerbread Man",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -148,12 +148,12 @@
             "name": "Unknown",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -161,12 +161,12 @@
             "name": "Acid",
             "tier": 4,
             "stats": {
-                "strength": 4,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 4,
                 "durability": 4,
+                "skill": 3,
                 "energy_projection": 4,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -174,12 +174,12 @@
             "name": "Sparky",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 4
             }
         },
         {
@@ -187,12 +187,12 @@
             "name": "Chain",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 4,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -200,12 +200,12 @@
             "name": "Sand Monkey",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -213,12 +213,12 @@
             "name": "Abdominal Snowman",
             "tier": 3,
             "stats": {
-                "strength": 4,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 4,
                 "durability": 4,
+                "skill": 1,
                 "energy_projection": 2,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -226,25 +226,25 @@
             "name": "Ammo Supplying Robot",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 3,
+                "strength": 0,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 0,
-                "skill": 3
+                "speed": 1
             }
         },
         {
             "id": 19,
             "name": "Ms. Pac-Man's Evil Ex-Husband From Hell",
-            "tier": 3,
+            "tier": 2,
             "stats": {
-                "strength": 4,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -252,12 +252,12 @@
             "name": "Grafitti",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 1,
+                "skill": 4,
                 "energy_projection": 2,
-                "skill": 4
+                "speed": 3
             }
         },
         {
@@ -265,12 +265,12 @@
             "name": "David Letter-Man",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 0,
                 "durability": 1,
+                "skill": 2,
                 "energy_projection": 0,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -278,12 +278,12 @@
             "name": "Invisible Dude",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 5,
                 "energy_projection": 1,
-                "skill": 5
+                "speed": 4
             }
         },
         {
@@ -291,12 +291,12 @@
             "name": "Mr. Homonym",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 1,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -304,12 +304,12 @@
             "name": "Black Hole Kitty",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -317,12 +317,12 @@
             "name": "Rocket Redd",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 4
             }
         },
         {
@@ -330,12 +330,12 @@
             "name": "Prehistoric Hand",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 0,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -343,12 +343,12 @@
             "name": "Alfred MacKenzy Posh IX",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 0,
                 "intelligence": 3,
+                "strength": 0,
                 "durability": 1,
+                "skill": 2,
                 "energy_projection": 0,
-                "skill": 2
+                "speed": 0
             }
         },
         {
@@ -356,12 +356,12 @@
             "name": "Evil Isaac the Tax Collector",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 1,
                 "durability": 2,
+                "skill": 4,
                 "energy_projection": 2,
-                "skill": 4
+                "speed": 2
             }
         },
         {
@@ -369,12 +369,12 @@
             "name": "Geo Metric",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -382,12 +382,12 @@
             "name": "The Mime",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 1,
+                "skill": 4,
                 "energy_projection": 1,
-                "skill": 4
+                "speed": 2
             }
         },
         {
@@ -395,12 +395,12 @@
             "name": "CO2",
             "tier": 4,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 3,
                 "durability": 3,
+                "skill": 4,
                 "energy_projection": 4,
-                "skill": 4
+                "speed": 2
             }
         },
         {
@@ -408,12 +408,12 @@
             "name": "Crimson Maker",
             "tier": 4,
             "stats": {
-                "strength": 4,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 4,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 4,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -421,12 +421,12 @@
             "name": "Uni-man",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -434,12 +434,12 @@
             "name": "Shattered",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -447,12 +447,12 @@
             "name": "Silhouette",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 4,
                 "energy_projection": 2,
-                "skill": 4
+                "speed": 4
             }
         },
         {
@@ -460,12 +460,12 @@
             "name": "Jake the Ripper",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 2,
+                "skill": 5,
                 "energy_projection": 1,
-                "skill": 5
+                "speed": 3
             }
         },
         {
@@ -473,12 +473,12 @@
             "name": "Rings",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 4,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -486,12 +486,12 @@
             "name": "",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 0,
                 "intelligence": 1,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 0
             }
         },
         {
@@ -499,12 +499,12 @@
             "name": "Bob Balloon Head",
             "tier": 4,
             "stats": {
-                "strength": 4,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 4,
                 "durability": 5,
+                "skill": 3,
                 "energy_projection": 4,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -512,12 +512,12 @@
             "name": "AMPIX",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 5,
+                "strength": 1,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -525,12 +525,12 @@
             "name": "Air-blade",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 3,
-                "skill": 3
+                "speed": 4
             }
         },
         {
@@ -538,12 +538,12 @@
             "name": "Mr. Beep",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 1,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -551,12 +551,12 @@
             "name": "Horns",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -564,12 +564,12 @@
             "name": "Lamprey",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -577,12 +577,12 @@
             "name": "Jokes the Giant",
             "tier": 2,
             "stats": {
-                "strength": 3,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -590,12 +590,12 @@
             "name": "Scissor Kick",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 5,
                 "energy_projection": 1,
-                "skill": 5
+                "speed": 4
             }
         },
         {
@@ -603,12 +603,12 @@
             "name": "Cut and Paste Man",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -616,12 +616,12 @@
             "name": "Mud Man",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -629,12 +629,12 @@
             "name": "Clonez",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -642,12 +642,12 @@
             "name": "Cyclone",
             "tier": 4,
             "stats": {
-                "strength": 3,
-                "speed": 5,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 5
             }
         },
         {
@@ -655,12 +655,12 @@
             "name": "Wrist Missle",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -668,12 +668,12 @@
             "name": "John",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -681,12 +681,12 @@
             "name": "Spewtanoo",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -694,12 +694,12 @@
             "name": "Mr. Big Stuff",
             "tier": 3,
             "stats": {
-                "strength": 4,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 4,
                 "durability": 4,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 1
             }
         },
         {
@@ -707,12 +707,12 @@
             "name": "Gas",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -720,12 +720,12 @@
             "name": "Wrecking Ball",
             "tier": 3,
             "stats": {
-                "strength": 4,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 4,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -733,12 +733,12 @@
             "name": "Ochindew",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -746,12 +746,12 @@
             "name": "Spotlight",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -759,12 +759,12 @@
             "name": "Buzzard",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 3
             }
         },
         {
@@ -772,12 +772,12 @@
             "name": "Powerline",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -785,12 +785,12 @@
             "name": "Sal the Radioactive Pizza Guy",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 2,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -798,12 +798,12 @@
             "name": "Trajic",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -811,12 +811,12 @@
             "name": "Psycho Duck",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 4,
                 "energy_projection": 2,
-                "skill": 4
+                "speed": 3
             }
         },
         {
@@ -824,12 +824,12 @@
             "name": "Spike Lord",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -837,12 +837,12 @@
             "name": "Arid Maker",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -850,12 +850,12 @@
             "name": "G. I. O's",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -863,12 +863,12 @@
             "name": "Daddy Longlegs",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 4,
                 "energy_projection": 1,
-                "skill": 4
+                "speed": 3
             }
         },
         {
@@ -876,12 +876,12 @@
             "name": "Cactus",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -889,12 +889,12 @@
             "name": "Hydrant",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 4,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 1
             }
         },
         {
@@ -902,12 +902,12 @@
             "name": "Drill Boy",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -915,12 +915,12 @@
             "name": "Mr. Plaid Smiley Face",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 1,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -928,12 +928,12 @@
             "name": "Chinkyhooha",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -941,12 +941,12 @@
             "name": "Manta",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -954,12 +954,12 @@
             "name": "Boa",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -967,12 +967,12 @@
             "name": "Polar Bear",
             "tier": 2,
             "stats": {
-                "strength": 3,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -980,12 +980,12 @@
             "name": "Hair",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -993,12 +993,12 @@
             "name": "Cuff",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1006,12 +1006,12 @@
             "name": "Suction Boy",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1019,12 +1019,12 @@
             "name": "Jay Memo",
             "tier": 1,
             "stats": {
-                "strength": 0,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 0,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
@@ -1032,12 +1032,12 @@
             "name": "Roley",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -1045,12 +1045,12 @@
             "name": "Blast",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 4,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -1058,12 +1058,12 @@
             "name": "Nymph",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 2,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1071,12 +1071,12 @@
             "name": "Scarab Beetle",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1084,25 +1084,25 @@
             "name": "Larry",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 1,
+                "skill": 1,
                 "energy_projection": 0,
-                "skill": 1
+                "speed": 1
             }
         },
         {
             "id": 85,
-            "name": "Mel Propellers Hand",
+            "name": "Mel Propeller Hands",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 4
             }
         },
         {
@@ -1110,12 +1110,12 @@
             "name": "Scorpolion",
             "tier": 3,
             "stats": {
-                "strength": 3,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1123,12 +1123,12 @@
             "name": "The Lice Girls",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1136,12 +1136,12 @@
             "name": "Lip And Pale Rescue Workers",
             "tier": 2,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 1,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1149,12 +1149,12 @@
             "name": "The Glob",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 0,
+                "strength": 1,
                 "durability": 2,
+                "skill": 0,
                 "energy_projection": 1,
-                "skill": 0
+                "speed": 1
             }
         },
         {
@@ -1162,12 +1162,12 @@
             "name": "Crystal",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 4,
+                "skill": 2,
                 "energy_projection": 3,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1175,12 +1175,12 @@
             "name": "Arrow",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 4,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 1,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 4
             }
         },
         {
@@ -1188,12 +1188,12 @@
             "name": "Vacuum",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 3,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1201,12 +1201,12 @@
             "name": "Fork",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 1,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1214,12 +1214,12 @@
             "name": "Blok",
             "tier": 2,
             "stats": {
-                "strength": 3,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 3,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -1227,12 +1227,12 @@
             "name": "Wind-Up",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1240,12 +1240,12 @@
             "name": "Life Extinguisher",
             "tier": 3,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 2,
                 "durability": 2,
+                "skill": 3,
                 "energy_projection": 3,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1253,12 +1253,12 @@
             "name": "Gourd of the Jungle",
             "tier": 1,
             "stats": {
-                "strength": 1,
-                "speed": 1,
                 "intelligence": 1,
+                "strength": 1,
                 "durability": 1,
+                "skill": 0,
                 "energy_projection": 1,
-                "skill": 0
+                "speed": 1
             }
         },
         {
@@ -1266,12 +1266,12 @@
             "name": "Dispenser",
             "tier": 3,
             "stats": {
-                "strength": 1,
-                "speed": 2,
                 "intelligence": 3,
+                "strength": 1,
                 "durability": 3,
+                "skill": 3,
                 "energy_projection": 2,
-                "skill": 3
+                "speed": 2
             }
         },
         {
@@ -1279,12 +1279,12 @@
             "name": "Paws",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -1292,12 +1292,12 @@
             "name": "Ferrett",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -1305,12 +1305,12 @@
             "name": "Ziggo the Dog",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 3,
                 "intelligence": 1,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 3
             }
         },
         {
@@ -1318,12 +1318,12 @@
             "name": "Winch",
             "tier": 2,
             "stats": {
-                "strength": 3,
-                "speed": 1,
                 "intelligence": 2,
+                "strength": 3,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 1
             }
         },
         {
@@ -1331,12 +1331,12 @@
             "name": "The Ram",
             "tier": 3,
             "stats": {
-                "strength": 4,
-                "speed": 2,
                 "intelligence": 1,
+                "strength": 4,
                 "durability": 3,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         },
         {
@@ -1344,12 +1344,12 @@
             "name": "Tak",
             "tier": 2,
             "stats": {
-                "strength": 2,
-                "speed": 2,
                 "intelligence": 2,
+                "strength": 2,
                 "durability": 2,
+                "skill": 2,
                 "energy_projection": 1,
-                "skill": 2
+                "speed": 2
             }
         }
     ]
